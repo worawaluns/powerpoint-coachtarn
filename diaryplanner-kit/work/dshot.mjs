@@ -1,0 +1,16 @@
+import { createRequire } from 'module'; const require=createRequire(import.meta.url); const {chromium}=require('playwright');
+const b=await chromium.launch(); const p=await b.newPage({viewport:{width:390,height:844}}); const e=[]; p.on('pageerror',x=>e.push(x.message));
+await p.route('http://plan.test/**',async r=>{const u=new URL(r.request().url());
+ if(u.pathname==='/plan/') return r.fulfill({path:'/home/user/diary-planner/public/plan/index.html',contentType:'text/html; charset=utf-8'});
+ if(u.pathname==='/plan/2026-12/') return r.fulfill({path:'/home/user/diary-planner/public/plan/2026-12/index.html',contentType:'text/html; charset=utf-8'});
+ if(u.pathname.startsWith('/plan/api/')) return r.fulfill({json:[]});
+ return r.fulfill({path:'/home/user/diary-planner/public'+u.pathname}).catch(()=>r.abort());});
+await p.goto('http://plan.test/plan/'); await p.waitForTimeout(800);
+await p.click('#mm-btn'); await p.click('button[data-m="2026-12"]'); await p.waitForTimeout(1200);
+console.log('url',p.url(), await p.textContent('#mm-lbl'), await p.locator('.fcard').count());
+await p.screenshot({path:'/tmp/claude-0/-home-user/ccfaed29-368c-55e2-9b0b-9e0213274b93/scratchpad/stats/dec1.png'});
+await p.locator('.fcard').first().click(); await p.waitForTimeout(500);
+await p.locator('#sh-tabs button').nth(2).click(); await p.waitForTimeout(300);
+await p.screenshot({path:'/tmp/claude-0/-home-user/ccfaed29-368c-55e2-9b0b-9e0213274b93/scratchpad/stats/dec2.png'});
+await p.goto('http://plan.test/plan/'); await p.waitForTimeout(1000); console.log('reload url', p.url());
+console.log(e); await b.close();

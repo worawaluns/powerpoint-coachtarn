@@ -1,0 +1,172 @@
+# Build jan-calendar.html from cal-template.html + data files.
+# Old version (string-replace on the v1 template) kept in build_liked.v1.py / cal-template.v1.html.
+import os, json, glob, re, subprocess, shutil
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+EX = json.load(open('extras.json'))
+for f in sorted(glob.glob('extras-pending-*.json')):
+    for k, v in json.load(open(f)).items():
+        EX.setdefault(k, []).extend(v)
+WO = json.load(open('why-override.json'))
+VT = json.load(open('video-titles.json')) if os.path.exists('video-titles.json') else {}
+TITLES = {"1": "ชาเลนจ์ชีวิตดีขึ้นใน 30 วัน", "2": "8 สิ่ง ที่จะเปลี่ยนชีวิตคุณ ภายใน 1 ปี", "3": "Just make it exist first / แค่ทำให้มันเกิดขึ้นก่อน แล้วค่อยทำให้ดีขึ้นทีหลัง", "4": "9 กฎในการพัฒนาตัวเอง / เปลี่ยนเป็นเวอร์ชันที่ดีกว่าเดิมในปีใหม่", "6": "HOW TO จดโน้ตแบบมี \"คุณภาพ\"", "10": "Reset life / พักยังไงให้ยิ่ง Productive", "12": "เลิกขี้เกียจ ด้วยกฎ 2-2-2", "13": "ความสำเร็จ ไม่ได้มาจากความพยายามครั้งเดียว / วันนี้ยังทำไม่ได้ พรุ่งนี้ค่อยลองใหม่", "14": "HOW TO 4 วิธี พัฒนาตัวเองด้านการเงิน", "15": "วิธีจดโน้ตแบบ \"คนเรียนรู้ไว\" ด้วยเทคนิค Cornell Method", "17": "16 แนวคิด \"พัฒนาตัวเองเงียบๆ\"", "20": "เป็นคนใจดี / ที่มีขอบเขต", "21": "การพัฒนาตัวเองวันละ 1%", "23": "5 เทคนิคจดโน้ต ที่ทำให้โน้ตสวยขึ้น", "24": "7 \"ประโยคเปลี่ยนชีวิต\"", "25": "11 วิธีลงทุนในตัวเอง", "27": "แจกสูตรเก็บเงิน 50-30-20", "29": "คบคนพลังดี / เลือกคน เลือกพลังงาน", "30": "จัดเงินตามช่วงอายุ", "31": "นาฬิกาชีวิต"}
+
+def clean(s):
+    return re.sub(r'\s*\(?(โพสต์เสริม\s*)?ไม่นับในสัดส่วน\)?', '', s).replace('()', '').strip()
+
+# ---- slide text parsing (image_text) -------------------------------------
+KEY_RE = re.compile(r'^([^\s:：]{1,16})\s*[:：]\s*(.+)$')
+def size_of(key):
+    if not key: return 'n'
+    if 'ใหญ่' in key or key in ('หัวข้อ',): return 'b'
+    if any(w in key for w in ('เล็ก', 'ที่มา', 'ป้าย', 'ตัวอย่าง', 'เนื้อหา')): return 's'
+    return 'n'
+def parse_line(l):
+    l = l.strip()
+    m = KEY_RE.match(l)
+    if m and not re.search(r'https?$', m.group(1)):
+        return [m.group(1), m.group(2).strip(), size_of(m.group(1))]
+    return ['', l, 'n']
+def parse_slides(text):
+    """Each line 'N) label' starts a new image; lines before the first one are a production note."""
+    slides, pre = [], []
+    for l in text.split('\n'):
+        if not l.strip(): continue
+        m = re.match(r'^\s*(\d+)\)\s*(.*)$', l)
+        if m:
+            slides.append({'label': m.group(2).strip(), 'lines': []})
+        elif slides:
+            slides[-1]['lines'].append(parse_line(l))
+        else:
+            pre.append(l.strip())
+    if not slides:
+        return [{'label': '', 'lines': [parse_line(l) for l in pre]}], ''
+    return slides, ' '.join(pre)
+
+# ---- prompt splitting -----------------------------------------------------
+LBL_RE = re.compile(r"^([A-Z0-9][A-Za-z0-9 ()/,\-'.]*?)\s*:\s*(.*)$", re.S)
+def thai_label(lbl):
+    u = lbl.upper()
+    rng = re.search(r'(?:SLIDES?|IMAGES?)\s+([\d][\d,\- AND]*)', u)
+    suf = (' (รูป ' + re.sub(r'\s+AND\s+', ', ', rng.group(1)).strip(' ,') + ')') if rng else ''
+    m = re.match(r'^SLIDE\s+(\d+)\b(.*)$', u)
+    if u.startswith('STYLE'): return 'สไตล์ (ใช้กับทุกภาพ)'
+    if u.startswith('CANVA'): return 'โน้ตสำหรับ Canva'
+    if 'DARK' in u: return 'เวอร์ชันพื้นเข้ม'
+    if 'TRACKER' in u: return 'ตารางติ๊ก'
+    if 'CLOSING' in u: return 'รูปปิดท้าย' + suf
+    if 'COVER' in u: return 'ภาพปก'
+    if 'MAIN' in u: return 'ภาพหลัก'
+    if m: return 'รูป ' + m.group(1)
+    if u.startswith('ALT'): return 'ฉากสำรอง'
+    if 'SAMPLE' in u: return 'หน้าตัวอย่าง' + suf
+    if 'WEEKLY' in u or 'DAILY' in u: return 'หน้าตารางวางแผน' + suf
+    if any(w in u for w in ('ITEM', 'CATEGORY', 'BACKGROUND', 'LAYOUT', 'INNER', 'SECTION', 'TIP')): return 'พื้นหลังรูปด้านใน' + suf
+    return lbl
+
+def split_prompts(p):
+    out = []
+    for para in re.split(r'\n\s*\n', (p or '').strip()):
+        para = para.strip()
+        if not para: continue
+        m = LBL_RE.match(para)
+        if m and len(m.group(1)) <= 48:
+            lbl = m.group(1).strip()
+            out.append({'label': thai_label(lbl), 'text': m.group(2).strip(),
+                        'note': lbl.upper().startswith('CANVA'), 'style': lbl.upper().startswith('STYLE')})
+        elif out and not out[-1]['note']:
+            out[-1]['text'] += '\n\n' + para
+        else:
+            out.append({'label': 'Prompt', 'text': para, 'note': False, 'style': False})
+    return out
+
+P, META = [], {}
+for d in range(1, 32):
+    v = EX.get(str(d))
+    if not v:
+        P.append([d, "none", "", "", "", "", "", 0, [], ""]); continue
+    x = v[0]
+    t = "clip" if "วิดีโอ" in x["format"] else ("car" if "อัลบั้ม" in x["format"] else "img")
+    slides = [s for s in x["image_text"].split("\n") if s.strip()]
+    title = re.sub(r'^.*?บรรทัดใหญ่:\s*', '', next((s for s in slides if 'บรรทัดใหญ่' in s or 'หัวใหญ่' in s), slides[0])).replace('หัวใหญ่:', '').strip()
+    title = TITLES.get(str(d), title)
+    title = VT.get(str(d), title)
+    angle = "เหตุผลที่ลงวันนี้: " + WO.get(str(d), x['why'])
+    P.append([d, t, clean(x["format"]) + " เวลา " + x["time"], title, angle, "ที่มา: " + x["origin"], "", 0, slides, x["prompt"]])
+    m = re.search(r'อัลบั้ม\s*(\d+)\s*รูป', x['format'])
+    sl, pnote = parse_slides(x['image_text']) if t != 'clip' else ([], '')
+    script = [l.strip() for l in x['image_text'].split('\n') if l.strip() and not re.match(r'^บทพูด', l.strip())] if t == 'clip' else []
+    n = int(m.group(1)) if m else (len(sl) if t == 'car' else 1)
+    short = {"car": f"อัลบั้ม {n} รูป", "img": "ภาพเดียว", "clip": "วิดีโอ"}[t]
+    if t == 'clip' and '9:16' in x['format']: short = "วิดีโอ 9:16"
+    META[str(d)] = {'n': n, 'time': x['time'], 'fmt': short, 'slides': sl, 'script': script,
+                    'cap': x.get('caption', ''), 'pnote': pnote, 'why': WO.get(str(d), x['why']),
+                    'prompts': split_prompts(x['prompt'])}
+
+W = [{"name": "สัปดาห์แรกของปี", "idea": "หัวข้อที่ไอซ์เลือก", "start": 1, "end": 3}, {"name": "สัปดาห์ 2", "idea": "หัวข้อที่ไอซ์เลือก", "start": 4, "end": 10}, {"name": "สัปดาห์ 3", "idea": "หัวข้อที่ไอซ์เลือก", "start": 11, "end": 17}, {"name": "สัปดาห์ 4", "idea": "หัวข้อที่ไอซ์เลือก", "start": 18, "end": 24}, {"name": "สัปดาห์ 5", "idea": "หัวข้อที่ไอซ์เลือก", "start": 25, "end": 31}]
+C = json.load(open('post-content.json')) if os.path.exists('post-content.json') else {}
+for f in sorted(glob.glob('post-content-*.json')):
+    C.update(json.load(open(f)))
+
+# ---- media published with the page ---------------------------------------
+FILES = {}  # published path -> source path (relative to this folder)
+VIDEOS = {"7": "v02.mp4", "9": "v01.mp4", "22": "v03.mp4"}
+POSTERS = {}
+for d, name in VIDEOS.items():
+    src = os.path.join('webvid', name)
+    if os.path.exists(src): FILES[name] = src
+    stem = os.path.splitext(name)[0]
+    poster = os.path.join('posters', stem + '.jpg')
+    if not os.path.exists(poster) and os.path.exists(src) and shutil.which('ffmpeg'):
+        os.makedirs('posters', exist_ok=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '4', '-i', src, '-frames:v', '1',
+                        '-vf', 'scale=540:-2', '-q:v', '4', poster], check=False)
+    if os.path.exists(poster):
+        POSTERS[d] = poster; FILES[poster] = poster
+
+IMAGES = {}
+IMG_RE = re.compile(r'^day(\d{2})-(\d+)\.(png|jpe?g|webp)$', re.I)
+for path in glob.glob('post-images/final/*'):
+    m = IMG_RE.match(os.path.basename(path))
+    if not m: continue
+    IMAGES.setdefault(str(int(m.group(1))), []).append((int(m.group(2)), path))
+for k in IMAGES:
+    IMAGES[k] = [p for _, p in sorted(IMAGES[k])]
+    for p in IMAGES[k]: FILES[p] = p
+
+# Midjourney prompts (written by another agent); optional. Shape: {"days": {"<day>": {...}}}
+# page comments (written by another agent); optional. Shape: {"<day>": [{"type": "...", "text": "..."}]}
+PCOM = {}
+if os.path.exists('page-comments.json'):
+    try:
+        raw = json.load(open('page-comments.json'))
+        for k, v in (raw.items() if isinstance(raw, dict) else []):
+            if isinstance(v, list):
+                PCOM[str(int(k))] = [{'type': str(c.get('type', '')), 'text': str(c.get('text', ''))} for c in v if isinstance(c, dict) and c.get('text')]
+    except Exception as e:
+        print('page-comments.json unreadable, skipping:', e)
+
+MJ = {}
+if os.path.exists('mj-prompts.json'):
+    try:
+        MJ = {str(int(k)): v for k, v in (json.load(open('mj-prompts.json')).get('days') or {}).items() if isinstance(v, dict)}
+    except Exception as e:
+        print('mj-prompts.json unreadable, using old prompts:', e)
+
+logo = open('brand/logo-grey.svg').read()
+logo_paths = ''.join(re.findall(r'<path\b[^>]*/>', logo, re.S)).replace('fill="#474747"', 'fill="currentColor"')
+
+J = lambda o: json.dumps(o, ensure_ascii=False)
+data = ('const VIDEOS=' + J(VIDEOS) + ';\nconst POSTERS=' + J(POSTERS) + ';\nconst IMAGES=' + J(IMAGES) +
+        ';\nconst CONTENT=' + J(C) + ';\nconst META=' + J(META) + ';\nconst WEEKS=' + J(W) +
+        ';\nconst MJ=' + J(MJ) + ';\nconst PCOM=' + J(PCOM) + ';\nconst P=' + J(P) + ';\nconst LOGO_PATHS=' + J(logo_paths) + ';')
+T = open('cal-template.html').read()
+assert '__DATA__' in T
+open('jan-calendar.html', 'w').write(T.replace('__DATA__', data))
+json.dump(FILES, open('planner-files.json', 'w'), indent=1, ensure_ascii=False)
+print('posts:', [(p[0], p[3]) for p in P if p[1] != "none"])
+print('IMAGES:', IMAGES)
+print('page comment days:', sorted(PCOM, key=int) or 'none')
+print('MJ prompt days:', sorted(MJ, key=int) or 'none (fallback to old prompts)')
+print('FILES to publish with the page (published path -> source):')
+print(json.dumps(FILES, indent=1, ensure_ascii=False))

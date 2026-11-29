@@ -1,0 +1,70 @@
+{
+ "A": {
+  "sampled": "#56A9C5",
+  "spec": "#63B9C6",
+  "head": "#0F3341",
+  "sub": "#0C2B37",
+  "head_cr": 5.02,
+  "sub_cr": 5.56,
+  "P4": {
+   "bbox": [
+    198,
+    151,
+    881,
+    407
+   ],
+   "min_gap_px": 78
+  },
+  "rendered": {
+   "cheer-A-P4-edge:h": "ink #143C4B on #55A7C1 = 4.32",
+   "cheer-A-P4-edge:s": "ink #133745 on #57A9C3 = 4.74",
+   "cheer-A-P4-clean:h": "ink #143C4B on #56A9C5 = 4.43",
+   "cheer-A-P4-clean:s": "ink #133745 on #57AAC5 = 4.80",
+   "cheer-A-P10-edge:h": "ink #143C4B on #55A7C1 = 4.32",
+   "cheer-A-P10-edge:s": "ink #123542 on #57A9C3 = 4.88"
+  },
+  "P10": {
+   "bbox": [
+    216,
+    142,
+    866,
+    422
+   ],
+   "min_gap_px": 63
+  }
+ },
+ "B": {
+  "sampled": "#F7CB84",
+  "spec": "#F4D77E",
+  "head": "#8E3B1E",
+  "sub": "#7A3218",
+  "head_cr": 4.95,
+  "sub_cr": 6.02,
+  "P4": {
+   "bbox": [
+    578,
+    185,
+    1000,
+    648
+   ],
+   "min_gap_px": 131
+  },
+  "rendered": {
+   "cheer-B-P4-edge:h": "ink #964626 on #F5C881 = 4.21",
+   "cheer-B-P4-edge:s": "ink #864022 on #F5C982 = 4.89",
+   "cheer-B-P4-clean:h": "ink #964626 on #F7CB83 = 4.32",
+   "cheer-B-P4-clean:s": "ink #864022 on #F7CB84 = 4.99",
+   "cheer-B-P10-edge:h": "ink #964626 on #F5C881 = 4.21",
+   "cheer-B-P10-edge:s": "ink #843E20 on #F5C982 = 5.04"
+  },
+  "P10": {
+   "bbox": [
+    554,
+    175,
+    1002,
+    664
+   ],
+   "min_gap_px": 133
+  }
+ }
+}

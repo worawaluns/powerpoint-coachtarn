@@ -1,0 +1,30 @@
+{
+ "19": [
+  {
+   "month": "2026-12",
+   "time": "09:00",
+   "format": "ภาพเดียว คำคม (ซีรีส์บันทึกใจ แบบ L2)",
+   "image_text": "ภาพเดียว layout L2 แบบภาพบันทึกใจที่อนุมัติแล้ว (โลโก้บนกลาง คำคม 2 บรรทัดใหญ่ ไม่มีบรรทัดเล็ก คนอยู่ล่าง 1 ใน 3) Palette M7 Sea Glass\n1) ภาพเดียว\nบรรทัดใหญ่: ใช้เวลาทั้งชีวิต / ไปกับสิ่งที่เราเปลี่ยนได้",
+   "caption": "วันหนึ่งมีแค่ 24 ชั่วโมง แต่ใจเราชอบหายไปคิดเรื่องที่แก้ไม่ได้\nลองย้ายเวลากลับมาหาเรื่องที่เปลี่ยนได้\n1. ก่อนนอน จดว่าวันนี้ใจหายไปคิดเรื่องไหนนานที่สุด 1 เรื่อง\n2. เขียนสิ่งที่เราลงมือได้ในเรื่องนั้น 1 อย่าง แล้วจองเวลา 15 นาทีไว้ในตารางพรุ่งนี้\n3. ระหว่างวัน ถ้าใจลอยกลับไปเรื่องเดิม ขีดไว้ในสมุด 1 ขีด แล้วกลับมาที่สิ่งตรงหน้า\nตัวอย่างตารางที่เขียนแล้ว กับงานวิจัยเรื่องใจลอยและความเสียดาย อยู่ในบทความ\nhttps://diaryplanners.com/journal/spend-time-on-what-you-can-change/",
+   "ig_caption": "วันหนึ่งมีแค่ 24 ชั่วโมง แต่ใจเราชอบหายไปคิดเรื่องที่แก้ไม่ได้\nลองย้ายเวลากลับมาหาเรื่องที่เปลี่ยนได้\n1. ก่อนนอน จดว่าวันนี้ใจหายไปคิดเรื่องไหนนานที่สุด 1 เรื่อง\n2. เขียนสิ่งที่เราลงมือได้ในเรื่องนั้น 1 อย่าง แล้วจองเวลา 15 นาทีไว้ในตารางพรุ่งนี้\n3. ระหว่างวัน ถ้าใจลอยกลับไปเรื่องเดิม ขีดไว้ในสมุด 1 ขีด แล้วกลับมาที่สิ่งตรงหน้า\nตัวอย่างตารางที่เขียนแล้ว กับงานวิจัยเรื่องใจลอยและความเสียดาย อยู่ในบทความ\nลิงก์ในโปรไฟล์",
+   "comments": [
+    {
+     "type": "link",
+     "text": "วิธีเขียน 3 ขั้น พร้อมตารางตัวอย่างที่กรอกแล้ว อยู่ในบทความนี้ค่ะ\nhttps://diaryplanners.com/journal/spend-time-on-what-you-can-change/"
+    },
+    {
+     "type": "question",
+     "text": "ช่วงนี้เรื่องไหนกินเวลาในหัวเรามากที่สุด เรื่องงาน เรื่องคน หรือเรื่องปีหน้า"
+    },
+    {
+     "type": "tip",
+     "text": "ลองจองเวลา 15 นาทีพรุ่งนี้ให้สิ่งที่ลงมือได้ 1 อย่าง เขียนเวลาชัดๆ ลงตาราง เหมือนนัดคนสำคัญ"
+    }
+   ],
+   "why": "19 ธ.ค. 2026 วันเสาร์ 09:00 (เช็กด้วย Python calendar แล้ว) เช้าวันเสาร์คนมีเวลานั่งเขียนและวางแผนสัปดาห์ ช่วงกลางเดือนสุดท้ายคนเริ่มนับเวลาที่เหลือของปี ห่างอัลบั้มไม่ยึดติด 23 ธ.ค. 4 วัน (ไม่ติดกัน) และแยกมุมชัด: อัลบั้มนั้นพูดเรื่องคุมได้ คุมไม่ได้กับคนและผลลัพธ์ โพสต์นี้พูดเรื่องเวลาและแรง (จองเวลา 15 นาที ขีดนับตอนใจลอย) ลงเช้าเพื่อไม่ชนภาพบันทึกใจ 21:00 วันที่ 17 ลิงก์ภายในชี้ไปบทความหลงทาง (ลง 15 ธ.ค. ก่อนโพสต์นี้) วันสำรอง: ศุกร์ 18 ธ.ค. 09:00",
+   "origin": "ต้นฉบับ C จากเพจ “มึงรู้ป่ะ” ภาพขาวดำ คนดึงเข็มนาฬิกาด้วยเชือก คำบนภาพ “อย่าเสียเวลาทั้งชีวิต / ไปกับสิ่งที่มึงเปลี่ยนไม่ได้” แก้เฉพาะ 2 จุดตามกฎ: เปลี่ยน “อย่า” ที่ขึ้นต้นเป็นประโยคบวก (ใช้เวลา...ไปกับสิ่งที่เปลี่ยนได้) และเปลี่ยน “มึง” เป็น “เรา” คงคำ “เวลาทั้งชีวิต” และ “ไปกับสิ่งที่...เปลี่ยน...ได้” ไว้ครบ (คล้ายต้นฉบับราว 9/10) ไม่ซ้ำอัลบั้ม 23 ธ.ค.: ไม่ใช้ Epictetus หรือ Ford 2018 ใช้งานวิจัยใจลอย (Killingsworth & Gilbert 2010) กับความเสียดาย (Gilovich & Medvec 1995) วิธีเน้นเวลาและแรง ภาพเปลี่ยนเป็นอุปมาของเรา: สองคนต่างวัยปลูกต้นกล้าลงกระถาง (เอาแรงไปลงกับสิ่งที่โตได้) ไม่ใช้นาฬิกาหรือเชือก\n\nตัวเลือกพาดหัว\nC1 (แนะนำ): ใช้เวลาทั้งชีวิต / ไปกับสิ่งที่เราเปลี่ยนได้\nC2: เวลาชีวิตมีจำกัด / เก็บไว้ให้สิ่งที่เราเปลี่ยนได้\n\nตรวจเอง: ข้อเท็จจริงผ่าน (Killingsworth & Gilbert 2010: 2,250 คน 46.9%, Gilovich & Medvec 1995 ตามบทคัดย่อ ส่วนที่โยงไปเรื่องเวลาเขียนชัดว่าเป็นความเห็นของเรา) | บรรณาธิการไทย กลิ่น AI 3/10 | คนจับก๊อป พาดหัวคล้าย 9/10 แคปชันและบทความ 2/10 | กฎแบรนด์ผ่าน",
+   "prompt": "Palette M7 Sea Glass | L2 | LINE Seed XBd headline\nMinimal composition, a low horizon with the subject grouped along the bottom third of the frame only, the top two-thirds is large empty negative space, a clean flat plain background, a calm sunny palette of pale sea-glass green #9DD6C5 background, deep pine and soft coral accents, the plain background is pale sea-glass green, medium saturation, clear and gentle colours, evenly lit, no detail, no ground strip, every figure is cropped by the bottom edge; at the bottom centre a young Thai woman around thirty with long wavy hair tucked behind her ears, in a soft coral linen shirt with rolled sleeves, kneels and happily presses soil around a tiny seedling she has just planted in a terracotta pot, a small trowel in her other hand, beside her an older Thai auntie around fifty with grey-streaked hair in a low bun and a navy cardigan passes her the next little pot of sprouts from a wooden crate, both smiling and absorbed in the work, a few fresh leaves and a small watering can at their knees, all cropped by the bottom edge, natural human proportions, warm hopeful unhurried mood, risograph print illustration in two overlapping inks with gentle hand-drawn lines --ar 4:5 --style raw --stylize 120 --no text, letters, words, typography, numbers, caption, watermark, signature, logo, speech, bubble, frame, border, neon, fluorescent, birds, sun, moon, clouds, stars, balloons, kites, pattern, confetti\n\nText step (Claude sets the text, same as the approved cheer post): real grey logo top centre; headline LINE Seed Sans TH XBd about 64 px, 2 lines, centred, colour #1E4840; no sub line; all text inside the top third. No tag, no pill. Edge overlay level 1 (_build/edge.py). Zone check: if a head or anything else rises into the top third, erase in the MJ Editor and repaint as the plain background colour, or reroll.",
+   "title": "ใช้เวลาทั้งชีวิต ไปกับสิ่งที่เราเปลี่ยนได้"
+  }
+ ]
+}

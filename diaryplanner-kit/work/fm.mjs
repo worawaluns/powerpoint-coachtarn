@@ -1,0 +1,12 @@
+import { createRequire } from 'module'; const require=createRequire(import.meta.url); const {chromium}=require('playwright');
+const fs=require('fs');const b=await chromium.launch(); const p=await b.newPage({viewport:{width:390,height:844}}); const e=[]; p.on('pageerror',x=>e.push(x.message));
+await p.route('http://plan.test/**',async r=>{const u=new URL(r.request().url());let f='/home/user/diary-planner/public'+u.pathname;if(f.endsWith('/'))f+='index.html';
+ if(u.pathname.startsWith('/plan/api/')) return r.fulfill({json:[]});
+ if(fs.existsSync(f)) return r.fulfill({path:f,contentType:f.endsWith('.html')?'text/html; charset=utf-8':undefined}); return r.abort();});
+await p.goto('http://plan.test/plan/'); await p.waitForTimeout(800);
+await p.click('#mm-next'); await p.waitForTimeout(1200);
+console.log(p.url(), await p.textContent('#mm-lbl'), await p.isVisible('#nomonth'));
+await p.click('[data-v="month"], #v-month').catch(()=>{}); await p.waitForTimeout(300);
+console.log('cells', await p.locator('.cell:not(.out)').count());
+await p.click('#mm-btn'); await p.click('button[data-m="2026-12"]'); await p.waitForTimeout(1200);
+console.log(p.url(), await p.locator('.fcard').count(), e); await b.close();

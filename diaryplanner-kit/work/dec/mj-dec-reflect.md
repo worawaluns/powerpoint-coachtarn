@@ -1,0 +1,13 @@
+# Midjourney: คำถามที่ควรถามตัวเองก่อนหมดปี (1 ธ.ค. 2026 20:00 อัลบั้ม 6 รูป)
+
+ตัวละคร: ออม (VARIETY-PLAN ใช้ประโยคเดิมทุกคำ ครั้งที่ 2 ของเดือน ธ.ค. ต่อจากวันที่ 15 ครบโควตา) ปกกับรูปปิดเห็นทั้งตัว รูป 2 ถึง 5 เห็นแค่มือ ธีมสี B เสจ + ครีม + อิฐ (ไม่ซ้ำธีม C ของวันที่ 6 และธีม D ของวันที่ 7 ตัวละครไม่ซ้ำ มิ้นท์ ฝ้าย แม่นก) สไตล์ crayon_diary อารมณ์ต้นธันวาคมอุ่นๆ (ไฟดวงเล็ก กิ่งสน โกโก้ร้อน)
+
+เจนแค่ 2 ภาพ: [1] ปก และ [2] พื้นหลังหน้าในภาพเดียว ใช้วางคำของรูป 2 เป็นต้นไปทุกหน้า (ใช้กับ Midjourney V8 ได้ ไม่มี --sref --oref --seed)
+
+```
+[1 ปก]
+Minimal composition, everything in the upper half to middle of the frame, the bottom 45% is empty plain pale sage fading to near-white cream; over-the-shoulder view from slightly behind and to the side of a young Thai woman in her late twenties with shoulder-length dark hair, in a soft butter-yellow knit cardigan over a cream tee, sitting on a cushioned window seat with an open notebook on her knees and a pencil in hand, looking up thoughtfully out of the window with a soft smile, on the sill a paper wall calendar turned to its last page with a small sprig of pine tucked in, a mug of warm cocoa with a curl of steam, a short string of tiny warm fairy lights along the window frame, early December late-afternoon glow on her cheek, cozy small details, hand-drawn illustration printed full-bleed in soft colored pencil and waxy crayon on warm cream paper, sketchy dark-brown outlines, visible directional crayon strokes with paper tooth showing through, warm late-afternoon light, palette of sage green, warm cream and terracotta with a touch of mustard, simple rounded shapes, cozy and calm --ar 7:10 --style raw --stylize 150 --no text, letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, black
+
+[2 พื้นหลังหน้าใน (ใช้ทุกหน้าที่เหลือ)]
+Minimal background page for text, about 80 percent of the frame is empty plain pale sage fading to near-white cream paper with nothing in the center, only a few tiny crayon doodles tucked into the corners and edges: a small sprig of leaves, a pencil, a couple of tiny stars and dots, soft paper texture, calm and airy, hand-drawn illustration printed full-bleed in soft colored pencil and waxy crayon on warm cream paper, sketchy dark-brown outlines, visible directional crayon strokes with paper tooth showing through, warm late-afternoon light, palette of sage green, warm cream and terracotta with a touch of mustard, simple rounded shapes, cozy and calm --ar 4:5 --style raw --stylize 100 --no text, letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, black
+```
