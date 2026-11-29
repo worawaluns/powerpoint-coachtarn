@@ -131,6 +131,13 @@ def emo_prompt(p):
         if rest: out.append({'label': 'โน้ตวางคำ', 'text': rest, 'note': True, 'style': False})
         return out
     return split_prompts(p)
+def mark_notes(ps):
+    # text-placement notes are for Claude, not Midjourney: never show them as a copyable prompt
+    for b in ps or []:
+        if str(b.get('text', '')).lstrip().startswith('Text step'):
+            b['note'] = True; b['style'] = False; b['label'] = 'โน้ตวางคำ'
+    return ps
+
 P, META = [], {}
 for d in range(1, NDAYS + 1):
     v = EX.get(str(d))
@@ -153,7 +160,7 @@ for d in range(1, NDAYS + 1):
     if t == 'clip' and '9:16' in x['format']: short = "วิดีโอ 9:16"
     META[str(d)] = {'n': n, 'time': x['time'], 'fmt': short, 'slides': sl, 'script': script,
                     'cap': x.get('caption', ''), 'pnote': pnote, 'why': WO.get(str(d), x.get('why', '')),
-                    'prompts': MJB.get(str(d)) or emo_prompt(x.get('prompt', ''))}
+                    'prompts': mark_notes(MJB.get(str(d)) or emo_prompt(x.get('prompt', '')))}
 
 W = [{"name": "สัปดาห์แรกของปี", "idea": "หัวข้อที่ไอซ์เลือก", "start": 1, "end": 3}, {"name": "สัปดาห์ 2", "idea": "หัวข้อที่ไอซ์เลือก", "start": 4, "end": 10}, {"name": "สัปดาห์ 3", "idea": "หัวข้อที่ไอซ์เลือก", "start": 11, "end": 17}, {"name": "สัปดาห์ 4", "idea": "หัวข้อที่ไอซ์เลือก", "start": 18, "end": 24}, {"name": "สัปดาห์ 5", "idea": "หัวข้อที่ไอซ์เลือก", "start": 25, "end": 31}]
 C = json.load(open('post-content.json')) if JAN and os.path.exists('post-content.json') else {}
