@@ -169,12 +169,14 @@ for f in sorted(glob.glob(os.path.join(SRC, 'post-content-*.json'))):
 
 # ---- media published with the page ---------------------------------------
 FILES = {}  # published path -> source path (relative to this folder)
-VIDEOS = {} if not JAN else {"7": "v02.mp4", "9": "v01.mp4", "18": "v04.mp4", "22": "v03.mp4", "28": "v05.mp4"}
+VIDEOS = {"9": "v01.mp4", "18": "v02.mp4", "22": "v03.mp4", "28": "v05.mp4"} if JAN else {"7": "../v04.mp4"} if MONTH == "2026-12" else {}
 POSTERS = {}
 for d, name in VIDEOS.items():
     src = os.path.join('webvid', name)
     if os.path.exists(src): FILES[name] = src
-    stem = os.path.splitext(name)[0]
+    stem = os.path.splitext(os.path.basename(name))[0]
+    if not JAN:
+        POSTERS[d] = '../posters/' + stem + '.jpg'; continue
     poster = os.path.join('posters', stem + '.jpg')
     if not os.path.exists(poster) and os.path.exists(src) and shutil.which('ffmpeg'):
         os.makedirs('posters', exist_ok=True)
