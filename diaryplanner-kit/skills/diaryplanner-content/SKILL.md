@@ -235,3 +235,11 @@ Claude เป็นคนตั้งโพสต์ล่วงหน้า จ
 - ไอซ์ใช้ Midjourney V8: ห้ามใส่ --oref --ow --cref --cw --q --stop และ :: (V8 ไม่รับ) ห้ามใส่ช่องว่างให้กรอกแบบ <SREF_URL> <SEED> ใน prompt เพราะก๊อปไปแล้วพัง ใช้ได้: --ar --style raw --stylize --no (--sref ใช้ได้เฉพาะเมื่อมีลิงก์จริง)
 - อัลบั้ม: ไอซ์เจนแค่ [1] ปก + [2] พื้นหลังหน้าใน 1 ภาพ ใช้วางคำทุกหน้าที่เหลือ prompt พื้นหลังให้พื้นว่าง ~80% กลางภาพโล่ง มีดูเดิลเล็กๆ แค่มุมขอบ ใช้สีพาเลตเดียวกับปก (ธีมกลางคืนใช้กรมท่าอุ่น ไม่ใช่ดำ)
 - ภาพเดียว (บันทึกใจ) ยัง 1 prompt ตามเดิม
+
+### 25.1 ปกอัลบั้มต้องเว้นล่างให้พาดหัว (ไอซ์เตือน 29 พ.ย. 2026)
+ปก 1 ธ.ค. เจนออกมาคนเต็มกรอบลงไปถึงล่าง พาดหัวในเทมเพลตเลยทับภาพ ประโยค "bottom 45% empty" ประโยคเดียวไม่พอ V8 มักไม่ทำตาม ทุก prompt ปก [1] ต้องมีครบ 3 จุด
+1. ขึ้นต้นด้วย: `Poster layout with a big empty area at the bottom for a headline: the character and every object are drawn small and kept in the top half of the frame, nothing below the middle; the bottom 45% of the frame is only a wide bare plain <สีพื้น> surface with nothing on it, fading to near-white cream;`
+2. ก่อน --ar ใส่ `, empty bottom half kept clear`
+3. ใน --no เพิ่ม `foreground objects, cropped legs at bottom edge`
+และฉากต้องไม่ดึงของลงล่าง เช่น สมุดบนตัก ขาเต็มตัวนั่ง ของวางพื้นหน้าเฟรม ให้ย้ายขึ้นไปวางบนโต๊ะหรือขอบหน้าต่างระดับอก
+ถ้าภาพที่ไอซ์เจนมายังเต็มกรอบ แนะนำให้ไอซ์ใช้ Zoom Out หรือ Pan ลงใน Midjourney แล้วเลือกภาพที่ล่างว่าง
