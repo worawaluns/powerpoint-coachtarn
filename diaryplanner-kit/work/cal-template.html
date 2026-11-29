@@ -801,7 +801,7 @@ function renderImg(){
  let h=`<div class="imgrow"><b>ภาพที่ต้องเจน ${items.length} โพสต์  เจนแล้ว ${done}</b><p class="note">แต่ละโพสต์แยก prompt ตามรูป ก๊อปทีละอันได้ เจนเสร็จตั้งชื่อไฟล์ day01-1.png, day01-2.png ตามลำดับรูป แล้วอัปโหลดในแท็บ ภาพ/Prompt ของวันนั้น</p><div class="row"><button type="button" class="btn ghost" id="copy-all">${ic("copy")}ก๊อป prompt ทั้งหมด</button></div></div>`;
  items.forEach(p=>{const f=fb(p[0]),ps=promptsOf(p[0]);
   h+=`<div class="imgrow${f.imageDone?" done":""}"><div class="row" style="justify-content:space-between"><b>${pad(p[0])} ${MSH}  ${esc(p[3])}</b><span class="row" style="gap:4px">${isMJ(p[0])?`<span class="pill">Prompt Midjourney</span>`:""}<span class="pill">${esc(fmtLabel(p))}</span></span></div>
-  ${ps.map((x,i)=>`<div class="pblock${x.note?" note":""}"><div class="ph"><span>${esc(x.label)}</span><button type="button" class="btn ghost sm cp" data-d="${p[0]}" data-i="${i}">ก๊อป</button></div><div class="prompt">${esc(x.text)}</div></div>`).join("")}
+  ${ps.map((x,i)=>`<div class="pblock${x.note?" note":""}"><div class="ph"><span>${esc(x.label)}</span>${x.note?`<span class="note">สำหรับ Claude วางคำ ไม่ใช่ prompt เจนภาพ</span>`:`<button type="button" class="btn ghost sm cp" data-d="${p[0]}" data-i="${i}">ก๊อป</button>`}</div><div class="prompt">${esc(x.text)}</div></div>`).join("")}
   <div class="row"><button type="button" class="btn sm open-d" data-d="${p[0]}">${ic("post","s")}เปิดโพสต์นี้</button><label class="check"><input type="checkbox" class="idone" data-d="${p[0]}" ${f.imageDone?"checked":""}> เจนแล้ว</label></div></div>`;});
  return `<div class="imglist">${h}</div>`;
 }
