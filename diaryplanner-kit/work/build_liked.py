@@ -171,7 +171,7 @@ for f in sorted(glob.glob(os.path.join(SRC, 'post-content-*.json'))):
 
 # ---- media published with the page ---------------------------------------
 FILES = {}  # published path -> source path (relative to this folder)
-VIDEOS = {"9": "v01.mp4", "18": "v02.mp4", "22": "v03.mp4", "28": "v05.mp4"} if JAN else {"7": "../v04.mp4"} if MONTH == "2026-12" else {}
+VIDEOS = {"9": "v01.mp4", "18": "v02.mp4", "22": "v03.mp4", "28": "v05.mp4"} if JAN else {"7": "../v04.mp4", "2": "../v06.mp4"} if MONTH == "2026-12" else {}
 POSTERS = {}
 for d, name in VIDEOS.items():
     src = os.path.join('webvid', name)
