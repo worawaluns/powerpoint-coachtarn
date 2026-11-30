@@ -137,7 +137,8 @@ def mark_notes(ps):
     for b in ps or []:
         if str(b.get('text', '')).lstrip().startswith('Text step'):
             b['note'] = True; b['style'] = False; b['label'] = 'โน้ตวางคำ'
-    return ps
+    # notes are for Claude only: keep them in the source files, never on the page
+    return [b for b in (ps or []) if not b.get('note')]
 
 P, META = [], {}
 for d in range(1, NDAYS + 1):
