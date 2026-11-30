@@ -15,7 +15,7 @@ await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${cs
 await p.evaluate(()=>document.fonts.ready);
 const out=[];
 for(const L of TL.lines){
-  const fam=L.i%2?'S':'L';
+  const fam='L';
   const words=await p.evaluate(([rows,key,fam])=>{const seg=new Intl.Segmenter('th',{granularity:'word'});
     const t=document.getElementById('t');t.innerHTML='';t.style.fontFamily=fam;t.style.fontSize=(fam=='S'?60:54)+'px';const W=[];
     for(const r of rows){const d=document.createElement('div');d.className='row';const txt=r.join(' ');
