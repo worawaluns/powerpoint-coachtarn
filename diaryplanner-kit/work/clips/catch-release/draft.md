@@ -24,7 +24,7 @@
 18. วางของหนักลงบ้าง มือจะได้ว่างไว้รับสิ่งดีๆ นะคะ
 อ้างอิงงานวิจัย: Masicampo, E. J., & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667-683.
 ประโยคปิด (เทมเพลต Canva): วางลงบ้าง แล้วเราจะเดินต่อไหว
-สโลแกน (การ์ดโลโก้): จดไว้ก่อน แล้วค่อยเข้าใจ
+เสียงพากย์ปิด (การ์ดโลโก้): Diary Planner ทุกความตั้งใจ คือเส้นทางของคุณ
 
 ## พาดหัวปก (ไอซ์เลือก 30 พ.ย.)
 ทำไมเราถึง / [แบกทุกอย่างไว้]
