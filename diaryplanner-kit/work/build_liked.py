@@ -41,7 +41,8 @@ def mj_blocks(path):
 MJB = {}
 for f in sorted(glob.glob(os.path.join(SRC, 'extras-pending-*.json'))):
     name = os.path.basename(f)[len('extras-pending-'):-5]
-    blocks = mj_blocks(os.path.join(SRC, 'mj-' + name + '.md')) if not JAN else []
+    mjf = os.path.join(SRC, 'mj-' + name + '.md')
+    blocks = mj_blocks(mjf) if (not JAN or os.path.exists(mjf)) else []
     for k, v in json.load(open(f)).items():
         if blocks: MJB[str(int(k))] = blocks
         EX.setdefault(k, []).extend(v)
