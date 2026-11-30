@@ -19,7 +19,7 @@ ${c.rot?`#c{transform:rotate(${c.rot}deg)}`:''}${c.wrap?'p{white-space:normal;di
 ${c.shadow?'#c{text-shadow:0 2px 14px rgba(0,0,0,.55)}':''}
 #lg{position:absolute;${c.logo||'bottom:48px;right:56px'};width:170px;opacity:.7}#lg svg{width:100%;height:auto;display:block}</style></head><body>
 ${c.mode==='grid'?'<div id="paper"><div id="holes">'+'<i></i>'.repeat(14)+'</div></div>':''}
-<div id="c">${c.html?c.html:`${c.label?`<div class="lab">${c.label}</div>`:''}<h1>${c.h}</h1><div class="bar"></div>${c.items.map(x=>`<p>${x}</p>`).join('')}${c.sm?`<div class="sm">${c.sm}</div>`:''}`}</div><div id="lg">${logo}</div></body></html>`;
+${c.extra||""}<div id="c">${c.html?c.html:`${c.label?`<div class="lab">${c.label}</div>`:''}<h1>${c.h}</h1><div class="bar"></div>${c.items.map(x=>`<p>${x}</p>`).join('')}${c.sm?`<div class="sm">${c.sm}</div>`:''}`}</div><div id="lg">${logo}</div></body></html>`;
 fs.writeFileSync(outPath+'.html',html);
 const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1350}});
 await p.goto('file://'+outPath+'.html'); await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(200);
