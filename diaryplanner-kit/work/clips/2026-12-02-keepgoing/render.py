@@ -1,0 +1,362 @@
+# clip 2 Dec 2026 "ทำต่อไปเถอะ" renderer. usage: python3 render.py <f0> <f1>  (frames -> fr/%05d.jpg)
+import sys, os, json, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+sys.path.insert(0, os.path.expanduser('~/.claude/skills/diaryplanner-illustrated-clip/engine/v2'))
+import fx
+W, H, FPS = 1080, 1920, 24
+END = 84.6
+TL = json.load(open('tl.json'))
+FK = '/home/user/powerpoint-coachtarn/diaryplanner-kit/fonts/'
+FB = FK + 'LINESeedSansTH_XBd.ttf'; FBD = FK + 'LINESeedSansTH_Bd.ttf'
+HAND = '/home/user/powerpoint-coachtarn/studio/fonts/g/Sriracha-Regular.ttf'
+INK = (58, 36, 24); BRN = (196, 98, 45); CRM = (255, 248, 234); MUS = (245, 197, 66)
+_F = {}
+def font(p, s):
+    if (p, s) not in _F: _F[(p, s)] = ImageFont.truetype(p, s, layout_engine=ImageFont.Layout.RAQM)
+    return _F[(p, s)]
+_A = {}
+def A(n):
+    if n not in _A:
+        p = 'a/' + n + '.png'
+        if n == 'logo': p = os.path.expanduser('~/.claude/skills/diaryplanner-illustrated-clip/engine/cover/logo_cream.png')
+        _A[n] = Image.open(p).convert('RGBA')
+    return _A[n]
+def clamp(x, a=0., b=1.): return max(a, min(b, x))
+def ease(x): x = clamp(x); return x * x * (3 - 2 * x)
+def eout(x): x = clamp(x); return 1 - (1 - x) ** 3
+def spring(x): x = clamp(x, 0, 3); return 1 - math.exp(-6 * x) * math.cos(9 * x)
+def lerp(a, b, k): return a + (b - a) * k
+
+def paste(c, im, x, y, anchor='c', alpha=1.0, rot=0, s=1.0):
+    if s != 1: im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.BILINEAR)
+    if rot: im = im.rotate(rot, Image.BICUBIC, expand=True)
+    if alpha < 1: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * alpha)))
+    w, h = im.size
+    x0, y0 = {'bc': (x - w / 2, y - h), 'c': (x - w / 2, y - h / 2), 'tl': (x, y)}[anchor]
+    c.alpha_composite(im, (int(round(x0)), int(round(y0)))) if 0 <= x0 and 0 <= y0 and x0 + w <= c.width and y0 + h <= c.height else _paste_clip(c, im, int(round(x0)), int(round(y0)))
+def _paste_clip(c, im, x0, y0):
+    l = Image.new('RGBA', c.size, (0, 0, 0, 0)); l.paste(im, (x0, y0), im); c.alpha_composite(l)
+
+def cover(n, z=1.0, cx=.5, cy=.5):
+    im = A(n); s = max(W / im.width, H / im.height) * z
+    nw, nh = im.width * s, im.height * s
+    x0 = clamp(cx * nw - W / 2, 0, nw - W); y0 = clamp(cy * nh - H / 2, 0, nh - H)
+    box = (x0 / s, y0 / s, (x0 + W) / s, (y0 + H) / s)
+    out = im.transform((W, H), Image.EXTENT, box, Image.BICUBIC)
+    return out, (s, x0, y0)
+def to_screen(T, x, y): s, x0, y0 = T; return x * s - x0, y * s - y0
+
+_PB = {}
+def paperbg(col=(253, 240, 214), seed=3):
+    k = (col, seed)
+    if k not in _PB:
+        c = Image.new('RGBA', (W, H), col + (255,)); d = ImageDraw.Draw(c, 'RGBA'); r = np.random.default_rng(seed)
+        for _ in range(900):
+            x, y = r.integers(0, W), r.integers(0, H); d.point((x, y), fill=(190, 140, 90, 40))
+        _PB[k] = c.filter(ImageFilter.GaussianBlur(2))
+    return _PB[k].copy()
+
+def card(c, n, w, cx, cy, rot, s=1.0):
+    im = A(n); k = w / im.width * s
+    im2 = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    sh = Image.new('RGBA', (im2.width + 60, im2.height + 60), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle((30, 30, 30 + im2.width, 30 + im2.height), fill=(110, 60, 20, 70))
+    sh = sh.filter(ImageFilter.GaussianBlur(14))
+    paste(c, sh, cx + 10, cy + 16, 'c', rot=rot)
+    fr = Image.new('RGBA', (im2.width + 36, im2.height + 36), (255, 250, 240, 255)); fr.paste(im2, (18, 18))
+    paste(c, fr, cx, cy, 'c', rot=rot)
+    # tape
+    tp = Image.new('RGBA', (190, 52), (246, 212, 107, 205))
+    paste(c, tp, cx, cy - fr.height / 2 + 6, 'c', rot=rot - 4)
+
+def hand_img(text, size, col=(40, 38, 70)):
+    f = font(HAND, size); b = f.getbbox(text)
+    im = Image.new('RGBA', (b[2] - b[0] + 20, int(size * 1.7)), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((10 - b[0], int(size * .25)), text, font=f, fill=col + (255,))
+    return im
+_HI = {}
+def write(c, text, size, x, y, k, col=(40, 38, 70), anchor='l', rot=0):
+    if k <= 0: return
+    key = (text, size, col)
+    if key not in _HI: _HI[key] = hand_img(text, size, col)
+    im = _HI[key]
+    if k < 1:
+        wv = int(im.width * k); m = Image.new('L', im.size, 0)
+        g = np.zeros(im.size[::-1], np.float32); xs = np.arange(im.width)
+        ramp = np.clip((wv - xs) / 18.0, 0, 1); g[:] = ramp; m = Image.fromarray((g * 255).astype('uint8'))
+        a = Image.fromarray((np.asarray(im.getchannel('A')).astype(np.float32) * g).astype('uint8'))
+        im = im.copy(); im.putalpha(a)
+    if anchor == 'c': paste(c, im, x, y, 'c', rot=rot)
+    else: paste(c, im, x, y - im.height / 2, 'tl', rot=rot)
+
+def drop(d, x, y, r=11, col=(140, 190, 225, 235)):
+    d.ellipse((x - r, y - r, x + r, y + r), fill=col); d.polygon([(x - r * .8, y - r * .4), (x + r * .8, y - r * .4), (x, y - r * 2.4)], fill=col)
+
+def bubbles(c, t, t0, seed=1, n=7, area=(80, 1000, 300, 1500), alpha=1.0):
+    r = np.random.default_rng(seed); names = ['p_bub1', 'p_bub2', 'p_bub3', 'p_bub4', 'p_bub5']
+    for i in range(n):
+        nm = names[i % 5]; sz = r.uniform(.18, .45) * (0.6 if nm == 'p_bub1' else 1)
+        x = r.uniform(area[0], area[1]); y0 = r.uniform(area[2] + 400, area[3] + 300); sp = r.uniform(60, 130); ph = r.uniform(0, 6)
+        dt = t - t0 - i * 0.15
+        if dt < 0: continue
+        y = y0 - sp * dt; xx = x + 18 * math.sin(dt * 1.6 + ph)
+        a = alpha * ease(dt / 0.5)
+        paste(c, A(nm), xx, y, 'c', alpha=a, s=sz * (0.9 + 0.1 * spring(dt)))
+
+def notebook(t, seed=5):
+    # code-drawn top-down lined notebook on a desk
+    if 'nb' not in _PB:
+        c = Image.new('RGBA', (W, H), (214, 150, 86, 255)); d = ImageDraw.Draw(c, 'RGBA'); r = np.random.default_rng(seed)
+        for y in range(0, H, 9):
+            d.line((0, y + r.integers(-2, 3), W, y + r.integers(-2, 3)), fill=(180, 110, 55, int(r.integers(10, 40))), width=int(r.integers(1, 4)))
+        d.rounded_rectangle((104, 214, 1004, 1514), 8, fill=(120, 70, 30, 70))
+        d.rounded_rectangle((90, 200, 990, 1500), 8, fill=(255, 249, 232, 255))
+        for y in range(330, 1480, 82): d.line((130, y, 960, y), fill=(150, 185, 215, 255), width=3)
+        d.line((215, 214, 215, 1490), fill=(225, 120, 110, 230), width=3)
+        for y in range(250, 1480, 64):
+            d.ellipse((76, y, 112, y + 22), outline=(70, 60, 60, 255), width=5)
+        for _ in range(1500):
+            x, y = r.integers(90, 990), r.integers(200, 1500); d.point((x, y), fill=(200, 170, 120, 50))
+        _PB['nb'] = c
+    return _PB['nb'].copy()
+NB_LINE = lambda i: 330 + 82 * i - 38   # baseline-ish centre of writing row i
+
+def flag(d, x, y, k):
+    if k <= 0: return
+    h = 120 * eout(k); d.line((x, y, x, y - h), fill=INK + (255,), width=6)
+    if k > .5: d.polygon([(x, y - h), (x + 70 * eout((k - .5) * 2), y - h + 25), (x, y - h + 50)], fill=(214, 72, 44, 255))
+
+def calendar(c, t, t0, t1):
+    d = ImageDraw.Draw(c, 'RGBA')
+    x0, y0, cw, ch = 110, 360, 123, 150
+    d.rounded_rectangle((x0 - 30, y0 - 150, x0 + 7 * cw + 30, y0 + 5 * ch + 30), 24, fill=(255, 250, 238, 255), outline=BRN + (255,), width=5)
+    d.text((540, y0 - 80), 'หนึ่งเดือน', font=font(FB, 64), fill=INK, anchor='mm')
+    for i in range(30):
+        cx, cy = x0 + (i % 7) * cw, y0 + (i // 7) * ch
+        d.rounded_rectangle((cx + 8, cy + 8, cx + cw - 8, cy + ch - 8), 14, outline=(200, 150, 100, 255), width=3)
+        d.text((cx + 22, cy + 18), str(i + 1), font=font(FBD, 28), fill=(150, 100, 60), anchor='la')
+        k = (t - t0) / (t1 - t0) * 30 - i
+        if k > 0:
+            q = eout(k * 2)
+            a = (cx + 34, cy + 88); b = (cx + 56, cy + 112); e = (cx + 98, cy + 52)
+            if q < .4: d.line((a, (lerp(a[0], b[0], q / .4), lerp(a[1], b[1], q / .4))), fill=(214, 72, 44, 255), width=9)
+            else:
+                d.line((a, b), fill=(214, 72, 44, 255), width=9)
+                kk = (q - .4) / .6; d.line((b, (lerp(b[0], e[0], kk), lerp(b[1], e[1], kk))), fill=(214, 72, 44, 255), width=9)
+
+def papers(c, t, t0):
+    d = ImageDraw.Draw(c, 'RGBA'); r = np.random.default_rng(11)
+    for i in range(14):
+        dt = t - t0 - i * 0.12
+        if dt < 0: break
+        k = spring(dt * 1.4); x = 540 + r.uniform(-260, 260); y = 1180 - i * 18 + r.uniform(-10, 10); rot = r.uniform(-14, 14)
+        sh = Image.new('RGBA', (300, 210), (255, 250, 238, 255)); sd = ImageDraw.Draw(sh)
+        sd.rectangle((0, 0, 299, 209), outline=(196, 98, 45), width=4)
+        for yy in range(40, 200, 32): sd.line((26, yy, 270 - r.integers(0, 80), yy), fill=(170, 140, 110), width=5)
+        paste(c, sh, x, y - 60 * (1 - k), 'c', rot=rot, s=0.85 + 0.15 * k)
+
+def chart(c, t, t0, t1):
+    d = ImageDraw.Draw(c, 'RGBA')
+    pts = [(520, 1150), (600, 1100), (660, 1020), (740, 980), (800, 860), (870, 780), (920, 650), (960, 540)]
+    k = clamp((t - t0) / (t1 - t0)) * (len(pts) - 1)
+    for i in range(len(pts) - 1):
+        if k <= i: break
+        q = clamp(k - i); a, b = pts[i], pts[i + 1]; e = (lerp(a[0], b[0], q), lerp(a[1], b[1], q))
+        n = int(12 * q) + 1
+        for j in range(n):
+            u = j / 12; v = min(1, u + 1 / 24)
+            if u > q: break
+            d.line((lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[0], b[0], min(v, q)), lerp(a[1], b[1], min(v, q))), fill=BRN + (255,), width=9)
+    for i, p in enumerate(pts):
+        if k >= i:
+            rr = 16 * spring((k - i) * .8); d.ellipse((p[0] - rr, p[1] - rr, p[0] + rr, p[1] + rr), fill=MUS + (255,), outline=INK + (255,), width=4)
+    flag(d, pts[-1][0], pts[-1][1] - 18, (k - (len(pts) - 1)) + clamp((t - t1) * 2))
+
+def caption(c, t):
+    for L in TL['lines']:
+        a = L['start'] - 0.05; b = L['end'] + 0.25
+        if not (a <= t <= b + 0.2): continue
+        n = len(L['seg_starts']); k = sum(1 for s in L['seg_starts'] if t >= s - 0.05); k = max(1, k)
+        im = Image.open(f"cap/l{L['i']}_s{k}.png")
+        # fade between states
+        sk = L['seg_starts'][k - 1]
+        if k > 1 and t - sk < 2 / FPS:
+            prev = Image.open(f"cap/l{L['i']}_s{k-1}.png")
+            q = (t - sk) / (2 / FPS)
+            if prev.size == im.size: im = Image.blend(prev, im, clamp(q))
+        din = clamp((t - a) / (4 / FPS)); dout = clamp((b - t) / (4 / FPS))
+        s = (0.9 + 0.1 * eout(din)) * (0.85 + 0.15 * dout); al = min(din, dout)
+        if al <= 0: return
+        cy = L.get('cy', CAPY(t))
+        paste(c, im.convert('RGBA'), 540, cy, 'c', alpha=al, s=s)
+        return
+
+# ---------------- shots ----------------
+SH = []  # (t0, t1, fn, opts)
+def shot(t0, t1, **o):
+    def deco(fn): SH.append((t0, t1, fn, o)); return fn
+    return deco
+def CAPY(t):
+    for t0, t1, fn, o in SH:
+        if t0 <= t < t1: return o.get('cy', 1650)
+    return 1650
+
+@shot(0, 5.65)
+def s_bed(t, u):
+    im, _ = cover('bg_bedback', 1.03 + 0.07 * ease(u), .5, .42); return im
+@shot(5.65, 8.87)
+def s_laptop(t, u):
+    c = paperbg(); card(c, 'bg_laptop', 860, 540, 800, -2, 1.0 + 0.06 * ease(u)); return c
+@shot(8.87, 13.17)
+def s_tired(t, u):
+    c = paperbg((250, 234, 210), 4); card(c, 'bg_tired', 860, 540, 800, 2, 1.06 - 0.05 * ease(u)); return c
+@shot(13.17, 17.2)
+def s_window(t, u):
+    im, T = cover('bg_window', 1.02 + 0.05 * ease(u), .45, .6)
+    d = ImageDraw.Draw(im, 'RGBA'); sx, sy = to_screen(T, 405, 985)
+    for i in range(10):
+        ph = (t * 1.3 + i * 0.37) % 1.0; x = sx + (i * 37 % 140) - 70
+        y = sy - 700 + ph * 700
+        if ph < .95: drop(d, x, y, 12)
+    for i in range(3):
+        ph = (t * 1.1 + i * .33) % 1; rr = 20 + 60 * ph
+        d.ellipse((sx - rr * 1.6, sy - rr * .35, sx + rr * 1.6, sy + rr * .35), outline=(170, 210, 235, int(200 * (1 - ph))), width=4)
+    return im
+@shot(17.2, 21.18)
+def s_roots(t, u):
+    im, T = cover('bg_window', 2.3 + 0.25 * ease(u), 405 / 816, 1060 / 1456)
+    d = ImageDraw.Draw(im, 'RGBA')
+    cx, top = to_screen(T, 405, 1000); s = T[0]
+    k = ease((t - 17.5) / 3.0)
+    r = np.random.default_rng(4)
+    for b in range(7):
+        x = cx + r.uniform(-40, 40) * s / 2; y = top; ang = math.pi / 2 + r.uniform(-.7, .7); L = r.uniform(260, 420)
+        steps = int(18 * k)
+        for j in range(steps):
+            ang += r.uniform(-.35, .35); nx = x + math.cos(ang) * L / 18; ny = y + math.sin(ang) * L / 18
+            d.line((x, y, nx, ny), fill=(255, 240, 205, 235), width=max(5, int(16 - j * .6))); x, y = nx, ny
+            if j % 4 == 3 and r.random() < .7:
+                a2 = ang + r.choice([-1, 1]) * .9; d.line((x, y, x + math.cos(a2) * 80, y + math.sin(a2) * 80), fill=(255, 240, 205, 210), width=6)
+    if k > .4:
+        rr = 300; q = eout((k - .4) / .6)
+        d.arc((cx - rr * 1.3, top - 20, cx + rr * 1.3, top + rr * 1.9), 200, 200 + 330 * q, fill=(214, 72, 44, 230), width=7)
+    return im
+@shot(21.18, 23.03)
+def s_paper1(t, u):
+    c = paperbg((252, 236, 205), 6); paste(c, A('r_paper'), 520, H + 30, 'bc', s=1.55 + 0.05 * ease(u)); bubbles(c, t, 21.3, 2, 5, (880, 1030, -150, 250)); return c
+@shot(23.03, 28.43, cy=1700)
+def s_grow(t, u):
+    c = paperbg((253, 244, 226), 7); im = A('bg_grow'); hh = 1150; k = hh / im.height
+    w = im.width * k; x = lerp(0, -(w - W), ease(u))
+    paste(c, im.resize((int(w), hh), Image.LANCZOS), x, 280, 'tl'); return c
+@shot(28.43, 34.38)
+def s_research(t, u):
+    c = paperbg((253, 240, 214), 8); papers(c, t, 28.6)
+    d = ImageDraw.Draw(c, 'RGBA'); t2 = 31.6
+    if t >= t2:
+        k = eout((t - t2) / 1.2); n = int(round(138 * k)); s = 1 + 0.08 * (1 - spring((t - t2) * 1.5))
+        ft = font(FB, int(290 * s))
+        d.text((540, 560), str(n), font=ft, fill=BRN, anchor='mm', stroke_width=10, stroke_fill=(255, 248, 234))
+        d.text((540, 790), 'งานวิจัย', font=font(FB, 82), fill=INK, anchor='mm')
+    return c
+@shot(34.38, 40.28)
+def s_chart(t, u):
+    c = paperbg((252, 242, 222), 9); d = ImageDraw.Draw(c, 'RGBA')
+    for x in range(0, W, 60): d.line((x, 300, x, 1300), fill=(220, 190, 150, 60), width=2)
+    for y in range(300, 1300, 60): d.line((0, y, W, y), fill=(220, 190, 150, 60), width=2)
+    chart(c, t, 34.9, 38.6)
+    d.ellipse((140, 1460, 520, 1500), fill=(150, 90, 40, 60))
+    paste(c, A('r_reach'), 330, 1490, 'bc', s=0.92 + 0.02 * math.sin(t * 2))
+    if t > 38.4: d.text((960, 380), 'เป้าหมาย', font=font(FB, 50), fill=INK + (int(255 * clamp((t - 38.4) * 3)),), anchor='mm')
+    return c
+@shot(40.28, 44.12, cy=1700)
+def s_log(t, u):
+    c = notebook(t)
+    rows = ['1 ธ.ค.  อ่าน 2 หน้า', '2 ธ.ค.  อ่าน 3 หน้า', '3 ธ.ค.  อ่าน 2 หน้า', '4 ธ.ค.  อ่าน 4 หน้า']
+    for i, r in enumerate(rows):
+        write(c, r, 58, 240, NB_LINE(i + 1), (t - 40.5 - i * 0.85) / 0.8)
+    return c
+@shot(44.12, 48.16)
+def s_couch(t, u):
+    c = paperbg((250, 236, 212), 10); card(c, 'bg_couch', 820, 540, 780, -1.5, 1.0 + 0.04 * ease(u))
+    k = spring((t - 45.2) * 1.2) if t > 45.2 else 0
+    if k > 0:
+        sh = Image.new('RGBA', (420, 300), (255, 250, 236, 255)); sd = ImageDraw.Draw(sh)
+        sd.rectangle((0, 0, 419, 299), outline=BRN, width=5)
+        for yy in range(60, 290, 60): sd.line((30, yy, 390, yy), fill=(150, 185, 215), width=4)
+        paste(c, sh, lerp(1250, 800, k), lerp(1500, 1180, k), 'c', rot=8)
+    return c
+@shot(48.16, 63.91, cy=1700)
+def s_write(t, u):
+    c = notebook(t)
+    # questions in pencil grey, answers in ink
+    Q = [('1. วันนี้ทำอะไรไปแล้วบ้าง', 48.6, 1.4), ('2. ตอนเริ่ม เราอยากเห็นอะไร', 51.2, 2.0), ('3. พรุ่งนี้ ก้าวเล็กที่สุดคืออะไร', 55.2, 2.4)]
+    rowy = [1, 4, 7]
+    for (q, t0, du), ry in zip(Q, rowy): write(c, q, 54, 235, NB_LINE(ry), (t - t0) / du, (110, 96, 90))
+    write(c, 'อ่านหนังสือได้ 2 หน้า', 62, 260, NB_LINE(2), (t - 59.0) / 1.6)
+    write(c, 'ขออีกแค่ 1 หน้า', 62, 260, NB_LINE(8), (t - 61.4) / 1.4)
+    d = ImageDraw.Draw(c, 'RGBA')
+    if t > 62.9:
+        q = eout((t - 62.9) / .7); d.arc((240, NB_LINE(8) - 55, 700, NB_LINE(8) + 60), -90, -90 + 360 * q, fill=(214, 72, 44, 230), width=7)
+    return c
+@shot(63.91, 68.05)
+def s_month(t, u):
+    c = paperbg((253, 241, 218), 12); calendar(c, t, 64.4, 67.6); return c
+@shot(68.05, 71.12)
+def s_bloom(t, u):
+    c = paperbg((253, 244, 226), 7); im = A('bg_grow'); hh = int(1500 + 250 * ease(u)); k = hh / im.height
+    w = im.width * k; paste(c, im.resize((int(w), hh), Image.LANCZOS), W - w + 40, 160, 'tl')
+    bubbles(c, t, 68.3, 5, 8, (120, 980, 300, 900)); return c
+@shot(71.12, 73.63)
+def s_paper2(t, u):
+    c = paperbg((252, 236, 205), 6); paste(c, A('r_paper'), 470, H + 380, 'bc', s=2.05 + 0.06 * ease(u)); bubbles(c, t, 71.2, 8, 5, (900, 1040, -250, 150)); return c
+@shot(73.63, 77.9)
+def s_close(t, u):
+    im, _ = cover('end1', 1.0 + 0.04 * ease(u))
+    write(im, 'ยังไม่เห็นผล', 96, 560, 760, (t - 74.1) / 1.0, (35, 40, 80), 'c', rot=0)
+    write(im, 'ไม่ได้แปลว่าไม่มีผล', 96, 560, 930, (t - 75.6) / 1.4, (35, 40, 80), 'c', rot=0)
+    return im
+@shot(77.9, END + 1)
+def s_logo(t, u):
+    im, _ = cover('end4', 1.0 + 0.03 * ease(u))
+    d = ImageDraw.Draw(im, 'RGBA')
+    if t > 78.5:
+        a = int(255 * clamp((t - 78.5) * 3))
+        tmp = Image.new('RGBA', (600, 90), (0, 0, 0, 0)); ImageDraw.Draw(tmp).text((300, 45), 'Diary Planner', font=font(FBD, 44), fill=(21, 12, 8, a), anchor='mm')
+        paste(im, tmp, 528, 710, 'c', rot=5)
+    write(im, 'ทุกความตั้งใจ', 88, 540, 930, (t - 80.4) / 1.2, (47, 35, 123), 'c', rot=7)
+    write(im, 'คือเส้นทางของคุณ', 88, 548, 1060, (t - 82.1) / 1.4, (47, 35, 123), 'c', rot=7)
+    return im
+
+def frame(fi):
+    t = fi / FPS
+    for i, (t0, t1, fn, o) in enumerate(SH):
+        if t0 <= t < t1: break
+    u = (t - t0) / (t1 - t0)
+    c = fn(t, u).convert('RGBA')
+    # punch-in on cut
+    dt = t - t0
+    if i > 0 and dt < 0.3:
+        z = 1 + 0.05 * (1 - eout(dt / 0.3)); cw, ch = W / z, H / z
+        c = c.crop(((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2)).resize((W, H), Image.BILINEAR)
+    if t < 73.63:
+        lg = A('logo'); s = 300 / lg.width
+        if 'lgs' not in _A:
+            l2 = lg.resize((round(lg.width * s), round(lg.height * s)), Image.LANCZOS)
+            sh = Image.new('RGBA', (l2.width + 60, l2.height + 60), (0, 0, 0, 0)); sh.paste((60, 30, 10, 255), (30, 30), l2)
+            sh = sh.filter(ImageFilter.GaussianBlur(9)); sh.putalpha(sh.getchannel('A').point(lambda v: int(v * .75)))
+            out = Image.new('RGBA', sh.size, (0, 0, 0, 0)); out.alpha_composite(sh, (2, 4)); out.alpha_composite(l2, (30, 30)); _A['lgs'] = out
+        paste(c, _A['lgs'], W - 44 - 150, 196, 'c', alpha=0.95)
+    caption(c, t)
+    out = fx.look(c.convert('RGB'), t, fi, warm=1.0 if t < 73.63 else 0.3, leak=1.0 if t < 73.63 else 0.35)
+    if i > 0 and dt < 2 / FPS:
+        out = Image.blend(out, Image.new('RGB', (W, H), (255, 246, 228)), 0.25 * (1 - dt * FPS / 2))
+    return out
+
+if __name__ == '__main__':
+    os.makedirs('fr', exist_ok=True)
+    f0, f1 = int(sys.argv[1]), int(sys.argv[2])
+    for fi in range(f0, f1):
+        frame(fi).save(f'fr/{fi:05d}.jpg', quality=92)
