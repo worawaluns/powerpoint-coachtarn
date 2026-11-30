@@ -5,7 +5,7 @@ const TL=JSON.parse(fs.readFileSync('tl.json','utf8'));
 const css=`@font-face{font-family:L;src:url('file://${FK}LINESeedSansTH_XBd.ttf')}@font-face{font-family:S;src:url('file://${FK}SoiBold.otf')}
 *{margin:0;padding:0;box-sizing:border-box}body{background:transparent;width:1080px}
 .wrap{padding:30px;display:inline-block}
-.card{display:inline-block;position:relative;background:#FFF8EA;border:5px solid #C4622D;border-radius:26px;padding:22px 36px 26px;text-align:center;box-shadow:0 8px 0 rgba(120,60,20,.18);transform:rotate(-1deg)}
+.card{display:inline-block;position:relative;background:#FFF8EA;border:5px solid #C4622D;border-radius:26px;padding:22px 36px 26px;text-align:left;box-shadow:0 8px 0 rgba(120,60,20,.18);transform:rotate(-1deg)}
 .tape{position:absolute;top:-20px;left:50%;width:150px;height:38px;margin-left:-75px;background:rgba(246,212,107,.85);transform:rotate(-3deg)}
 .t{font-size:54px;line-height:1.42;color:#3A2418;max-width:728px}.row{white-space:nowrap}.w{white-space:nowrap}
 .w{visibility:hidden}.w.on{visibility:visible}.hide .card{visibility:hidden}.hide .card .w.on{visibility:visible}
@@ -17,7 +17,7 @@ const out=[];
 for(const L of TL.lines){
   const fam='L';
   const words=await p.evaluate(([rows,key,fam])=>{const seg=new Intl.Segmenter('th',{granularity:'word'});
-    const t=document.getElementById('t');t.innerHTML='';t.style.fontFamily=fam;t.style.fontSize=(fam=='S'?60:54)+'px';const W=[];
+    const t=document.getElementById('t');t.innerHTML='';t.style.fontFamily=fam;t.style.fontSize='62px';const W=[];
     for(const r of rows){const d=document.createElement('div');d.className='row';const txt=r.join(' ');
       // key range
       const ks=key?txt.indexOf(key):-1, ke=ks+(key||'').length; let off=0;
@@ -30,9 +30,17 @@ for(const L of TL.lines){
         else sp.textContent=s;
         d.appendChild(sp);W.push(s);}
       t.appendChild(d);}
-    const cd=document.querySelector('.card');let fs=parseInt(t.style.fontSize);while(cd.getBoundingClientRect().width>800&&fs>36){fs--;t.style.fontSize=fs+'px'}
+    const cd=document.querySelector('.card');let fs=62;while(cd.getBoundingClientRect().width>800&&fs>40){fs--;t.style.fontSize=fs+'px'}
     return W;},[L.rows,L.key,fam]);
   const el=await p.$('#w');
+  await p.evaluate(()=>{const cd=document.querySelector('.card');cd.style.width=cd.getBoundingClientRect().width+'px'});
+  const nrows=await p.evaluate(()=>document.querySelectorAll('.row').length);
+  for(let r=1;r<=nrows;r++){
+    await p.evaluate(r=>{document.querySelectorAll('.w').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.row').forEach((x,j)=>x.style.display=j<r?'':'none')},r);
+    await el.screenshot({path:`cap2/l${L.i}_box${r}.png`,omitBackground:true});
+  }
+  await p.evaluate(()=>document.querySelectorAll('.row').forEach(x=>x.style.display=''));
+  const rowOf=await p.evaluate(()=>[...document.querySelectorAll('.w')].map(w=>[...document.querySelectorAll('.row')].indexOf(w.parentElement)));
   // box only
   await p.evaluate(()=>{document.querySelectorAll('.w').forEach(s=>s.classList.remove('on'));document.getElementById('w').classList.remove('hide')});
   await el.screenshot({path:`cap2/l${L.i}_box.png`,omitBackground:true});
@@ -41,6 +49,7 @@ for(const L of TL.lines){
     await el.screenshot({path:`cap2/l${L.i}_w${k}.png`,omitBackground:true});
   }
   await p.evaluate(()=>document.getElementById('w').classList.remove('hide'));
-  out.push({i:L.i,words});
+  await p.evaluate(()=>{document.querySelector('.card').style.width=''});
+  out.push({i:L.i,words,rowOf});
 }
 fs.writeFileSync('words.json',JSON.stringify(out,null,1)); await b.close(); console.log('ok');
