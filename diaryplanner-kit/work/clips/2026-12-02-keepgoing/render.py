@@ -8,7 +8,7 @@ import fx
 W, H, FPS = 1080, 1920, 24
 TL = json.load(open('tl.json'))
 TM = json.load(open('tmap.json')); KEEP = TM['keep']
-NEWDUR = sum(b - a for a, b in KEEP); END = NEWDUR + 2.0
+NEWDUR = sum(b - a for a, b in KEEP); END = NEWDUR + 1.2
 def fwd(t):
     acc = 0
     for a, b in KEEP:
@@ -194,6 +194,7 @@ _CI = {}
 def capimg(p):
     if p not in _CI: _CI[p] = Image.open(p).convert('RGBA')
     return _CI[p]
+WORDS = json.load(open('words.json'))
 LT = []
 def buildLT():
     for j, L in enumerate(TL['lines']):
@@ -207,9 +208,11 @@ def caption(c, tn, cy):
     if not LT: buildLT()
     for L, (a, b, wts) in zip(TL['lines'], LT):
         if not (a <= tn <= b): continue
-        box = capimg(f"cap2/l{L['i']}_box.png")
+        full = capimg(f"cap2/l{L['i']}_box.png")
         din = clamp((tn - a) / (4 / FPS)); dout = clamp((b - tn) / (4 / FPS))
-        lay = box.copy()
+        ro = WORDS[L['i']]['rowOf']; nv = sum(1 for x in wts if tn >= x - 0.03)
+        nr = (max(ro[:max(1, nv)]) + 1) if ro else 1
+        lay = Image.new('RGBA', full.size, (0, 0, 0, 0)); bx = capimg(f"cap2/l{L['i']}_box{nr}.png"); lay.alpha_composite(bx, (0, 0))
         for k, wt0 in enumerate(wts):
             q = (tn - wt0 + 0.03) / (3 / FPS)
             if q <= 0: break
@@ -234,28 +237,56 @@ def CAPY(t):
 
 @shot(0, 5.65)
 def s_bed(t, u):
-    im, _ = cover('bg_bedback', 1.03 + 0.07 * ease(u), .5, .42); return im
+    im, T = cover('bg_bedback', 1.0 + 0.12 * eout(u), .55, .40)
+    px, py = to_screen(T, 925, 1010); g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    a = int(70 + 50 * math.sin(t * 4.2)); rr = 150 * T[0]
+    gd.ellipse((px - rr * 1.2, py - rr * 1.6, px + rr * 1.2, py + rr * 1.6), fill=(235, 245, 255, a))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(40))); return im
 @shot(5.65, 8.87)
 def s_laptop(t, u):
-    c = paperbg(); card(c, 'bg_laptop', 640, 540, 690, -2, 1.0 + 0.06 * ease(u)); return c
+    c = paperbg(); card(c, 'bg_laptop', 640, 540, 610, -2, 1.0 + 0.06 * ease(u)); return c
 @shot(8.87, 13.17)
 def s_tired(t, u):
-    c = paperbg((250, 234, 210), 4); card(c, 'bg_tired', 640, 540, 690, 2, 1.06 - 0.05 * ease(u)); return c
-@shot(13.17, 17.2, cy=330)
+    c = paperbg((250, 234, 210), 4); card(c, 'bg_tired', 640, 540, 610, 2, 1.06 - 0.05 * ease(u)); return c
+_WX = {}
+def window_full(z):
+    im = A('bg_window'); sc = 1080 / im.width * z
+    key = round(z, 3)
+    if key not in _WX:
+        w, h = round(im.width * sc), round(im.height * sc)
+        big = im.resize((w, h), Image.LANCZOS)
+        off = int(1130 - 1215 * sc)          # pot bottom (y 1215) lands at y 1130
+        c = Image.new('RGBA', (W, H)); x0 = (W - w) // 2
+        c.alpha_composite(big, (x0, 0), (0, max(0, -off)))
+        top = h - max(0, -off)
+        col = tuple(int(v) for v in np.asarray(big.convert('RGB').crop((w // 3, h - 230, 2 * w // 3, h - 170))).reshape(-1, 3).mean(0))
+        fill = Image.new('RGBA', (W, H - top + 80), col + (255,)); fd = ImageDraw.Draw(fill, 'RGBA'); r = np.random.default_rng(9)
+        for yy in range(0, fill.height, 7):
+            fd.line((0, yy + r.integers(-2, 3), W, yy + r.integers(-2, 3)), fill=(200, 120, 40, int(r.integers(10, 45))), width=int(r.integers(2, 5)))
+        fd.line((0, 30, W, 18), fill=(60, 40, 30, 200), width=5)
+        c.alpha_composite(fill.filter(ImageFilter.GaussianBlur(1)), (0, top - 80))
+        _WX[key] = (c, (sc, -x0, -off))
+    return _WX[key]
+@shot(13.17, 17.2)
 def s_window(t, u):
-    im, T = cover('bg_window', 1.02 + 0.05 * ease(u), .45, .6)
-    d = ImageDraw.Draw(im, 'RGBA'); sx, sy = to_screen(T, 405, 985)
-    for i in range(16):
-        ph = (t * 1.3 + i * 0.37) % 1.0; x = sx + (i * 37 % 140) - 70
-        y = sy - 700 + ph * 700
-        if ph < .95: drop(d, x, y, 17)
+    c = paperbg((250, 238, 214), 13); wpx = 760
+    card(c, 'bg_window_c', wpx, 540, 575, 0, 1.0)
+    s_ = wpx / 816; X0 = 540 - 816 * s_ / 2; Y0 = 575 - 1110 * s_ / 2
+    d = ImageDraw.Draw(c, 'RGBA'); sx, sy = X0 + 405 * s_, Y0 + (985 - 180) * s_
+    for i in range(7):
+        ph = (t * 1.6 + i * 0.143) % 1.0; x = sx + ((i * 23) % 70) - 35
+        y = sy - 160 + ph * 160
+        if ph < .93: drop(d, x, y, 12)
     for i in range(3):
-        ph = (t * 1.1 + i * .33) % 1; rr = 20 + 60 * ph
+        ph = (t * 1.1 + i * .33) % 1; rr = 14 + 40 * ph
         d.ellipse((sx - rr * 1.6, sy - rr * .35, sx + rr * 1.6, sy + rr * .35), outline=(170, 210, 235, int(200 * (1 - ph))), width=4)
-    return im
-@shot(17.2, 21.18, cy=330)
+    # slow push toward the pot
+    z = 1 + 0.09 * ease(u); cw, ch = W / z, H / z; cx = lerp(540, sx, 0.6 * ease(u)); cy = lerp(960, sy, 0.6 * ease(u))
+    x0 = clamp(cx - cw / 2, 0, W - cw); y0 = clamp(cy - ch / 2, 0, H - ch)
+    return c.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BICUBIC)
+@shot(17.2, 21.18)
 def s_roots(t, u):
-    im, T = cover('bg_window', 2.3 + 0.25 * ease(u), 405 / 816, 1060 / 1456)
+    im, T = cover('bg_window', 2.3 + 0.25 * ease(u), 405 / 816, 1180 / 1456)
     d = ImageDraw.Draw(im, 'RGBA')
     cx, top = to_screen(T, 405, 1000); s = T[0]
     k = ease((t - 17.5) / 3.0)
@@ -274,7 +305,7 @@ def s_roots(t, u):
     return im
 @shot(21.18, 23.03)
 def s_paper1(t, u):
-    c = paperbg((252, 236, 205), 6); paste(c, A('r_paper'), 520, H + 30, 'bc', s=1.55 + 0.05 * ease(u)); bubbles(c, t, 21.3, 2, 5, (880, 1030, -150, 250)); return c
+    c = paperbg((252, 236, 205), 6); paste(c, A('r_paper'), 640, H + 30, 'bc', s=1.55 + 0.05 * ease(u)); bubbles(c, t, 21.3, 2, 5, (880, 1030, -150, 250)); return c
 @shot(23.03, 28.43)
 def s_grow(t, u):
     c = paperbg((253, 244, 226), 7); im = A('bg_grow'); hh = 980; k = hh / im.height
@@ -320,19 +351,23 @@ def wline(c, text, size, x, base, k, col=(40, 38, 70), right=848):
         xs = np.arange(im.width); g = np.clip((im.width * k - xs) / 14.0, 0, 1)[None, :]
         a = (np.asarray(im.getchannel('A')).astype(np.float32) * g).astype('uint8'); im = im.copy(); im.putalpha(Image.fromarray(a))
     c.alpha_composite(im, (int(x), int(base - 5 - by)))
+def nbtop(c, z, yimg, yscr, xc=.5):
+    s_ = max(W / c.width, H / c.height) * z; nw, nh = c.width * s_, c.height * s_
+    x0 = clamp(xc * nw - W / 2, 0, nw - W); y0 = clamp(yimg * s_ - yscr, 0, nh - H)
+    return c.transform((W, H), Image.EXTENT, (x0 / s_, y0 / s_, (x0 + W) / s_, (y0 + H) / s_), Image.BICUBIC)
 def nbcover(c, z, cy=.55):
     s_ = max(W / c.width, H / c.height) * z; nw, nh = c.width * s_, c.height * s_
     x0 = clamp(.5 * nw - W / 2, 0, nw - W); y0 = clamp(cy * nh - H / 2, 0, nh - H)
     return c.transform((W, H), Image.EXTENT, (x0 / s_, y0 / s_, (x0 + W) / s_, (y0 + H) / s_), Image.BICUBIC)
-@shot(40.28, 44.12, cy=380)
+@shot(40.28, 44.12)
 def s_log(t, u):
     c = nbimg()
     rows = ['1 ธ.ค.   อ่าน 2 หน้า', '2 ธ.ค.   อ่าน 3 หน้า', '3 ธ.ค.   อ่าน 2 หน้า', '4 ธ.ค.   อ่าน 4 หน้า']
     for i, r in enumerate(rows): wline(c, r, 56, 232, LN[1 + 2 * i], (t - 40.5 - i * 0.85) / 0.8)
-    return nbcover(c, 1.24 + 0.05 * ease(u), .46)
+    return nbtop(c, 1.24 + 0.05 * ease(u), 640, 380)
 @shot(44.12, 48.16)
 def s_couch(t, u):
-    c = paperbg((250, 236, 212), 10); card(c, 'bg_couch', 680, 540, 690, -1.5, 1.0 + 0.04 * ease(u))
+    c = paperbg((250, 236, 212), 10); card(c, 'bg_couch', 680, 540, 620, -1.5, 1.0 + 0.04 * ease(u))
     k = spring((t - 45.2) * 1.2) if t > 45.2 else 0
     if k > 0:
         sh = Image.new('RGBA', (420, 300), (255, 250, 236, 255)); sd = ImageDraw.Draw(sh)
@@ -340,8 +375,7 @@ def s_couch(t, u):
         for yy in range(60, 290, 60): sd.line((30, yy, 390, yy), fill=(150, 185, 215), width=4)
         paste(c, sh, lerp(1250, 790, k), lerp(1400, 1060, k), 'c', rot=8)
     return c
-@shot(48.16, 63.91, cy=380)
-def s_write(t, u):
+def nbdraw(t):
     c = nbimg(); g = (70, 52, 40)
     wline(c, '1. วันนี้ทำอะไรไปแล้วบ้าง', 54, 228, LN[1], (t - 48.6) / 1.4, g)
     wline(c, '2. ตอนเริ่ม เราอยากเห็นอะไร', 54, 228, LN[5], (t - 51.2) / 2.0, g)
@@ -351,7 +385,16 @@ def s_write(t, u):
     d = ImageDraw.Draw(c, 'RGBA')
     if t > 62.9:
         q = eout((t - 62.9) / .7); d.arc((240, LN[10] - 66, 640, LN[10] + 16), -90, -90 + 360 * q, fill=(214, 72, 44, 230), width=5)
-    return nbcover(c, 1.2 + 0.1 * ease(u), .42 + 0.1 * ease(u))
+    return c
+@shot(48.16, 55.0)
+def s_write1(t, u):
+    return nbtop(nbdraw(t), 1.22 + 0.06 * ease(u), 640, 380)
+@shot(55.0, 58.6)
+def s_write2(t, u):
+    return nbtop(nbdraw(t), 1.42 + 0.06 * ease(u), LN[1] - 40, 330 - 40 * ease(u), .48)
+@shot(58.6, 63.91)
+def s_write3(t, u):
+    return nbtop(nbdraw(t), 1.34 + 0.05 * ease(u), LN[1] - 40, 380, .48)
 @shot(63.91, 68.05)
 def s_month(t, u):
     c = paperbg((253, 241, 218), 12); calendar(c, t, 64.4, 67.6); return c
@@ -362,11 +405,11 @@ def s_bloom(t, u):
     bubbles(c, t, 68.3, 5, 8, (120, 980, 300, 900)); return c
 @shot(71.12, 73.63)
 def s_paper2(t, u):
-    c = paperbg((252, 236, 205), 6); paste(c, A('r_paper'), 470, H + 250, 'bc', s=1.85 + 0.06 * ease(u)); bubbles(c, t, 71.2, 8, 5, (900, 1040, -250, 150)); return c
+    c = paperbg((252, 236, 205), 6); paste(c, A('r_paper'), 760, H + 250, 'bc', s=1.7 + 0.06 * ease(u)); bubbles(c, t, 71.2, 8, 5, (900, 1040, -250, 150)); return c
 @shot(73.63, 77.9)
 def s_close(t, u):
     im, _ = cover('end1', 1.0 + 0.04 * ease(u))
-    write(im, 'ยังไม่เห็นผล', 96, 560, 760, (t - 74.1) / 1.0, (35, 40, 80), 'c', rot=0)
+    write(im, 'ยังไม่เห็นผล', 96, 560, 760, (t - 73.85) / 0.9, (35, 40, 80), 'c', rot=0)
     write(im, 'ไม่ได้แปลว่าไม่มีผล', 96, 560, 930, (t - 75.6) / 1.4, (35, 40, 80), 'c', rot=0)
     return im
 @shot(77.9, END + 1)
@@ -381,19 +424,22 @@ def star(d, x, y, r, col):
     d.polygon([(x, y - r), (x + r * .28, y - r * .28), (x + r, y), (x + r * .28, y + r * .28), (x, y + r), (x - r * .28, y + r * .28), (x - r, y), (x - r * .28, y - r * .28)], fill=col)
 @shot(77.9, END + 30)
 def s_logo(t, u):
-    T0 = 78.35; dt = t - T0
+    T0 = 78.6; dt = t - T0
     im, _ = cover('end4bg', 1.02 + 0.06 * ease(u)); dust(im, t)
     lay = A('note_c').copy(); ld = ImageDraw.Draw(lay, 'RGBA')
-    if t > 78.72:
+    if t > 79.0:
         if 'lgd' not in _A:
-            lg = A('logo'); k = 420 / lg.width; l2 = lg.resize((420, round(lg.height * k)), Image.LANCZOS)
+            lg = A('logo'); k = 540 / lg.width; l2 = lg.resize((540, round(lg.height * k)), Image.LANCZOS)
             dk = Image.new('RGBA', l2.size, (27, 22, 48, 255)); dk.putalpha(l2.getchannel('A')); _A['lgd'] = dk
-        q = t - 78.72
+        q = t - 79.0
         paste(lay, _A['lgd'], 412, 192, 'c', rot=5, alpha=clamp(q * 4), s=0.6 + 0.4 * spring(q * 1.4))
-        if q < 1.0:
-            for i in range(8):
-                ang = i * math.pi / 4 + .3; rr = 150 + 170 * eout(q / 0.8)
-                star(ld, 412 + math.cos(ang) * rr * 1.25, 192 + math.sin(ang) * rr * .55, 16 * (1 - q), (245, 160, 50, int(255 * (1 - q))))
+        if q < 1.1:
+            for i in range(12):
+                ang = i * math.pi / 6 + .3; rr = 170 + 210 * eout(q / 0.8)
+                star(ld, 412 + math.cos(ang) * rr * 1.2, 192 + math.sin(ang) * rr * .6, 30 * (1 - q / 1.1), (232, 104, 28, int(255 * (1 - q / 1.1))))
+    if t > 80.1:
+        for i, (sx_, sy_) in enumerate([(120, 150), (700, 140), (90, 300), (730, 300)]):
+            tw = 0.5 + 0.5 * math.sin(t * 4 + i * 1.7); star(ld, sx_, sy_, 10 + 10 * tw, (232, 104, 28, int(140 + 110 * tw)))
     write(lay, 'ทุกความตั้งใจ', 80, 399, 405, (t - 79.9) / 1.3, (47, 35, 123), 'c', rot=5, fp=FBD)
     write(lay, 'คือเส้นทางของคุณ', 80, 406, 530, (t - 81.9) / 1.4, (47, 35, 123), 'c', rot=5, fp=FBD)
     if t > 83.5:
