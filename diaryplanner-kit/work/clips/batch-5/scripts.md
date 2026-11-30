@@ -27,7 +27,7 @@
 18. ค่อยๆ ไปต่อนะคะ
 อ้างอิงงานวิจัย: Harkin, B., et al. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. Psychological Bulletin, 142(2), 198-229.
 ประโยคปิด: ยังไม่เห็นผล ไม่ได้แปลว่าไม่มีผล
-พาดหัวปก: ทำไมเราถึง / [ท้อก่อนเห็นผล]
+พาดหัวปก: ทำมาตั้งนาน / [ทำไมยังไม่เห็นผล] (ไอซ์เลือก 30 พ.ย.)
 
 ---
 
