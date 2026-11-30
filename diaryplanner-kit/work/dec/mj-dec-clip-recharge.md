@@ -1,0 +1,36 @@
+# คลิป แบตใจเหลือน้อย ได้เวลาชาร์จ (4 ธ.ค. 2026 20:00)
+
+ตัวละครใช้ชุดเดิม ไม่เจนใหม่ (ยกเว้นที่บอกไว้) กล่องแรกคือข้อความส่งเจนเสียง ตัวเลขเขียนเป็นคำอ่านแล้ว
+
+```
+[เสียงพากย์ ก๊อปทั้งก้อน เจนรวดเดียว เสียงเดียวทั้งคลิป]
+แบตโทรศัพท์เหลือ 5 เปอร์เซ็นต์ เรารีบหาที่ชาร์จทันที
+แต่แบตในตัวเราเหลือน้อยแค่ไหน เรากลับไม่ค่อยเช็ก
+ทำงานทั้งวัน กลับบ้านมาก็ยังคิดเรื่องงาน
+แบตกายกับแบตใจ เลยไม่เคยเต็มสักที
+ในหัวก็เต็มไปด้วยเรื่องดีและเรื่องร้าย
+เหมือนพื้นที่เก็บข้อมูลที่เต็มจนเครื่องช้า
+ถึงอย่างนั้น เราก็ยังพาตัวเองไปต่อทุกวัน
+งานวิจัยด้านการทำงานพบว่า คนที่เลิกงานแล้วยังคิดเรื่องงานต่อ
+มักเหนื่อยล้ามากกว่าคนที่วางเรื่องงานได้ตอนพัก
+พักแค่ตัว แต่ใจยังไม่ได้พัก แบตก็เลยไม่ขึ้น
+ลองหาเวลาชาร์จตัวเองบ้างนะ
+เขียนลงกระดาษว่า อะไรทำให้แบตเราเพิ่มขึ้น
+เช่น นอนเต็มอิ่ม เดินเล่นตอนเย็น คุยกับเพื่อนสนิท
+อีกฝั่ง เขียนเรื่องที่ค้างในหัวโดยไม่จำเป็น
+เช่น คำพูดของใครบางคนเมื่อเช้า ที่ยังวนอยู่ในหัว
+เรื่องไหนวางได้ ขีดเส้นทับทิ้งไป
+ให้ใจมีที่ว่างพอสำหรับวันพรุ่งนี้
+ชาร์จให้เต็มก่อน แล้วค่อยไปต่อนะคะ
+แบตใจเหลือน้อยเมื่อไร พักชาร์จได้เสมอ
+Diary Planner ทุกความตั้งใจ คือเส้นทางของคุณ
+
+[ภาพ 1 ฉาก ห้องนั่งเล่นตอนเย็นหลังเลิกงาน]
+A cozy small apartment living room at evening after work, a sofa with a cushion, a work bag dropped on the floor, warm lamp light and a dusty blue window, the lower middle left empty for a character, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --style raw --stylize 100
+
+[ภาพ 2 ฉาก ทะเลยามเย็น]
+A calm seaside at sunset seen from a low wall, soft pink and dusty blue sky, gentle waves, the lower middle left empty for a character to sit, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --style raw --stylize 100
+
+[ภาพ 3 ฉาก สมุดมุมบนลงโต๊ะ]
+Straight top-down view of an open lined notebook lying flat on a warm wooden desk, both pages blank and filling most of the frame, a pencil and a phone charger cable at the edges, no writing on the pages, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --style raw --stylize 100
+```
