@@ -370,15 +370,51 @@ def s_close(t, u):
     write(im, 'ไม่ได้แปลว่าไม่มีผล', 96, 560, 930, (t - 75.6) / 1.4, (35, 40, 80), 'c', rot=0)
     return im
 @shot(77.9, END + 1)
+def dust(c, t, seed=21, n=46):
+    d = ImageDraw.Draw(c, 'RGBA'); r = np.random.default_rng(seed)
+    for i in range(n):
+        x0, y0 = r.uniform(0, W), r.uniform(0, H); sp = r.uniform(12, 40); ph = r.uniform(0, 6.3); sz = r.uniform(2, 6)
+        y = (y0 - sp * t) % H; x = x0 + 14 * math.sin(t * 0.7 + ph)
+        a = int(150 + 100 * math.sin(t * 3 + ph)); col = (255, 196, 120, max(0, a)) if i % 3 else (255, 244, 220, max(0, a))
+        d.ellipse((x - sz, y - sz, x + sz, y + sz), fill=col)
+def star(d, x, y, r, col):
+    d.polygon([(x, y - r), (x + r * .28, y - r * .28), (x + r, y), (x + r * .28, y + r * .28), (x, y + r), (x - r * .28, y + r * .28), (x - r, y), (x - r * .28, y - r * .28)], fill=col)
+@shot(77.9, END + 30)
 def s_logo(t, u):
-    im, _ = cover('end4', 1.0 + 0.03 * ease(u))
-    if t > 78.0:
+    T0 = 78.35; dt = t - T0
+    im, _ = cover('end4bg', 1.02 + 0.06 * ease(u)); dust(im, t)
+    lay = A('note_c').copy(); ld = ImageDraw.Draw(lay, 'RGBA')
+    if t > 78.72:
         if 'lgd' not in _A:
             lg = A('logo'); k = 420 / lg.width; l2 = lg.resize((420, round(lg.height * k)), Image.LANCZOS)
             dk = Image.new('RGBA', l2.size, (27, 22, 48, 255)); dk.putalpha(l2.getchannel('A')); _A['lgd'] = dk
-        paste(im, _A['lgd'], 528, 712, 'c', rot=5, alpha=clamp((t - 78.0) * 3), s=0.92 + 0.08 * spring((t - 78.0) * 1.3))
-    write(im, 'ทุกความตั้งใจ', 80, 515, 925, (t - 79.9) / 1.3, (47, 35, 123), 'c', rot=5, fp=FBD)
-    write(im, 'คือเส้นทางของคุณ', 80, 522, 1050, (t - 81.9) / 1.4, (47, 35, 123), 'c', rot=5, fp=FBD)
+        q = t - 78.72
+        paste(lay, _A['lgd'], 412, 192, 'c', rot=5, alpha=clamp(q * 4), s=0.6 + 0.4 * spring(q * 1.4))
+        if q < 1.0:
+            for i in range(8):
+                ang = i * math.pi / 4 + .3; rr = 150 + 170 * eout(q / 0.8)
+                star(ld, 412 + math.cos(ang) * rr * 1.25, 192 + math.sin(ang) * rr * .55, 16 * (1 - q), (245, 160, 50, int(255 * (1 - q))))
+    write(lay, 'ทุกความตั้งใจ', 80, 399, 405, (t - 79.9) / 1.3, (47, 35, 123), 'c', rot=5, fp=FBD)
+    write(lay, 'คือเส้นทางของคุณ', 80, 406, 530, (t - 81.9) / 1.4, (47, 35, 123), 'c', rot=5, fp=FBD)
+    if t > 83.5:
+        q = eout((t - 83.5) / 0.6); pts = []
+        for j in range(int(40 * q) + 2):
+            xx = 150 + j * 11; pts.append((xx, 612 - (xx - 150) * 0.088 + 5 * math.sin(j * .7)))
+        if len(pts) > 1: ld.line(pts, fill=(245, 175, 50, 235), width=11, joint='curve')
+    # light sweep
+    if 83.9 < t < 85.2:
+        q = (t - 83.9) / 1.3; sw = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sw)
+        x = -300 + q * (lay.width + 600); sd.polygon([(x, 0), (x + 120, 0), (x - 160, lay.height), (x - 280, lay.height)], fill=(255, 255, 240, 70))
+        sw = sw.filter(ImageFilter.GaussianBlur(18)); sw.putalpha(Image.fromarray(np.minimum(np.asarray(sw.getchannel('A')), np.asarray(lay.getchannel('A')))))
+        lay.alpha_composite(sw)
+    # drop-in with damped settle, then gentle sway
+    land = eout(dt / 0.45); yoff = -1150 * (1 - land) + (24 * math.sin((dt - .45) * 14) * math.exp(-(dt - .45) * 5) if dt > .45 else 0)
+    rot = (-16 * (1 - land) + (3 * math.sin((dt - .45) * 11) * math.exp(-(dt - .45) * 4) if dt > .45 else 0)) + 0.7 * math.sin(t * 1.3)
+    sc = 1.0 + 0.015 * math.sin(t * 1.1)
+    sh = Image.new('RGBA', (lay.width + 120, lay.height + 120), (0, 0, 0, 0)); sh.paste((10, 15, 40, 150), (60, 60), lay)
+    sh = sh.filter(ImageFilter.GaussianBlur(22)); sh.putalpha(sh.getchannel('A').point(lambda v: int(v * (0.3 + 0.5 * land))))
+    paste(im, sh, 541 + 28, 960 + yoff + 34 + 40 * (1 - land), 'c', rot=rot, s=sc)
+    paste(im, lay, 541, 960 + yoff, 'c', rot=rot, s=sc)
     return im
 
 def frame(fi):
