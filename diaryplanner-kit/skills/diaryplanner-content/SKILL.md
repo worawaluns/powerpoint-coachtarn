@@ -328,3 +328,5 @@ Claude เป็นคนตั้งโพสต์ล่วงหน้า จ
 - TikTok กับ Lemon8 ไม่มี API ที่ใช้ได้ตอนนี้ ต้องทำจากแชทในแอป Claude บน Mac ของไอซ์ (Chrome ล็อกอินไว้ เครื่องตั้งไม่ให้หลับแล้ว) แชทบนคลาวด์ทำไม่ได้
 - บันทึกลิงก์โพสต์ทุกช่องทางลง plan_post_links
 - ทดสอบ IG จริงแล้ว 1 ธ.ค. (โพสต์ขึ้นตั้งแต่ 30 พ.ย. 23:33): https://www.instagram.com/p/DgX2BPDjUkL/ ห้ามโพสต์ IG วันที่ 1 ธ.ค. ซ้ำ
+
+- **ตั้งโพสต์ FB ภาพเดียว (เรียนรู้ 1 ธ.ค. 2026)**: ห้ามตั้งผ่าน /photos พร้อม published=false+scheduled_publish_time ตรงๆ โพสต์จะเป็นแบบ photo (permalink photo.php) คนอื่นไม่เห็นในหน้าโปรไฟล์ เห็นแค่แท็บรูปภาพ ให้อัปโหลดภาพ JPG แบบ published=false temporary=true แล้วสร้างโพสต์ที่ /feed ด้วย attached_media[0]={media_fbid} published=false scheduled_publish_time unpublished_content_type=SCHEDULED แล้วเช็กว่า permalink เป็น /posts/
