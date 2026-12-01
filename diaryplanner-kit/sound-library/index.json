@@ -300,5 +300,23 @@
   "license": "ElevenLabs Starter plan, commercial use, no credit needed",
   "made": "2026-12-01",
   "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "music/calm-piano-guitar-hopeful-86s.mp3",
+  "type": "music",
+  "key": "calm_piano_guitar_86",
+  "prompt": "Gentle warm instrumental, soft felt piano, light fingerpicked acoustic guitar, faint warm pad, ~72 bpm, quiet and tired start, hopeful last third, no vocals/drums/bells",
+  "tags": [
+   "calm",
+   "hopeful",
+   "self-care",
+   "evening"
+  ],
+  "seconds": 86.1,
+  "lead_silence": 0.9,
+  "source": "ElevenLabs music",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-04"
  }
 ]
