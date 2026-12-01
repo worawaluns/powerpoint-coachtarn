@@ -1,0 +1,214 @@
+[
+ {
+  "file": "sfx/sfx_bookopen.mp3",
+  "type": "sfx",
+  "key": "bookopen",
+  "prompt": "opening a soft cover notebook on a wooden desk, gentle paper sound",
+  "tags": [
+   "notebook",
+   "open"
+  ],
+  "seconds": 1.23,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_bubbles.mp3",
+  "type": "sfx",
+  "key": "bubbles",
+  "prompt": "soft light airy bubbles floating, gentle, magical but subtle, no bells",
+  "tags": [
+   "bubbles",
+   "uplift"
+  ],
+  "seconds": 2.04,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_flag.mp3",
+  "type": "sfx",
+  "key": "flag",
+  "prompt": "small paper flag popping up, soft light pluck sound, gentle",
+  "tags": [
+   "goal",
+   "flag"
+  ],
+  "seconds": 0.63,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_notedrop.mp3",
+  "type": "sfx",
+  "key": "notedrop",
+  "prompt": "a sticky note paper landing on a surface with a soft tap, then tape pressed down",
+  "tags": [
+   "ending",
+   "logo card"
+  ],
+  "seconds": 1.04,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_paperslide.mp3",
+  "type": "sfx",
+  "key": "paperslide",
+  "prompt": "a sheet of paper sliding across a table, soft",
+  "tags": [
+   "paper"
+  ],
+  "seconds": 1.04,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_paperstack.mp3",
+  "type": "sfx",
+  "key": "paperstack",
+  "prompt": "several sheets of paper softly landing and stacking on a desk, light paper rustle",
+  "tags": [
+   "paper",
+   "research"
+  ],
+  "seconds": 1.65,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_pencil.mp3",
+  "type": "sfx",
+  "key": "pencil",
+  "prompt": "pencil writing on paper notebook, a few short quick strokes, close mic, quiet room",
+  "tags": [
+   "writing",
+   "notebook"
+  ],
+  "seconds": 1.65,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_pencil_long.mp3",
+  "type": "sfx",
+  "key": "pencil_long",
+  "prompt": "pencil writing a full sentence on paper notebook, continuous gentle strokes, close mic",
+  "tags": [
+   "writing",
+   "notebook"
+  ],
+  "seconds": 3.03,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_pop.mp3",
+  "type": "sfx",
+  "key": "pop",
+  "prompt": "soft warm muted pop, like a small cork, gentle, not cartoonish",
+  "tags": [
+   "pop",
+   "number",
+   "reveal"
+  ],
+  "seconds": 0.63,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_roots.mp3",
+  "type": "sfx",
+  "key": "roots",
+  "prompt": "very soft subtle earthy rustle of soil, quiet, organic",
+  "tags": [
+   "soil",
+   "nature"
+  ],
+  "seconds": 2.04,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_tick.mp3",
+  "type": "sfx",
+  "key": "tick",
+  "prompt": "quick pencil check mark on paper, single short stroke",
+  "tags": [
+   "check",
+   "calendar"
+  ],
+  "seconds": 0.52,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_water.mp3",
+  "type": "sfx",
+  "key": "water",
+  "prompt": "gentle water pouring from a small watering can onto soil in a flower pot, light drips, indoor, close",
+  "tags": [
+   "water",
+   "plant"
+  ],
+  "seconds": 3.03,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_whoosh.mp3",
+  "type": "sfx",
+  "key": "whoosh",
+  "prompt": "soft gentle airy whoosh transition, short, smooth, not harsh",
+  "tags": [
+   "transition",
+   "cut"
+  ],
+  "seconds": 1.04,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "music/warm-piano-hopeful-72s.mp3",
+  "type": "music",
+  "key": "warm-piano-hopeful",
+  "prompt": "warm gentle instrumental, 70 bpm, soft felt piano, fingerpicked acoustic guitar, warm strings; soft melancholic start, slow hopeful build, brighter uplift near the end, resolved ending; no drums, no vocals",
+  "tags": [
+   "hopeful",
+   "self-care",
+   "calm"
+  ],
+  "seconds": 72.07,
+  "source": "ElevenLabs music",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02",
+  "note": "fades out at ~68.7 s; used with atempo 0.945 to fit 71 s"
+ }
+]
