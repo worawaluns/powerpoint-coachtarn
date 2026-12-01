@@ -11,8 +11,10 @@ const css=`@font-face{font-family:L;src:url('file://${FK}LINESeedSansTH_XBd.ttf'
 .w{visibility:hidden}.w.on{visibility:visible}.hide .card{visibility:hidden}.hide .card .w.on{visibility:visible}
 .kk{background:linear-gradient(transparent 52%,rgba(245,197,66,.95) 52%,rgba(245,197,66,.95) 95%,transparent 95%)}`;
 const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1920}});
-await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wrap" id="w"><div class="card"><div class="tape"></div><div class="t" id="t"></div></div></div></body></html>`);
+fs.writeFileSync('cap2page.html',`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wrap" id="w"><div class="card"><div class="tape"></div><div class="t" id="t"></div></div></div></body></html>`);
+await p.goto('file://'+process.cwd()+'/cap2page.html');
 await p.evaluate(()=>document.fonts.ready);
+const fst=await p.evaluate(async()=>{await document.fonts.load('62px L','ก');return [...document.fonts].map(f=>f.family+':'+f.status).join(',')}); console.log('fonts',fst); if(!/L:loaded/.test(fst)) throw new Error('LINE Seed not loaded');
 const out=[];
 for(const L of TL.lines){
   const fam='L';
@@ -23,7 +25,8 @@ for(const L of TL.lines){
       const ks=key?txt.indexOf(key):-1, ke=ks+(key||'').length; let off=0;
       // merge segmenter pieces: attach whitespace/punct to previous, glue short pieces (<2 chars) to neighbors
       let parts=[...seg.segment(txt)].map(s=>s.segment); let m=[];
-      for(const s of parts){ if(m.length && (/^\s+$/.test(s)||s.length<2||/^[ๆ]/.test(s))) m[m.length-1]+=s; else m.push(s);}
+      const GLUE=['พรุ่ง','เป้า','แนว','ความ','ตัว','ข้าง','ที่','คืบ','หนังสือ'];
+      for(const s of parts){ const prev=m.length?m[m.length-1]:''; if(m.length && (/^\s+$/.test(s)||s.length<2||/^[ๆ]/.test(s)||(GLUE.includes(prev.trim())&&!/\s$/.test(prev)&&['นี้','หมาย','โน้ม','เอง','ใต้','สุด','หน้า'].includes(s.trim())))) m[m.length-1]+=s; else m.push(s);}
       for(const s of m){const sp=document.createElement('span');sp.className='w';sp.dataset.i=W.length;
         const a=off,bb=off+s.length; off=bb;
         if(ks>=0&&a<ke&&bb>ks){const x=Math.max(ks,a)-a,y=Math.min(ke,bb)-a;sp.append(s.slice(0,x));const k=document.createElement('span');k.className='kk';k.textContent=s.slice(x,y);sp.append(k);sp.append(s.slice(y));}
