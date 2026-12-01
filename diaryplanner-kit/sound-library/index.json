@@ -210,5 +210,95 @@
   "made": "2026-12-01",
   "first_used": "clip 2026-12-02",
   "note": "fades out at ~68.7 s; used with atempo 0.945 to fit 71 s"
+ },
+ {
+  "file": "sfx/sfx_pencil_b.mp3",
+  "type": "sfx",
+  "key": "pencil_b",
+  "prompt": "pencil writing two quick words on paper, light scratchy strokes, close mic",
+  "tags": [
+   "variant",
+   "pencil"
+  ],
+  "seconds": 1.41,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_pencil_c.mp3",
+  "type": "sfx",
+  "key": "pencil_c",
+  "prompt": "soft graphite pencil scribble on notebook paper, slow and gentle, close",
+  "tags": [
+   "variant",
+   "pencil"
+  ],
+  "seconds": 1.8,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_pencil_long_b.mp3",
+  "type": "sfx",
+  "key": "pencil_long_b",
+  "prompt": "pencil writing a short line of text on lined paper, relaxed steady strokes, quiet room",
+  "tags": [
+   "variant",
+   "pencil"
+  ],
+  "seconds": 2.59,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_tick_b.mp3",
+  "type": "sfx",
+  "key": "tick_b",
+  "prompt": "pencil quickly ticking a small check box on paper, light",
+  "tags": [
+   "variant",
+   "tick"
+  ],
+  "seconds": 0.52,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_tick_c.mp3",
+  "type": "sfx",
+  "key": "tick_c",
+  "prompt": "soft pencil stroke marking paper once, short, dry",
+  "tags": [
+   "variant",
+   "tick"
+  ],
+  "seconds": 0.52,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
+ },
+ {
+  "file": "sfx/sfx_whoosh_b.mp3",
+  "type": "sfx",
+  "key": "whoosh_b",
+  "prompt": "very soft paper-like swish transition, airy, subtle",
+  "tags": [
+   "variant",
+   "whoosh"
+  ],
+  "seconds": 0.84,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-01",
+  "first_used": "clip 2026-12-02"
  }
 ]
