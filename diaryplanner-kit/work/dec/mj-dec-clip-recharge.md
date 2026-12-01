@@ -94,6 +94,41 @@ Straight top-down view of an open lined notebook lying flat on a wooden desk, bo
 
 [ข11 ช่วงชาร์จเต็มแล้วไปต่อ (1:14) ยืดตัวรับแดดเช้า]
 a 27-year-old Thai woman with shoulder-length wavy dark brown hair with soft messy strands, round face, rosy blush on her cheeks and nose tip, small dark round eyes, small gold hoop earrings, wearing an oversized fluffy cream knit cardigan with dropped shoulders, ribbed cuffs and hem and small rust-orange buttons, over a fitted rust-red mock-neck top, high-waisted wide-leg indigo denim jeans and white canvas sneakers, standing by an open window in the morning stretching both arms up, eyes closed, gentle happy smile, sunlight and a small plant on the sill, full body visible, the top third of the frame left calm and plain for captions, soft gouache and fine colored pencil illustration, dense delicate pencil hatching, fluffy hand-drawn knit texture, soft rosy blush, visible paper grain, muted palette of cream, rust red, indigo denim, sage green and pale blue-grey, calm soft lighting, editorial picture book style, no text, no signature --ar 9:16 --style raw --stylize 150 --v 7 --no white pants, cream pants, skirt
+[ส่วน ค ทำให้มินขยับ (Midjourney Animate) วิธีทำ]
+เปิดภาพที่เจนไว้ในเว็บ Midjourney กด Animate แล้วเลือก Manual ตั้ง Low motion (ฉากทะเลกับเดินใช้ High motion) วางคำสั่งของภาพนั้นจากกล่องด้านล่าง ได้คลิป 5 วิ ถ้าสั้นไปกด Extend อีก 1 ครั้ง ดาวน์โหลดเป็น MP4 ตั้งชื่อตามเลขกล่อง (เช่น ค1.mp4) แล้วส่งมา ภาพไหนไม่มีก็ข้ามได้ ผมใช้ภาพนิ่งเดิมแทน
+
+[ค1 ภาพข้างปลั๊ก ถือมือถือ (ข1)]
+She looks down at the phone in her hands, her eyes widen a little, then she glances toward the wall socket and lets out a small tired sigh, shoulders drop slightly, subtle natural motion, hair moves softly, static camera
+
+[ค2 ภาพนั่งโซฟาถือมือถือ (ข3)]
+She scrolls on her phone with her thumb, her brows slowly knit together, she blinks and exhales, the bag beside her stays still, subtle natural motion, static camera
+
+[ค3 ภาพนอนขดบนโซฟา (ข4)]
+She lies still on the sofa breathing slowly and deeply, her back rises and falls, a few strands of hair move gently, eyes stay closed, very subtle motion, static camera
+
+[ค4 ภาพกุมขมับ (ข5)]
+She presses her fingers to her temples and squeezes her eyes shut, takes a slow deep breath, her head tilts slightly down, hair sways a little, subtle motion, slow push in
+
+[ค5 ภาพเดินถือถุง (ข6)]
+She walks forward along the sidewalk with a light steady step, the tote bag swings, hair and cardigan move with each step, leaves flutter in the trees, gentle camera tracking backward
+
+[ค6 ภาพนั่งริมทะเล (ข8)]
+Gentle waves roll in and out, her shoulders slowly relax as she breathes out, hair moves in the sea breeze, clouds drift slowly, calm static camera
+
+[ค7 ภาพนั่งขอบเตียงหลับตายิ้ม (ข2)]
+She sits peacefully with eyes closed, breathes in slowly and her shoulders rise and soften, a small content smile grows, soft light flickers gently, very subtle motion, static camera
+
+[ค8 ภาพยืนยิ้ม มือในกระเป๋า (ก4)]
+She looks up, takes a deep refreshed breath, smiles wider and gives a small happy nod, hair bounces lightly, subtle natural motion, static camera
+
+[ค9 ภาพนอนตาค้าง (ข7 ถ้ามี)]
+She lies awake staring at the ceiling, blinks slowly, the phone screen beside her glows and flickers, she sighs and turns her eyes to the phone, subtle motion, static camera
+
+[ค10 ภาพยืดแขนริมหน้าต่าง (ข11 ถ้ามี)]
+She stretches both arms up high, rises on her toes, then lowers her arms with a big relaxed smile, morning light glows, the plant leaves sway, natural motion, static camera
+
+[ค11 ภาพเขียนสมุดที่โต๊ะ (ข9 ถ้ามี)]
+She writes in the notebook with small pencil movements, pauses, looks up thoughtfully and smiles softly, steam rises from the mug, subtle motion, static camera
 ```
 
 (แบตมือถือ แถบพื้นที่เก็บข้อมูล และการ์ดงานวิจัย วาดด้วยโค้ด ฉากจบใช้เทมเพลต Canva หน้า 2 และ 4 ตามเดิม)
