@@ -232,8 +232,8 @@ def shot(t0, t1, **o):
     return deco
 def CAPY(t):
     for t0, t1, fn, o in SH:
-        if t0 <= t < t1: return o.get('cy', 1330)
-    return 1330
+        if t0 <= t < t1: return o.get('cy', 1315)
+    return 1315
 
 @shot(0, 5.65)
 def s_bed(t, u):
