@@ -49,10 +49,11 @@
   "fb": {
    "state": "scheduled",
    "at": "2026-12-02T20:00:00+07:00",
-   "video_id": "1169331162629538",
-   "post_id": "197337890133099_122297272640175179",
-   "url": "https://www.facebook.com/197337890133099_122297272640175179",
-   "format": "video (reel)"
+   "video_id": "1169930398818491",
+   "post_id": "197337890133099_122297335388175179",
+   "url": "https://www.facebook.com/197337890133099_122297335388175179",
+   "format": "video (reel)",
+   "note": "v19 replaced old scheduled video 2 Dec 16:23 (Ice approved)"
   },
   "ig": {
    "state": "send_later 20:00",
@@ -75,6 +76,7 @@
    "media_id": "18084054368453892",
    "url": "https://www.instagram.com/p/Dgb-6KKDC5K/",
    "comments": 2
-  }
+  },
+  "app_live": "DoubleCraft Content switched to Live 2 Dec 2026 ~16:40"
  }
 }
