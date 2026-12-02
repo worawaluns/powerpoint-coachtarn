@@ -1,5 +1,5 @@
 import json
-a=json.load(open('../clip04/voice_alisa_align.json')); S=a['character_start_times_seconds']
+a=json.load(open('mind_align.json')); S=a['character_start_times_seconds']
 TL=json.load(open('tl.json')); WD=json.load(open('words.json'))
 ns=lambda x:x.replace(' ','').replace('5%','ห้าเปอร์เซ็นต์')
 for L,w in zip(TL['lines'],WD):
