@@ -1,6 +1,6 @@
 # คลิป สักวันเราจะขอบคุณตัวเอง ที่กล้าลองทั้งที่ยังกลัว (14 ธ.ค. 2026 20:00)
 
-เสียงพากย์ผมเจนด้วย ElevenLabs (เสียง Mind) ให้เอง ไอซ์ไม่ต้องเจน ภาพใช้ชุดตัวละครมินเดิม (เดิน ทะเล ยืนยิ้ม) และเจนเพิ่ม 4 กล่องด้านล่าง ทุกภาพที่มีตัวละคร ปิด Personalization แล้วลากภาพต้นแบบ characters/min-gouache/k1-master.webp ลงช่อง Omni Reference ความแรงราว 300 กด Upscale (Subtle) ก่อนดาวน์โหลด
+เสียงพากย์ผมเจนด้วย ElevenLabs (เสียง Mind) ให้เอง ไอซ์ไม่ต้องเจน ภาพใช้ชุดตัวละครมินเดิม (เดิน ทะเล) และเจนเพิ่ม 6 กล่องด้านล่าง (ข5 ข6 เพิ่ม 2 ธ.ค. ตามมาตรฐานคลิป 9 ม.ค.: ทุกฉากเต็มจอ ตัวละครใหญ่ ไม่ใช้ภาพเล็กบนพื้นว่าง) ทุกภาพที่มีตัวละคร ปิด Personalization แล้วลากภาพต้นแบบ characters/min-gouache/k1-master.webp ลงช่อง Omni Reference ความแรงราว 300 กด Upscale (Subtle) ก่อนดาวน์โหลด
 
 ```
 
@@ -15,4 +15,9 @@ Wide shot of a 27-year-old Thai woman with shoulder-length wavy dark brown hair 
 
 [ข4 ช่วงเขียน (0:42) กระดาษเปล่าบนโต๊ะ (ไม่มีตัวละคร ไม่ต้องใส่ภาพอ้างอิง)]
 Straight top-down view of a single blank sheet of lined paper lying flat on a warm wooden desk, a pencil and a small mug of tea at the edges, no writing on the paper, soft gouache and fine colored pencil illustration, dense delicate pencil hatching, fluffy hand-drawn knit texture, soft rosy blush, visible paper grain, muted palette of cream, rust red, indigo denim, sage green and pale blue-grey, calm soft lighting, editorial picture book style, no text, no signature --ar 9:16 --style raw --stylize 150 --v 7
+[ข5 ช่วง "ยังกลัว" (0:15) ภาพใกล้หน้าบนพื้นสีเต็มจอ แทนการ์ดรูปเล็ก]
+Close-up head and shoulders of a 27-year-old Thai woman with shoulder-length wavy dark brown hair with soft messy strands, round face, rosy blush on her cheeks and nose tip, small dark round eyes, small gold hoop earrings, wearing an oversized fluffy cream knit cardigan with dropped shoulders, ribbed cuffs and hem and small rust-orange buttons, over a fitted rust-red mock-neck top, upper body visible down to the chest and cut off at the bottom of the image, nervous face biting her lower lip, eyes looking to the side, filling most of the frame, flat warm coral pink background with soft hand-drawn sunburst rays behind her head, soft gouache and fine colored pencil illustration, dense delicate pencil hatching, fluffy hand-drawn knit texture, soft rosy blush, visible paper grain, muted palette of cream, rust red, indigo denim, sage green and pale blue-grey, calm soft lighting, editorial picture book style, no text, no signature --ar 9:16 --style raw --stylize 150 --v 7
+
+[ข6 ช่วงขอบคุณตัวเอง (0:55) ยิ้มภาพใกล้บนพื้นเหลือง แทนภาพยืนยิ้มบนพื้นขาว]
+Close-up head and shoulders of a 27-year-old Thai woman with shoulder-length wavy dark brown hair with soft messy strands, round face, rosy blush on her cheeks and nose tip, small dark round eyes, small gold hoop earrings, wearing an oversized fluffy cream knit cardigan with dropped shoulders, ribbed cuffs and hem and small rust-orange buttons, over a fitted rust-red mock-neck top, upper body visible down to the chest and cut off at the bottom of the image, warm proud smile with eyes gently closed, one hand on her chest, filling most of the frame, flat mustard yellow background with small hand-drawn sparkles, soft gouache and fine colored pencil illustration, dense delicate pencil hatching, fluffy hand-drawn knit texture, soft rosy blush, visible paper grain, muted palette of cream, rust red, indigo denim, sage green and pale blue-grey, calm soft lighting, editorial picture book style, no text, no signature --ar 9:16 --style raw --stylize 150 --v 7
 ```
