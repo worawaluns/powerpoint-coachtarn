@@ -61,6 +61,18 @@
   "fb_comments": {
    "trigger": "trig_01Q31YWpDS3rFA7sqDHCcPHy"
   },
-  "updated": "2026-12-02T10:23:00+07:00"
+  "updated": "2026-12-02T10:23:00+07:00",
+  "fb_extra": {
+   "state": "scheduled",
+   "at": "2026-12-02T17:30:00+07:00",
+   "post_id": "197337890133099_122297313644175179",
+   "url": "https://www.facebook.com/197337890133099_122297313644175179",
+   "format": "single image (feed + attached_media)",
+   "topic": "Buffett tribute"
+  },
+  "ig_extra": {
+   "state": "send_later 17:30",
+   "trigger": "trig_01XHn9JQj33x1BJGBFUmxEMM"
+  }
  }
 }
