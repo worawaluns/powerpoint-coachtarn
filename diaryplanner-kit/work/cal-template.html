@@ -989,7 +989,7 @@ function dlLink(src,base,label,cls,aria){const e=extOf(src),name=base+(e?"."+e:"
  return `<a class="${cls||""}" data-dl="1" href="${esc(src)}" download="${esc(name)}" data-src="${esc(src)}" data-base="${esc(base)}"${dlDead?' target="_blank" rel="noopener"':""} aria-label="${esc(aria||label)}">${ic("download")}<span class="lbl">${label}</span></a>`}
 function dlAllBtn(d,n,cls){return `<button type="button" class="${cls}" data-dlall="${d}" aria-label="ดาวน์โหลดทั้งหมด ${n} ภาพ รวมเป็นไฟล์ zip">${ic("dlall")}<span class="lbl">ดาวน์โหลดทั้งหมด (${n} ภาพ)</span></button>`}
 function postDl(d){const p=row(d);
- if(p[1]==="clip"){const v=VIDEOS[String(d)];return v?dlLink(v,`day${keyPad(d)}-clip`,"ดาวน์โหลดคลิป","btn ghost",`ดาวน์โหลดคลิป day${keyPad(d)}-clip.mp4`):""}
+ if(p[1]==="clip"){const v=VIDEOS[String(d)],cv=(typeof CLIPCOVERS!=="undefined"&&CLIPCOVERS[String(d)])||"";return (v?dlLink(v,`day${keyPad(d)}-clip`,"ดาวน์โหลดคลิป","btn ghost",`ดาวน์โหลดคลิป day${keyPad(d)}-clip.mp4`):"")+(cv?dlLink(cv,`day${keyPad(d)}-cover`,"ดาวน์โหลดภาพปก","btn ghost",`ดาวน์โหลดภาพปกคลิป day${keyPad(d)}-cover.jpg`):"")}
  const md=media(d);if(md.length===1)return dlLink(md[0].src,fileBase(d,1),"ดาวน์โหลดภาพ","btn ghost","ดาวน์โหลดภาพ "+fileBase(d,1));if(md.length>1)return dlAllBtn(d,md.length,"btn ghost");return ""}
 function btnState(el,state,text){
  if(!el)return; clearTimeout(el._t); if(el._orig==null)el._orig=el.innerHTML;

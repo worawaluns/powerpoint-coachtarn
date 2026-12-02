@@ -160,6 +160,17 @@ for d, name in VIDEOS.items():
     if os.path.exists(poster):
         POSTERS[d] = poster; FILES[poster] = poster
 
+# clip cover for download: post-images/<month>/dayNN-cover.jpg (made from clips/<date>-*/cover-final.png)
+CLIPCOVERS = {}
+if not JAN:
+    for d in VIDEOS:
+        cf = os.path.join('post-images', MONTH, 'day%02d-cover.jpg' % int(d))
+        src = glob.glob(os.path.join('clips', '%s-%02d-*' % (MONTH, int(d)), 'cover-final.png'))
+        if src and (not os.path.exists(cf) or os.path.getmtime(src[0]) > os.path.getmtime(cf)):
+            from PIL import Image as _PI
+            _PI.open(src[0]).convert('RGB').save(cf, quality=92)
+        if os.path.exists(cf):
+            CLIPCOVERS[d] = cf; FILES[cf] = cf
 IMAGES = {}
 # dayNN-K.png belongs to the day's primary post, dayNNb-K.png to its extra post "<d>b"
 IMG_RE = re.compile(r'^day(\d{2})([b-z]?)-(\d+)\.(png|jpe?g|webp)$', re.I)
@@ -288,7 +299,7 @@ logo = open('brand/logo-grey.svg').read()
 logo_paths = ''.join(re.findall(r'<path\b[^>]*/>', logo, re.S)).replace('fill="#474747"', 'fill="currentColor"')
 
 J = lambda o: json.dumps(o, ensure_ascii=False)
-data = ('const DATA_MONTH=' + J(MONTH) + ';const YEAR=' + J(YEAR_) + ';const MIDX=' + J(MIDX_) + ';const MSH=' + J(MSH_[MIDX_]) + ';const MFULL=' + J(MFULL_[MIDX_]) + ';const PAGES=' + J(PAGES) + ';const HASM=' + J(HASM) + ';const THEME=' + J(THEMES.get(MONTH, '')) + ';\n' + 'const VIDEOS=' + J(VIDEOS) + ';\nconst POSTERS=' + J(POSTERS) + ';\nconst IMAGES=' + J(IMAGES) +
+data = ('const DATA_MONTH=' + J(MONTH) + ';const YEAR=' + J(YEAR_) + ';const MIDX=' + J(MIDX_) + ';const MSH=' + J(MSH_[MIDX_]) + ';const MFULL=' + J(MFULL_[MIDX_]) + ';const PAGES=' + J(PAGES) + ';const HASM=' + J(HASM) + ';const THEME=' + J(THEMES.get(MONTH, '')) + ';\n' + 'const VIDEOS=' + J(VIDEOS) + ';\nconst POSTERS=' + J(POSTERS) + ';\nconst CLIPCOVERS=' + J(CLIPCOVERS) + ';\nconst IMAGES=' + J(IMAGES) +
         ';\nconst CONTENT=' + J(C) + ';\nconst META=' + J(META) + ';\nconst WEEKS=' + J(W) +
         ';\nconst MJ=' + J(MJ) + ';\nconst PCOM=' + J(PCOM) + ';\nconst PS=' + J(PS).replace('</', '<\\/') + ';\nconst P=' + J(P) + ';\nconst PX=' + J(PX) + ';\nconst LOGO_PATHS=' + J(logo_paths) + ';')
 T = open('cal-template.html').read()
