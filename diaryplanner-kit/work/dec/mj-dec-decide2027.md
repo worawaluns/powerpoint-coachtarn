@@ -1,0 +1,18 @@
+# Midjourney: ก่อนเข้าสู่ปี 2027 ตัดสินใจ 5 เรื่องนี้ (16 ธ.ค. 2026 20:00 อัลบั้ม 7 รูป)
+
+ตัวละคร: สาวหางม้าเสื้อลายทาง (VARIETY-PLAN วัยรุ่นหางม้าเสื้อลายทาง ใช้ประโยคเดียวกับภาพ 28 ธ.ค. ยังไม่เคยเป็นตัวนำอัลบั้มใน ธ.ค.) `a young Thai woman around twenty-six with a high straight ponytail, in a cream and navy striped long-sleeve top`
+ธีมสี: A ฟ้าเช้า + เหลืองเนย `soft sky blue and butter yellow with coral-pink accents on warm cream` แสง fresh warm morning light (ธีม A ใช้แค่ 20 ธ.ค. ห่าง 4 วัน วันข้างเคียง 15 ใช้ D มิ้นต์ + ปะการัง และ 17 เป็นภาพเดียว M13 ส่วนตัวละครอัลบั้ม ธ.ค. ใช้มิ้นท์ ฝ้าย แม่นก ออม ป้าอร แทน ไปแล้ว)
+สไตล์: crayon_diary กระดาษครีม
+ภาพเปรียบของเรา: ติดการ์ดเปล่า 5 ใบเรียงข้างปฏิทินเลข 2027 บนผนัง (5 เรื่องที่ตัดสินใจ) ไม่ใช้พื้นดำกับเครื่องหมายคำพูดเหลืองของต้นฉบับ
+ตัวเลขเด่น "2027" ใส่ในภาพตามข้อ 17 จึงไม่มี numbers ใน --no ของปก
+บรรทัดที่อยู่ใน [ ] คือป้ายบอกเลขรูป ไม่ใช่ส่วนของ prompt
+
+เจนแค่ 2 ภาพ: [1] ปก และ [2] พื้นหลังหน้าในภาพเดียว ใช้วางคำของรูป 2 เป็นต้นไปทุกหน้า (ใช้กับ Midjourney V8 ได้ ไม่มีพารามิเตอร์อ้างอิงภาพหรือ seed)
+
+```
+[1 ปก]
+Poster layout with a big empty area at the bottom for a headline: the character and every object are drawn small and kept in the top half of the frame, nothing below the middle; the bottom 45% of the frame is only a wide bare plain pale sky-blue surface with nothing on it, fading to near-white cream; medium shot at eye level of a young Thai woman around twenty-six with a high straight ponytail, in a cream and navy striped long-sleeve top, standing beside a sunny window and pinning the last of five small blank butter-yellow cards in a neat row on a cream wall, next to the cards a fresh new wall calendar showing a big bold number "2027", a pencil tucked behind her ear, a small hopeful smile as she steps back to look at her choices, a mug of tea and a small open notebook resting on the window ledge at chest height, a little potted plant on the ledge, fresh warm morning light falling across her face and the wall, cozy small details, hand-drawn illustration printed full-bleed in soft colored pencil and waxy crayon on warm cream paper, sketchy dark-brown outlines, visible directional crayon strokes with paper tooth showing through, palette of soft sky blue and butter yellow with coral-pink accents on warm cream, simple rounded shapes, calm and hopeful, empty bottom half kept clear --ar 7:10 --style raw --stylize 130 --no letters, words, logo, watermark, signature, frame, border, margin, mat, mockup, black, table, desk, foreground objects, cropped legs at bottom edge
+
+[2 พื้นหลังหน้าใน (ใช้ทุกหน้าที่เหลือ)]
+Atmospheric background page for text, a deep muted cornflower-blue color field, a deep mid-dark tone so cream-white text placed in the center reads clearly, a soft radiant light burst glowing only from the upper right corner with fine stippled rays and tiny floating specks of light, the burst glows warm butter-yellow like early morning sun, heavy film grain and fine speckled stipple texture over the whole frame, the center and most of the frame is an even calm low-contrast field with no bright spots and nothing in it, only a small stack of blank butter-yellow cards and a pencil peeking in small from the lower left corner, palette of deep cornflower blue, butter yellow and soft coral to match the cover, hand-drawn in soft colored pencil and grainy crayon with visible paper tooth, quiet cinematic mood, empty center kept clear --ar 4:5 --style raw --stylize 120 --no text, letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, person, people, hands, clutter, white background, pastel, bright center
+```
