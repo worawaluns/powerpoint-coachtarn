@@ -1,5 +1,5 @@
 import json
-a=json.load(open('../clip04/voice_alisa_align.json')); S=a['character_start_times_seconds']; E=a['character_end_times_seconds']
+a=json.load(open('mind_align.json')); S=a['character_start_times_seconds']; E=a['character_end_times_seconds']
 lines=open('../clip04/script_el.txt').read().split('\n')
 ROWS=[
  (["แบตโทรศัพท์เหลือ 5%","เรารีบหาที่ชาร์จทันที"],"5%"),
