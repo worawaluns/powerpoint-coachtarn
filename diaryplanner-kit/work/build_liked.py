@@ -38,13 +38,15 @@ def mj_blocks(path):
             for i, para in enumerate([x.strip() for x in re.split(r'\n\s*\n', blk) if x.strip()]):
                 out.append({'label': 'รูป %d' % (len(out) + 1), 'text': para, 'note': False, 'style': False})
     return [x for x in out if x['text']]
-MJB = {}
+MJB = {}  # extras file name -> MJ prompt blocks from its own mj-<name>.md
+SRCOF = {}  # id(post) -> extras file name it came from
 for f in sorted(glob.glob(os.path.join(SRC, 'extras-pending-*.json'))):
     name = os.path.basename(f)[len('extras-pending-'):-5]
     mjf = os.path.join(SRC, 'mj-' + name + '.md')
     blocks = mj_blocks(mjf) if (not JAN or os.path.exists(mjf)) else []
+    if blocks: MJB[name] = blocks
     for k, v in json.load(open(f)).items():
-        if blocks: MJB[str(int(k))] = blocks
+        for x in v: SRCOF[id(x)] = name
         EX.setdefault(k, []).extend(v)
 WO = json.load(open('why-override.json')) if JAN else {}
 VT = json.load(open('video-titles.json')) if JAN and os.path.exists('video-titles.json') else {}
@@ -140,35 +142,6 @@ def mark_notes(ps):
     # notes are for Claude only: keep them in the source files, never on the page
     return [b for b in (ps or []) if not b.get('note')]
 
-P, META = [], {}
-for d in range(1, NDAYS + 1):
-    v = EX.get(str(d))
-    if not v:
-        P.append([d, "none", "", "", "", "", "", 0, [], ""]); continue
-    x = v[0]
-    t = "clip" if "วิดีโอ" in x["format"] else ("car" if "อัลบั้ม" in x["format"] else "img")
-    slides = [s for s in x["image_text"].split("\n") if s.strip()]
-    title = re.sub(r'^.*?บรรทัดใหญ่:\s*', '', next((s for s in slides if 'บรรทัดใหญ่' in s or 'หัวใหญ่' in s), slides[0])).replace('หัวใหญ่:', '').strip()
-    title = x.get('title') or title
-    title = TITLES.get(str(d), title)
-    title = VT.get(str(d), title)
-    angle = "เหตุผลที่ลงวันนี้: " + WO.get(str(d), x.get('why', ''))
-    P.append([d, t, clean(x["format"]) + " เวลา " + x["time"], title, angle, "ที่มา: " + x.get("origin", ""), "", 0, slides, x.get("prompt", "")])
-    m = re.search(r'อัลบั้ม\s*(\d+)\s*รูป', x['format'])
-    sl, pnote = parse_slides(x['image_text']) if t != 'clip' else ([], '')
-    script = [l.strip() for l in x['image_text'].split('\n') if l.strip() and not re.match(r'^บทพูด', l.strip())] if t == 'clip' else []
-    n = int(m.group(1)) if m else (len(sl) if t == 'car' else 1)
-    short = {"car": f"อัลบั้ม {n} รูป", "img": "ภาพเดียว", "clip": "วิดีโอ"}[t]
-    if t == 'clip' and '9:16' in x['format']: short = "วิดีโอ 9:16"
-    META[str(d)] = {'n': n, 'time': x['time'], 'fmt': short, 'slides': sl, 'script': script,
-                    'cap': x.get('caption', ''), 'pnote': pnote, 'why': WO.get(str(d), x.get('why', '')),
-                    'prompts': mark_notes(MJB.get(str(d)) or emo_prompt(x.get('prompt', '')))}
-
-W = [{"name": "สัปดาห์แรกของปี", "idea": "หัวข้อที่ไอซ์เลือก", "start": 1, "end": 3}, {"name": "สัปดาห์ 2", "idea": "หัวข้อที่ไอซ์เลือก", "start": 4, "end": 10}, {"name": "สัปดาห์ 3", "idea": "หัวข้อที่ไอซ์เลือก", "start": 11, "end": 17}, {"name": "สัปดาห์ 4", "idea": "หัวข้อที่ไอซ์เลือก", "start": 18, "end": 24}, {"name": "สัปดาห์ 5", "idea": "หัวข้อที่ไอซ์เลือก", "start": 25, "end": 31}]
-C = json.load(open('post-content.json')) if JAN and os.path.exists('post-content.json') else {}
-for f in sorted(glob.glob(os.path.join(SRC, 'post-content-*.json'))):
-    C.update(json.load(open(f)))
-
 # ---- media published with the page ---------------------------------------
 FILES = {}  # published path -> source path (relative to this folder)
 VIDEOS = {"9": "v01.mp4", "18": "v02.mp4", "22": "v03.mp4", "28": "v05.mp4"} if JAN else {"7": "../v04.mp4", "2": "../v06.mp4", "4": "../v07.mp4"} if MONTH == "2026-12" else {}
@@ -188,14 +161,72 @@ for d, name in VIDEOS.items():
         POSTERS[d] = poster; FILES[poster] = poster
 
 IMAGES = {}
-IMG_RE = re.compile(r'^day(\d{2})-(\d+)\.(png|jpe?g|webp)$', re.I)
+# dayNN-K.png belongs to the day's primary post, dayNNb-K.png to its extra post "<d>b"
+IMG_RE = re.compile(r'^day(\d{2})([b-z]?)-(\d+)\.(png|jpe?g|webp)$', re.I)
 for path in glob.glob('post-images/final/*' if JAN else os.path.join('post-images', MONTH, '*')):
     m = IMG_RE.match(os.path.basename(path))
     if not m: continue
-    IMAGES.setdefault(str(int(m.group(1))), []).append((int(m.group(2)), path))
+    IMAGES.setdefault(str(int(m.group(1))) + m.group(2).lower(), []).append((int(m.group(3)), path))
 for k in IMAGES:
     IMAGES[k] = [p for _, p in sorted(IMAGES[k])]
     for p in IMAGES[k]: FILES[p] = p
+
+def ptype(x):
+    return "clip" if "วิดีโอ" in x["format"] else ("car" if "อัลบั้ม" in x["format"] else "img")
+def order_day(d, v):
+    """Give every post of a day a stable key. The primary post keeps "<d>" so all per-day data
+    (feedback doc ids, dayNN-K images, links, post-status fb/ig, VIDEOS) stays valid;
+    other posts get "<d>b", "<d>c" in time order. "slot": "b" in a post forces it to be an extra."""
+    if len(v) == 1: return [(str(d), v[0])]
+    byt = sorted(v, key=lambda x: x.get('time', ''))
+    cand = [x for x in byt if not x.get('slot')] or byt
+    def owns_media(x):
+        return (ptype(x) == 'clip' and str(d) in VIDEOS) or (ptype(x) != 'clip' and str(d) in IMAGES)
+    prim = next((x for x in cand if owns_media(x)), cand[0])
+    rest = [x for x in byt if x is not prim]
+    rest.sort(key=lambda x: (x.get('slot') or 'zz', x.get('time', '')))
+    return [(str(d), prim)] + [(str(d) + chr(ord('b') + i), x) for i, x in enumerate(rest)]
+
+P, PX, META = [], [], {}
+KEYOF = {}  # (extras file name, day) -> post key
+KEY_BY_ID = {}  # id(post) -> post key
+for d in range(1, NDAYS + 1):
+    v = EX.get(str(d))
+    if not v:
+        P.append([d, "none", "", "", "", "", "", 0, [], ""]); continue
+    for key, x in order_day(d, v):
+        prim = key == str(d)
+        KEY_BY_ID[id(x)] = key
+        if id(x) in SRCOF: KEYOF[(SRCOF[id(x)], str(d))] = key
+        t = ptype(x)
+        slides = [s for s in x["image_text"].split("\n") if s.strip()]
+        title = re.sub(r'^.*?บรรทัดใหญ่:\s*', '', next((s for s in slides if 'บรรทัดใหญ่' in s or 'หัวใหญ่' in s), slides[0])).replace('หัวใหญ่:', '').strip()
+        title = x.get('title') or title
+        if prim:
+            title = TITLES.get(str(d), title)
+            title = VT.get(str(d), title)
+        why = WO.get(str(d), x.get('why', '')) if prim else x.get('why', '')
+        angle = "เหตุผลที่ลงวันนี้: " + why
+        row = [d if prim else key, t, clean(x["format"]) + " เวลา " + x["time"], title, angle, "ที่มา: " + x.get("origin", ""), "", 0, slides, x.get("prompt", "")]
+        (P if prim else PX).append(row)
+        m = re.search(r'อัลบั้ม\s*(\d+)\s*รูป', x['format'])
+        sl, pnote = parse_slides(x['image_text']) if t != 'clip' else ([], '')
+        script = [l.strip() for l in x['image_text'].split('\n') if l.strip() and not re.match(r'^บทพูด', l.strip())] if t == 'clip' else []
+        n = int(m.group(1)) if m else (len(sl) if t == 'car' else 1)
+        short = {"car": f"อัลบั้ม {n} รูป", "img": "ภาพเดียว", "clip": "วิดีโอ"}[t]
+        if t == 'clip' and '9:16' in x['format']: short = "วิดีโอ 9:16"
+        META[key] = {'n': n, 'time': x['time'], 'fmt': short, 'slides': sl, 'script': script,
+                     'cap': x.get('caption', ''), 'pnote': pnote, 'why': why,
+                     'prompts': mark_notes(MJB.get(SRCOF.get(id(x))) or emo_prompt(x.get('prompt', '')))}
+
+W = [{"name": "สัปดาห์แรกของปี", "idea": "หัวข้อที่ไอซ์เลือก", "start": 1, "end": 3}, {"name": "สัปดาห์ 2", "idea": "หัวข้อที่ไอซ์เลือก", "start": 4, "end": 10}, {"name": "สัปดาห์ 3", "idea": "หัวข้อที่ไอซ์เลือก", "start": 11, "end": 17}, {"name": "สัปดาห์ 4", "idea": "หัวข้อที่ไอซ์เลือก", "start": 18, "end": 24}, {"name": "สัปดาห์ 5", "idea": "หัวข้อที่ไอซ์เลือก", "start": 25, "end": 31}]
+C = json.load(open('post-content.json')) if JAN and os.path.exists('post-content.json') else {}
+for f in sorted(glob.glob(os.path.join(SRC, 'post-content-*.json'))):
+    # an article file named like an extras file (post-content-X / extras-pending-X) belongs to that post
+    name = os.path.basename(f)[len('post-content-'):-5]
+    for k, art in json.load(open(f)).items():
+        key = KEYOF.get((name, str(int(k)))) if k.isdigit() else None
+        C[key if key and key != str(int(k)) else k] = art
 
 # Midjourney prompts (written by another agent); optional. Shape: {"days": {"<day>": {...}}}
 # page comments (written by another agent); optional. Shape: {"<day>": [{"type": "...", "text": "..."}]}
@@ -219,28 +250,35 @@ if JAN and os.path.exists('mj-prompts.json'):
 # posting status (written by the posting agent); optional.
 # Shape: {"<day>": {"fb": {"state","at","post_id","url"}, "ig": {"state","at","media_id","url"}, "updated": "ISO"}}
 PS = {}
-if JAN and os.path.exists('post-status.json'):
+PSF = 'post-status.json' if JAN else 'post-status-%s.json' % MONTH
+if os.path.exists(PSF):
     try:
-        raw = json.load(open('post-status.json'))
+        raw = json.load(open(PSF))
         STATES = {'fb': ('scheduled', 'pending', 'posted', 'failed', 'none'), 'ig': ('scheduled', 'pending', 'posted', 'failed', 'none')}
         for k, v in (raw.items() if isinstance(raw, dict) else []):
             if not isinstance(v, dict) or not str(k).isdigit() or not 1 <= int(k) <= 31: continue
-            day = {}
-            for ch, idk in (('fb', 'post_id'), ('ig', 'media_id')):
-                c = v.get(ch)
-                if isinstance(c, dict) and c.get('state') in STATES[ch]:
-                    url = c.get('url') if isinstance(c.get('url'), str) and c['url'].startswith('https://') else ''
-                    day[ch] = {'state': c['state'], 'at': str(c.get('at') or ''), idk: str(c.get(idk) or ''), 'url': url}
-            if isinstance(v.get('updated'), str): day['updated'] = v['updated']
-            if day: PS[str(int(k))] = day
+            # the day's primary post reads fb/ig; its extra post "<d>b" reads fb_extra/ig_extra (or fb_b/ig_b)
+            for key in [str(int(k))] + [x for x in META if re.fullmatch(str(int(k)) + '[b-z]', x)]:
+                sfx = key[len(str(int(k))):]
+                day = {}
+                for ch, idk in (('fb', 'post_id'), ('ig', 'media_id')):
+                    c = v.get(ch) if not sfx else (v.get(ch + '_' + sfx) or (v.get(ch + '_extra') if sfx == 'b' else None))
+                    st = c.get('state') if isinstance(c, dict) else None
+                    if isinstance(st, str) and st.startswith('failed_'): st = 'failed'
+                    if st in STATES[ch]:
+                        url = c.get('url') if isinstance(c.get('url'), str) and c['url'].startswith('https://') else ''
+                        day[ch] = {'state': st, 'at': str(c.get('at') or ''), idk: str(c.get(idk) or ''), 'url': url}
+                if (day or not sfx) and isinstance(v.get('updated'), str): day['updated'] = v['updated']
+                if day: PS[key] = day
     except Exception as e:
-        print('post-status.json unreadable, skipping:', e)
+        print(PSF + ' unreadable, skipping:', e)
 
 if not JAN:
     for d, v in EX.items():
-        cm = v[0].get('comments') if v else None
-        if isinstance(cm, list):
-            PCOM[str(int(d))] = [{'type': str(c.get('type', '')), 'text': str(c.get('text', ''))} for c in cm if isinstance(c, dict) and c.get('text')]
+        for x in v:
+            cm, key = x.get('comments'), KEY_BY_ID.get(id(x))
+            if key and isinstance(cm, list):
+                PCOM[key] = [{'type': str(c.get('type', '')), 'text': str(c.get('text', ''))} for c in cm if isinstance(c, dict) and c.get('text')]
     # weeks run Sunday to Saturday, like the calendar grid
     W, start = [], 1
     for d in range(1, NDAYS + 1):
@@ -252,15 +290,15 @@ logo_paths = ''.join(re.findall(r'<path\b[^>]*/>', logo, re.S)).replace('fill="#
 J = lambda o: json.dumps(o, ensure_ascii=False)
 data = ('const DATA_MONTH=' + J(MONTH) + ';const YEAR=' + J(YEAR_) + ';const MIDX=' + J(MIDX_) + ';const MSH=' + J(MSH_[MIDX_]) + ';const MFULL=' + J(MFULL_[MIDX_]) + ';const PAGES=' + J(PAGES) + ';const HASM=' + J(HASM) + ';const THEME=' + J(THEMES.get(MONTH, '')) + ';\n' + 'const VIDEOS=' + J(VIDEOS) + ';\nconst POSTERS=' + J(POSTERS) + ';\nconst IMAGES=' + J(IMAGES) +
         ';\nconst CONTENT=' + J(C) + ';\nconst META=' + J(META) + ';\nconst WEEKS=' + J(W) +
-        ';\nconst MJ=' + J(MJ) + ';\nconst PCOM=' + J(PCOM) + ';\nconst PS=' + J(PS).replace('</', '<\\/') + ';\nconst P=' + J(P) + ';\nconst LOGO_PATHS=' + J(logo_paths) + ';')
+        ';\nconst MJ=' + J(MJ) + ';\nconst PCOM=' + J(PCOM) + ';\nconst PS=' + J(PS).replace('</', '<\\/') + ';\nconst P=' + J(P) + ';\nconst PX=' + J(PX) + ';\nconst LOGO_PATHS=' + J(logo_paths) + ';')
 T = open('cal-template.html').read()
 assert '__DATA__' in T
 open('jan-calendar.html' if JAN else MONTH + '-calendar.html', 'w').write(T.replace('__DATA__', data))
 json.dump(FILES, open('planner-files.json', 'w'), indent=1, ensure_ascii=False)
-print('posts:', [(p[0], p[3]) for p in P if p[1] != "none"])
+print('posts:', [(p[0], p[3]) for p in P if p[1] != "none"] + [(p[0], p[3]) for p in PX])
 print('IMAGES:', IMAGES)
-print('post status days:', sorted(PS, key=int) or 'none')
-print('page comment days:', sorted(PCOM, key=int) or 'none')
+print('post status days:', sorted(PS, key=lambda k: (int(re.match(r'\d+', k).group()), k)) or 'none')
+print('page comment days:', sorted(PCOM, key=lambda k: (int(re.match(r'\d+', k).group()), k)) or 'none')
 print('MJ prompt days:', sorted(MJ, key=int) or 'none (fallback to old prompts)')
 print('FILES to publish with the page (published path -> source):')
 print(json.dumps(FILES, indent=1, ensure_ascii=False))

@@ -573,6 +573,28 @@ body.empty-month .prog,body.empty-month .controls,body.empty-month #view{display
 .lgot{font-size:11.5px;color:var(--ok);font-weight:600;margin-left:6px}
 .lin{min-width:0;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
 .lin:focus{outline:2px solid var(--ink);outline-offset:0}
+/* days with more than one post */
+.mcnt{font-size:10px;font-weight:700;line-height:1.5;border-radius:999px;padding:0 6px;background:var(--ink);color:#fff;white-space:nowrap}
+.multi{display:flex;flex-direction:column;gap:3px;min-width:0}
+.post.mini{padding:3px 5px;gap:1px}
+.post.mini .f{gap:3px}
+.post.mini .tm{font-variant-numeric:tabular-nums}
+.post.mini .ttl{-webkit-line-clamp:2}
+.lcol{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.pswitch{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow-x:auto;scrollbar-width:none}
+.pswitch::-webkit-scrollbar{display:none}
+.pswitch button{flex:1 0 auto;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .18s,color .18s}
+.pswitch button .ico{width:16px;height:16px}
+.pswitch button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.pswitch button .dot{width:8px;height:8px;border-radius:50%;flex:none;background:#fff;box-shadow:inset 0 0 0 1.5px #B9BEC5}
+.pswitch button .dot.ok{background:var(--ok);box-shadow:none}.pswitch button .dot.change{background:var(--chg);box-shadow:none}.pswitch button .dot.revised{background:var(--rev);box-shadow:none}
+@media (max-width:640px){
+  .mcnt{font-size:9px;padding:0 4px}
+  .post.mini{padding:2px 3px;font-size:10.5px}
+  .post.mini .f .lbl{display:none}
+}
+@media (max-width:440px){ .post.mini{min-height:18px} .post.mini .f{font-size:9.5px} .cell .dn{gap:1px} .mcnt{font-size:8.5px;padding:0 3px;letter-spacing:-.01em} }
+@media (min-width:1024px){ .pswitch{max-width:520px} }
 </style>
 </head>
 <body><style>html{scroll-padding-top:56px}.apptabs{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCF;font-family:"IBM Plex Sans Thai",system-ui,sans-serif}.apptabs ul{list-style:none;margin:0 auto;max-width:1180px;display:flex;gap:4px;padding:0 16px}.apptabs li{flex:1 1 0}.apptabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;font-size:15px;font-weight:500;color:#7A6656;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.apptabs a:hover{color:#3A2418}.apptabs a[aria-current="page"]{color:#3A2418;font-weight:600;border-bottom-color:#C9772F}@media (min-width:640px){.apptabs li{flex:none}}</style>
@@ -615,12 +637,23 @@ const RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)"
 let view="feed", filter="all", open=0, tab="post", FB={}, db=null, assets=null, dbReady=false, MSG={d:0,text:""}, slideIdx=0, downloads=null;
 try{const v=localStorage.getItem("jan-view"); if(["feed","week","month","img"].includes(v)) view=v; const t=localStorage.getItem("jan-tab"); if(TABS.some(x=>x[0]===t)) tab=t;}catch(e){}
 const pad=d=>String(d).padStart(2,"0");
-function dow(d){return new Date(YEAR,MIDX,d).getDay()}
+/* post keys: a day's primary post is the day number (2), extra posts on that day are "2b", "2c" */
+const dayOf=k=>parseInt(k,10);
+const sfx=k=>String(k).replace(/^\d+/,"");
+const kp=s=>/^\d+$/.test(String(s))?+s:String(s);
+const keyPad=k=>pad(dayOf(k))+sfx(k);
+function dow(d){return new Date(YEAR,MIDX,dayOf(d)).getDay()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function fb(d){return FB["d"+pad(d)]||{}}
+function fbKey(k){return "d"+keyPad(k)}
+function fb(d){return FB[fbKey(d)]||{}}
 function wkOf(d){return WEEKS.find(w=>d>=w.start&&d<=w.end)}
 function M(d){return META[String(d)]||null}
-const POSTS=P.filter(p=>p[1]!=="none");
+const PXS=typeof PX!=="undefined"&&Array.isArray(PX)?PX:[];
+const tOf=p=>{const m=M(p[0]);return m&&m.time||""};
+/* every post, by day then time */
+const POSTS=P.filter(p=>p[1]!=="none").concat(PXS).sort((a,b)=>dayOf(a[0])-dayOf(b[0])||tOf(a).localeCompare(tOf(b))||sfx(a[0]).localeCompare(sfx(b[0])));
+function row(k){return typeof k==="number"?P[k-1]:(PXS.find(p=>p[0]===k)||P[dayOf(k)-1])}
+function dayPosts(d){return POSTS.filter(p=>dayOf(p[0])===d)}
 
 /* ---------- icons (SVG, no text glyphs) ---------- */
 const SV=(d,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?"currentColor":"none"}" stroke="${fill?"none":"currentColor"}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
@@ -680,7 +713,7 @@ function hasMedia(d){return !!VIDEOS[String(d)]||media(d).length>0}
 function coverSrc(d){const m=media(d);if(m.length)return m[0].src;return POSTERS[String(d)]||""}
 function fmtLabel(p){const m=M(p[0]);return m?m.fmt:FMTS[p[1]]}
 function fmtIcon(t){return t==="car"?I.stack:t==="clip"?I.video:I.image}
-function dateLong(d){return `${DAYFULL[dow(d)]} ${d} ${MSH} ${YEAR}`}
+function dateLong(d){return `${DAYFULL[dow(d)]} ${dayOf(d)} ${MSH} ${YEAR}`}
 function lineSize(l){return l[2]==="b"?"b":l[2]==="s"?"s":"n"}
 const GENERIC=/^(ปก|ปิด|ข้อ\s*\d+|หมวด\s*\d+|ตารางติ๊ก|)$/;
 /* typeset placeholder for one slide (cover text on cream) */
@@ -690,7 +723,7 @@ function typeset(d,i,compact){
  if(m.slides.length){const s=m.slides[Math.min(i,m.slides.length-1)];
   if(s.label&&!GENERIC.test(s.label)) lines.push(["",s.label.replace(/^ช่วงที่\s*\d+\s*\|\s*/,""),"b"]);
   lines=lines.concat(s.lines.filter(l=>!/Canva|ตาราง 30 ช่อง/.test(l[1])));}
- else if(m.script.length){lines=[["",P[d-1][3],"b"]]}
+ else if(m.script.length){lines=[["",row(d)[3],"b"]]}
  if(!lines.some(l=>l[2]==="b")&&lines.length) lines[0]=[lines[0][0],lines[0][1],"b"];
  if(compact&&lines.length>4){const bi=lines.findIndex(l=>l[2]==="b");const keep=lines.filter((l,k)=>l[2]==="b"||k===bi-1||k===bi+1||(k<=1&&l[2]!=="b"));lines=keep.slice(0,4).map(l=>[l[0],l[1].length>60?l[1].slice(0,58)+"...":l[1],l[2]])}
  const chars=lines.reduce((a,l)=>a+l[1].length,0);
@@ -757,10 +790,10 @@ function renderFeed(){
  let h=`<div class="feed-head">${AVATAR().replace("avatar sm","avatar")}<div><b>Diary Planner</b><span>ตัวอย่างฟีดเพจ ${POSTS.length} โพสต์ เรียงตามวันลง กดที่ภาพเพื่อดูรายละเอียด</span></div></div><div class="feed">`;
  POSTS.forEach((p,i)=>{const d=p[0],src=coverSrc(d),m=M(d);
   const n=m?m.n:1, badge=p[1]==="car"?`${I.stack}อัลบั้ม ${n} รูป`:p[1]==="clip"?`${I.video}วิดีโอ`:`${I.image}ภาพเดียว`;
-  h+=`<button type="button" class="fcard${src?" sk":" ph"}${match(p)?"":" dim"}" data-d="${d}" style="--i:${i}" aria-label="${d} ${MFULL} ${esc(p[3])} ${esc(fmtLabel(p))} สถานะ ${statusText(d)}${spAria(d)}${!src&&p[1]!=="clip"?" ยังไม่มีภาพ":""}">
+  h+=`<button type="button" class="fcard${src?" sk":" ph"}${match(p)?"":" dim"}" data-d="${d}" style="--i:${i}" aria-label="${dayOf(d)} ${MFULL} ${esc(p[3])} ${esc(fmtLabel(p))} สถานะ ${statusText(d)}${spAria(d)}${!src&&p[1]!=="clip"?" ยังไม่มีภาพ":""}">
    ${src?imgTag(src,"cov",""):typeset(d,0,true)}${src?`<span class="shade"></span>`:""}
    ${p[1]==="clip"?`<span class="play">${I.play}</span>`:""}
-   <span class="dchip">${DAYN[dow(d)]} ${d} ${MSH}</span>${statusDot(d)}
+   <span class="dchip">${DAYN[dow(d)]} ${dayOf(d)} ${MSH}</span>${statusDot(d)}
    ${spRow(d,"card","fps")}<span class="fbadge">${badge}</span>${!src&&p[1]!=="clip"?`<span class="noimg" title="ยังไม่มีภาพ">${I.noimage}</span>`:""}
   </button>`});
  return h+`</div>`;
@@ -768,12 +801,17 @@ function renderFeed(){
 function postBtn(p){
  if(p[1]==="none")return `<span class="empty-day">ว่าง</span>`;
  const src=coverSrc(p[0]);
- return `<button type="button" class="post t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${p[0]} ${MFULL} ${esc(p[3])}${spAria(p[0])}">${src?imgTag(src,"mth",""):""}<span class="f"><span class="lbl">${esc(FMTS[p[1]])}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span>${spRow(p[0],"cell")}</button>`}
+ return `<button type="button" class="post t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} ${esc(p[3])}${spAria(p[0])}">${src?imgTag(src,"mth",""):""}<span class="f"><span class="lbl">${esc(FMTS[p[1]])}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span>${spRow(p[0],"cell")}</button>`}
+/* a day with 2+ posts: one compact row per post (time, type, short title) */
+function miniBtn(p){const m=M(p[0]);
+ return `<button type="button" class="post mini t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} เวลา ${esc(m?m.time:"")} ${esc(FMTS[p[1]])} ${esc(p[3])}${spAria(p[0])}"><span class="f"><span class="tm">${esc(m?m.time:"")}</span><span class="lbl">${esc(FMTS[p[1]])}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
+function cellPosts(d){const ps=dayPosts(d);return ps.length>1?`<div class="multi">${ps.map(miniBtn).join("")}</div>`:postBtn(P[d-1])}
 function renderMonth(){
  let h=`<div class="month"><div class="mhead">${["จ","อ","พ","พฤ","ศ","ส","อา"].map(x=>`<div>${x}</div>`).join("")}</div><div class="mgrid">`;
  const lead=(dow(1)+6)%7; for(let k=0;k<lead;k++) h+=`<div class="cell out" aria-hidden="true"></div>`;
  for(let d=1;d<=P.length;d++){const p=P[d-1],w=wkOf(d);
-  h+=`<div class="cell"><div class="dn"><span>${d}</span>${w.start===d||dow(d)===1?`<span class="wkband">${esc(w.name)}</span>`:""}</div>${postBtn(p)}</div>`;}
+  const n=dayPosts(d).length;
+  h+=`<div class="cell"><div class="dn"><span>${d}</span>${w.start===d||dow(d)===1?`<span class="wkband">${esc(w.name)}</span>`:""}${n>1?`<span class="mcnt">${n} โพสต์</span>`:""}</div>${cellPosts(d)}</div>`;}
  const tail=(7-((lead+P.length)%7))%7; for(let k=0;k<tail;k++) h+=`<div class="cell out" aria-hidden="true"></div>`;
  return h+`</div></div>`;
 }
@@ -783,7 +821,7 @@ function weekPost(p){
  return `<button type="button" class="post t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}">${src?imgTag(src,"mth",""):""}<span class="tx"><span class="f"><span class="lbl">${esc(fmtLabel(p))}  ${esc(M(p[0])?M(p[0]).time:"")}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span>${spRow(p[0],"cell")}</span></button>`}
 function renderWeek(){
  return `<div class="weeks">`+WEEKS.map((w,i)=>`<section class="week"><h3>สัปดาห์ ${i+1}: ${esc(w.name)}</h3><p class="idea">${esc(w.idea)}  (${w.start} ถึง ${w.end} ${MSH})</p>${
-  P.slice(w.start-1,w.end).map(p=>`<div class="lrow"><span class="d">${DAYN[dow(p[0])]} ${p[0]}</span>${weekPost(p)}</div>`).join("")}</section>`).join("")+`</div>`;
+  P.slice(w.start-1,w.end).map(p=>{const ps=dayPosts(p[0]);return `<div class="lrow"><span class="d">${DAYN[dow(p[0])]} ${p[0]}</span>${ps.length>1?`<div class="lcol">${ps.map(weekPost).join("")}</div>`:weekPost(p)}</div>`}).join("")}</section>`).join("")+`</div>`;
 }
 function mjOf(d){const x=typeof MJ!=="undefined"&&MJ?MJ[String(d)]:null;return x&&typeof x==="object"?x:null}
 const str=v=>v==null?"":typeof v==="string"?v:typeof v==="object"?(v.prompt||v.text||v.mj||JSON.stringify(v)):String(v);
@@ -800,7 +838,7 @@ function renderImg(){
  const items=POSTS.filter(p=>promptsOf(p[0]).length); const done=items.filter(p=>fb(p[0]).imageDone).length;
  let h=`<div class="imgrow"><b>ภาพที่ต้องเจน ${items.length} โพสต์  เจนแล้ว ${done}</b><p class="note">แต่ละโพสต์แยก prompt ตามรูป ก๊อปทีละอันได้ เจนเสร็จตั้งชื่อไฟล์ day01-1.png, day01-2.png ตามลำดับรูป แล้วอัปโหลดในแท็บ ภาพ/Prompt ของวันนั้น</p><div class="row"><button type="button" class="btn ghost" id="copy-all">${ic("copy")}ก๊อป prompt ทั้งหมด</button></div></div>`;
  items.forEach(p=>{const f=fb(p[0]),ps=promptsOf(p[0]);
-  h+=`<div class="imgrow${f.imageDone?" done":""}"><div class="row" style="justify-content:space-between"><b>${pad(p[0])} ${MSH}  ${esc(p[3])}</b><span class="row" style="gap:4px">${isMJ(p[0])?`<span class="pill">Prompt Midjourney</span>`:""}<span class="pill">${esc(fmtLabel(p))}</span></span></div>
+  h+=`<div class="imgrow${f.imageDone?" done":""}"><div class="row" style="justify-content:space-between"><b>${pad(dayOf(p[0]))} ${MSH}${dayPosts(dayOf(p[0])).length>1?" เวลา "+esc(tOf(p)):""}  ${esc(p[3])}</b><span class="row" style="gap:4px">${isMJ(p[0])?`<span class="pill">Prompt Midjourney</span>`:""}<span class="pill">${esc(fmtLabel(p))}</span></span></div>
   ${ps.map((x,i)=>`<div class="pblock${x.note?" note":""}"><div class="ph"><span>${esc(x.label)}</span>${x.note?`<span class="note">สำหรับ Claude วางคำ ไม่ใช่ prompt เจนภาพ</span>`:`<button type="button" class="btn ghost sm cp" data-d="${p[0]}" data-i="${i}">ก๊อป</button>`}</div><div class="prompt">${esc(x.text)}</div></div>`).join("")}
   <div class="row"><button type="button" class="btn sm open-d" data-d="${p[0]}">${ic("post","s")}เปิดโพสต์นี้</button><label class="check"><input type="checkbox" class="idone" data-d="${p[0]}" ${f.imageDone?"checked":""}> เจนแล้ว</label></div></div>`;});
  return `<div class="imglist">${h}</div>`;
@@ -811,12 +849,12 @@ function renderView(anim){
  if(anim&&!RM){el.classList.remove("v-enter");void el.offsetWidth;el.classList.add("v-enter")}else el.classList.remove("v-enter");
  document.getElementById("filters").hidden=view==="img";
  document.getElementById("legend").hidden=view==="img";
- el.querySelectorAll(".post,.fcard,.open-d").forEach(b=>b.addEventListener("click",()=>openModal(+b.dataset.d,b)));
+ el.querySelectorAll(".post,.fcard,.open-d").forEach(b=>b.addEventListener("click",()=>openModal(kp(b.dataset.d),b)));
  wireImgs(el);
  if(view==="img"){
-  el.querySelectorAll(".cp").forEach(b=>b.onclick=e=>copyText(promptCopy(+b.dataset.d,+b.dataset.i),e.currentTarget));
-  el.querySelectorAll(".idone").forEach(c=>c.onchange=e=>save(+c.dataset.d,{imageDone:e.target.checked}));
-  document.getElementById("copy-all").onclick=e=>copyText(POSTS.filter(p=>promptsOf(p[0]).length).map(p=>pad(p[0])+" "+MSH+" "+p[3]+"\n"+allPrompts(p[0])).join("\n\n\n"),e.currentTarget);
+  el.querySelectorAll(".cp").forEach(b=>b.onclick=e=>copyText(promptCopy(kp(b.dataset.d),+b.dataset.i),e.currentTarget));
+  el.querySelectorAll(".idone").forEach(c=>c.onchange=e=>save(kp(c.dataset.d),{imageDone:e.target.checked}));
+  document.getElementById("copy-all").onclick=e=>copyText(POSTS.filter(p=>promptsOf(p[0]).length).map(p=>pad(dayOf(p[0]))+" "+MSH+" "+p[3]+"\n"+allPrompts(p[0])).join("\n\n\n"),e.currentTarget);
  }
 }
 function renderStats(){
@@ -846,7 +884,7 @@ function setMsg(d,text){MSG={d,text};const el=document.getElementById("st-msg");
 async function save(d,patch){
  if(SITE&&!db)return siteSave(d,patch);
  if(!db){celebrate=0;setMsg(d,"บันทึกไม่ได้ในหน้านี้ (เปิดผ่าน claude.ai และล็อกอินก่อน)");toast("บันทึกได้เมื่อเปิดใน claude.ai");return false}
- const key="d"+pad(d),now=new Date().toISOString(),cur=fb(d); const next=Object.assign({},cur,patch,{updatedAt:now});
+ const key=fbKey(d),now=new Date().toISOString(),cur=fb(d); const next=Object.assign({},cur,patch,{updatedAt:now});
  if("status" in patch&&(patch.status||"")!==(cur.status||"")) next.history=(Array.isArray(cur.history)?cur.history:[]).concat([{status:patch.status||"none",at:now}]).slice(-20);
  FB[key]=next; renderView(false); renderStats(); renderFilters(); if(open===d) refreshModal();
  setMsg(d,"กำลังบันทึก...");
@@ -898,14 +936,17 @@ const isWide=()=>!!WIDE.matches;
 function tabsNow(){return isWide()?TABS.filter(t=>t[0]!=="post").map(t=>t[0]==="fb"?["fb","บันทึกถึงทีม","note"]:t):TABS}
 function T(){return isWide()&&tab==="post"?"blog":tab}
 let lastFocus=null, sheetSig="", leftSig="", celebrate=0;
-function navDay(dir){let n=open+dir;while(n>=1&&n<=P.length&&P[n-1][1]==="none")n+=dir;return n>=1&&n<=P.length?n:0}
+function navDay(dir){let n=dayOf(open)+dir;while(n>=1&&n<=P.length&&P[n-1][1]==="none")n+=dir;return n>=1&&n<=P.length?n:0}
 function openModal(d,from){lastFocus=from||document.activeElement;open=d;slideIdx=0;buildShell();fillModal("f")}
 function closeModal(){
  const ov=document.getElementById("ov"); if(!ov)return;
  const done=()=>{open=0;document.getElementById("modal-root").innerHTML="";document.body.style.overflow="";document.body.classList.remove("modal-open");if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})};
  if(RM){done();return} ov.classList.add("closing"); setTimeout(done,190);
 }
-function goDay(dir){const n=navDay(dir);if(!n)return;open=n;slideIdx=0;fillModal(dir>0?"r":"l")}
+function goDay(dir){const n=navDay(dir);if(!n)return;const ps=dayPosts(n);open=ps.length?ps[0][0]:n;slideIdx=0;fillModal(dir>0?"r":"l")}
+function goPost(k){if(k===open)return;open=k;slideIdx=0;fillModal("")}
+function switchHTML(d){const ps=dayPosts(dayOf(d));if(ps.length<2)return "";
+ return `<div class="pswitch" role="group" aria-label="โพสต์ของวันนี้ ${ps.length} โพสต์">${ps.map(p=>{const m=M(p[0])||{},s=fb(p[0]).status;return `<button type="button" data-pk="${p[0]}" aria-pressed="${p[0]===d}" aria-label="เวลา ${esc(m.time||"")} ${esc(m.fmt||FMTS[p[1]])} ${esc(p[3])} สถานะ ${statusText(p[0])}"><span class="dot ${s==="ok"?"ok":s==="change"?"change":s==="revised"?"revised":""}" aria-hidden="true"></span>${esc(m.time||"")} ${esc(FMTS[p[1]])}</button>`}).join("")}</div>`}
 function buildShell(){
  const root=document.getElementById("modal-root");
  root.innerHTML=`<div class="overlay" id="ov"><div class="scrim" id="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
@@ -925,10 +966,10 @@ function buildShell(){
 function fmtKey(t){return t==="car"?"stack":t==="clip"?"video":"image"}
 function markFull(d){const s=fb(d).status;return s==="ok"?`<span class="mark m-ok">${ic("check")}อนุมัติ</span>`:s==="change"?`<span class="mark m-chg">${ic("edit")}ขอแก้ไข</span>`:s==="revised"?`<span class="mark m-rev">${ic("hourglass")}แก้ไขแล้ว รอตรวจ</span>`:""}
 function headHTML(d){
- const p=P[d-1],m=M(d)||{};
+ const p=row(d),m=M(d)||{};
  return `<div class="sh-bar"><span class="d0">${dateLong(d)}${m.time?` เวลา ${esc(m.time)} น.`:""}</span>
   <div class="iconbtns"><button class="ib" type="button" id="m-prev" aria-label="วันก่อนหน้า" ${navDay(-1)?"":"disabled"}>${ic("chevL")}</button><button class="ib" type="button" id="m-next" aria-label="วันถัดไป" ${navDay(1)?"":"disabled"}>${ic("chevR")}</button><button class="ib x" type="button" id="m-close" aria-label="ปิด">${ic("x")}</button></div></div>
-  <h2 class="sh-title" id="m-title">${esc(p[3])}</h2>
+  ${switchHTML(d)}<h2 class="sh-title" id="m-title">${esc(p[3])}</h2>
   <div class="sh-date"><span class="d1"><span class="pill">${ic(fmtKey(p[1]))}${esc(fmtLabel(p))}</span>${markFull(d)}${psChips(d)}</span></div>`;
 }
 function tabsHTML(d){const cur=T();
@@ -943,12 +984,12 @@ function postingText(d){const cap=captionOf(d),u=blogUrl(d);return u&&!cap.inclu
 /* in claude.ai: claude.use("downloads").save(); opened directly: a plain <a href download> */
 const EXT={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"};
 function extOf(src,type){const m=/\.(png|jpe?g|webp|gif|mp4|webm|mov)(?:[?#]|$)/i.exec(src||"");if(m)return m[1].toLowerCase().replace("jpeg","jpg");return EXT[String(type||"").split(";")[0].trim()]||""}
-const fileBase=(d,i)=>`day${pad(d)}-${i}`;
+const fileBase=(d,i)=>`day${keyPad(d)}-${i}`;
 function dlLink(src,base,label,cls,aria){const e=extOf(src),name=base+(e?"."+e:"");
  return `<a class="${cls||""}" data-dl="1" href="${esc(src)}" download="${esc(name)}" data-src="${esc(src)}" data-base="${esc(base)}"${dlDead?' target="_blank" rel="noopener"':""} aria-label="${esc(aria||label)}">${ic("download")}<span class="lbl">${label}</span></a>`}
 function dlAllBtn(d,n,cls){return `<button type="button" class="${cls}" data-dlall="${d}" aria-label="ดาวน์โหลดทั้งหมด ${n} ภาพ รวมเป็นไฟล์ zip">${ic("dlall")}<span class="lbl">ดาวน์โหลดทั้งหมด (${n} ภาพ)</span></button>`}
-function postDl(d){const p=P[d-1];
- if(p[1]==="clip"){const v=VIDEOS[String(d)];return v?dlLink(v,`day${pad(d)}-clip`,"ดาวน์โหลดคลิป","btn ghost",`ดาวน์โหลดคลิป day${pad(d)}-clip.mp4`):""}
+function postDl(d){const p=row(d);
+ if(p[1]==="clip"){const v=VIDEOS[String(d)];return v?dlLink(v,`day${keyPad(d)}-clip`,"ดาวน์โหลดคลิป","btn ghost",`ดาวน์โหลดคลิป day${keyPad(d)}-clip.mp4`):""}
  const md=media(d);if(md.length===1)return dlLink(md[0].src,fileBase(d,1),"ดาวน์โหลดภาพ","btn ghost","ดาวน์โหลดภาพ "+fileBase(d,1));if(md.length>1)return dlAllBtn(d,md.length,"btn ghost");return ""}
 function btnState(el,state,text){
  if(!el)return; clearTimeout(el._t); if(el._orig==null)el._orig=el.innerHTML;
@@ -989,7 +1030,7 @@ function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cen,e.buffer],{type:"application/zip"})}
 function clickLinks(d){media(d).forEach((it,k)=>setTimeout(()=>{const a=document.createElement("a"),e=extOf(it.src);a.href=it.src;a.download=fileBase(d,k+1)+(e?"."+e:"");document.body.appendChild(a);a.click();a.remove()},k*350));toast("กำลังบันทึกทีละภาพ")}
-async function dlAll(b,d){const items=media(d),n=items.length;if(!n)return;const zip=`day${pad(d)}-images.zip`,files=[];
+async function dlAll(b,d){const items=media(d),n=items.length;if(!n)return;const zip=`day${keyPad(d)}-images.zip`,files=[];
  try{for(let k=0;k<n;k++){btnState(b,"busy",`กำลังรวมไฟล์ ${k+1}/${n}`);const blob=await getBlob(items[k].src);files.push({name:fileBase(d,k+1)+"."+(extOf(items[k].src,blob.type)||"png"),data:new Uint8Array(await blob.arrayBuffer())})}}
  catch(e){if(!downloads){btnState(b,"idle");clickLinks(d);return}dlError(b,e);return}
  btnState(b,"busy","รอยืนยัน");
@@ -999,12 +1040,12 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  const a=t.closest("a[data-dl]");
  if(a){if(a.classList.contains("busy")){e.preventDefault();return}if(!downloads)return;e.preventDefault();e.stopPropagation();dlOne(a);return}
  const b=t.closest("button[data-dlall]");
- if(b){e.preventDefault();e.stopPropagation();if(!b.classList.contains("busy"))dlAll(b,+b.dataset.dlall)}
+ if(b){e.preventDefault();e.stopPropagation();if(!b.classList.contains("busy"))dlAll(b,kp(b.dataset.dlall))}
 },true);
 
 /* tab: post (left column on desktop) */
 function paneSlides(d){
- const p=P[d-1],m=M(d)||{slides:[],script:[],n:1},md=media(d);
+ const p=row(d),m=M(d)||{slides:[],script:[],n:1},md=media(d);
  if(p[1]==="clip"){
   const v=VIDEOS[String(d)];
   return `<div class="vidwrap">${v?`<video src="${esc(v)}" ${POSTERS[String(d)]?`poster="${esc(POSTERS[String(d)])}"`:""} controls playsinline preload="metadata"></video>`:`<div class="slide" style="max-width:360px;width:100%;--ar:9/16">${typeset(d,0)}</div>`}</div>`;
@@ -1016,8 +1057,8 @@ function paneSlides(d){
  return `<div class="car" id="car">${n>1?`<span class="car-count" id="car-count">1/${n}</span><button type="button" class="car-nav p" id="car-p" aria-label="รูปก่อนหน้า">${ic("chevL")}</button><button type="button" class="car-nav n" id="car-n" aria-label="รูปถัดไป">${ic("chevR")}</button>`:""}<div class="car-track" id="car-track" tabindex="0" aria-label="ภาพในโพสต์">${s}</div></div>${n>1?`<div class="dots" id="dots">${Array.from({length:n},(_,i)=>`<button type="button" aria-label="ไปรูป ${i+1}" data-i="${i}" aria-current="${i===0}"></button>`).join("")}</div>`:""}`;
 }
 function panePost(d,wide){
- const p=P[d-1],m=M(d)||{slides:[],script:[]},cap=captionOf(d);
- let h=(hasPS(d)?postStatusHTML(d):"")+`<article class="fbpost"><div class="fbp-h">${AVATAR()}<div><div class="nm">Diary Planner</div><div class="meta"><span>${d} ${MSH} เวลา ${esc(m.time||"")} น.</span>${I.globe}</div></div></div>
+ const p=row(d),m=M(d)||{slides:[],script:[]},cap=captionOf(d);
+ let h=(hasPS(d)?postStatusHTML(d):"")+`<article class="fbpost"><div class="fbp-h">${AVATAR()}<div><div class="nm">Diary Planner</div><div class="meta"><span>${dayOf(d)} ${MSH} เวลา ${esc(m.time||"")} น.</span>${I.globe}</div></div></div>
   <div class="fbp-cap clamp" id="fbcap">${linkify(cap)}</div><button type="button" class="more" id="more" hidden>ดูเพิ่มเติม</button>
   ${paneSlides(d)}
   <div class="fbp-act" aria-hidden="true"><span>${I.like}ถูกใจ</span><span>${I.cmt}แสดงความคิดเห็น</span><span>${I.share}แชร์</span></div></article>
@@ -1026,13 +1067,13 @@ function panePost(d,wide){
   h+=`<section class="sec"><div class="sec-h"><h3>${ic("type")}ข้อความบนภาพ แยกตามรูป</h3><span class="note">แตะเพื่อดูรูปนั้น</span></div><ol class="slist">${m.slides.map((s,i)=>`<li class="sitem${i===slideIdx?" cur":""}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><div class="body">${s.label?`<span class="lb">${esc(s.label)}</span>`:""}${s.lines.map(l=>`<span class="ln ${lineSize(l)}">${l[0]?`<span class="k">${esc(l[0])}</span>`:""}${esc(l[1])}</span>`).join("")}</div></li>`).join("")}</ol>${m.pnote?`<p class="note">${esc(m.pnote)}</p>`:""}</section>`;
  }
  if(m.script.length){h+=`<section class="sec"><div class="sec-h"><h3>${ic("mic")}บทพูดในคลิป</h3><button class="btn ghost sm" type="button" id="cp-script">${ic("copy","s")}ก๊อปบท</button></div><ol class="script">${m.script.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></section>`}
- {const yymm=DATA_MONTH.slice(2,4)+DATA_MONTH.slice(5,7),code=ch=>"post-"+yymm+"-"+pad(d)+"-"+ch,url=ch=>"https://diaryplanners.com/?ref="+code(ch),CHN={fb:"Facebook",ig:"Instagram"};
-  const got=["fb","ig"].filter(ch=>LINKS[d+"-"+ch]).length;
+ {const yymm=DATA_MONTH.slice(2,4)+DATA_MONTH.slice(5,7),code=ch=>"post-"+yymm+"-"+keyPad(d)+"-"+ch,url=ch=>"https://diaryplanners.com/?ref="+code(ch),CHN={fb:"Facebook",ig:"Instagram"};
+  const got=["fb","ig"].filter(ch=>LINKS[linkKey(d,ch)]).length,xp=!!sfx(d);
   h+=`<details class="seo-more refl"><summary>ลิงก์โพสต์และลิงก์ร้าน${got?` <span class="lgot">วางแล้ว ${got}/2</span>`:""}</summary><div class="refb">
   <div class="rsub">1. ลิงก์ร้าน ใส่ในแคปชันหรือคอมเมนต์แรก ออเดอร์จากลิงก์นี้จะนับให้โพสต์นี้</div>
   ${["fb","ig"].map(ch=>`<div class="refr"><span class="rch">${CHN[ch]}</span><code>${code(ch)}</code><button type="button" class="btn ghost sm" data-cp="${url(ch)}">${ic("copy","s")}ก๊อป</button></div>`).join("")}
   <div class="rsub">2. ลิงก์โพสต์จริง วางหลังโพสต์แล้ว เพื่อดึงยอดแชร์และคนเห็น</div>
-  ${SITE?["fb","ig"].map(ch=>{const L=LINKS[d+"-"+ch];return `<div class="refr lnk-r"><span class="rch">${CHN[ch]}</span><input type="url" inputmode="url" class="lin" id="lin-${ch}" placeholder="วางลิงก์โพสต์ ${CHN[ch]}" value="${L?esc(L.url):""}"><button type="button" class="btn sm" data-lsave="${ch}" data-d="${d}">บันทึก</button></div>`}).join(""):`<p class="note" style="margin:0">ช่องนี้ใช้ได้บนเว็บ diaryplanners.com/plan</p>`}
+  ${SITE&&xp?["fb","ig"].map(ch=>{const L=LINKS[linkKey(d,ch)];return `<div class="refr"><span class="rch">${CHN[ch]}</span><code>${L?esc(L.url):"ยังไม่มีลิงก์"}</code>${L?`<a class="btn ghost sm" href="${esc(safeUrl(L.url))}" target="_blank" rel="noopener noreferrer">${ic("link","s")}เปิด</a>`:"<span></span>"}</div>`}).join("")+`<p class="note" style="margin:0">โพสต์ที่สองของวัน ดูลิงก์ได้อย่างเดียว</p>`:SITE?["fb","ig"].map(ch=>{const L=LINKS[linkKey(d,ch)];return `<div class="refr lnk-r"><span class="rch">${CHN[ch]}</span><input type="url" inputmode="url" class="lin" id="lin-${ch}" placeholder="วางลิงก์โพสต์ ${CHN[ch]}" value="${L?esc(L.url):""}"><button type="button" class="btn sm" data-lsave="${ch}" data-d="${d}">บันทึก</button></div>`}).join(""):`<p class="note" style="margin:0">ช่องนี้ใช้ได้บนเว็บ diaryplanners.com/plan</p>`}
   </div></details>`;}
  return h;
 }
@@ -1048,7 +1089,7 @@ function paneBlog(d){
 }
 /* tab: images & prompts */
 function paneImg(d){
- const p=P[d-1],f=fb(d),ps=promptsOf(d),md=media(d),pubN=(IMAGES[String(d)]||[]).length,upN=uploads(d).length;
+ const p=row(d),f=fb(d),ps=promptsOf(d),md=media(d),pubN=(IMAGES[String(d)]||[]).length,upN=uploads(d).length;
  let h=`<section class="sec"><div class="sec-h"><h3>${ic("image")}ภาพของโพสต์นี้ <span class="note" style="font-weight:400">${md.length?`${md.length} ภาพ`:"ยังไม่มี"}</span></h3>${md.length>1?dlAllBtn(d,md.length,"btn ghost sm"):""}</div>`;
  if(p[1]==="clip") h+=`<p class="note">โพสต์นี้เป็นวิดีโอ ดูและดาวน์โหลดคลิปได้ที่ตัวอย่างโพสต์</p>`;
  h+=`<div class="gal">${md.map((it,i)=>`<div class="gi" data-k="${i}"><div class="gimg sk">${imgTag(it.src,"",`ภาพที่ ${i+1}`)}<span class="src">${i+1}  ${it.kind==="up"?"อัปโหลด":"จากทีม"}</span>${it.kind==="up"&&db?`<button type="button" class="rm" data-id="${esc(it.id)}" aria-label="เอาภาพที่ ${i+1} ออก">${I.trash}</button>`:""}</div>${dlLink(it.src,fileBase(d,i+1),"ดาวน์โหลด","dlb full",`ดาวน์โหลดภาพที่ ${i+1}`)}</div>`).join("")}
@@ -1116,6 +1157,7 @@ function fillModal(anim){
  document.getElementById("m-close").onclick=closeModal;
  document.getElementById("m-prev").onclick=()=>goDay(-1);
  document.getElementById("m-next").onclick=()=>goDay(1);
+ document.querySelectorAll("#sh-head [data-pk]").forEach(b=>b.onclick=()=>goPost(kp(b.dataset.pk)));
  wireTabs(); wireFoot(d);
  requestAnimationFrame(()=>placeInk(false));
  fillLeft(anim); fillBody(anim);
@@ -1130,7 +1172,7 @@ function wireFoot(d){
  if(celebrate===d&&f.status==="ok"){celebrate=0;
   if(!RM){ok.classList.add("pop");const sh=document.querySelector(".sheet");
    requestAnimationFrame(()=>{if(!sh)return;const r=ok.getBoundingClientRect(),fr=sh.getBoundingClientRect(),s=document.createElement("span");s.className="burst";s.setAttribute("aria-hidden","true");s.style.left=(r.left-fr.left+24)+"px";s.style.top=(r.top-fr.top+r.height/2)+"px";sh.appendChild(s);setTimeout(()=>s.remove(),480)})}
-  toast("อนุมัติวันที่ "+d+" แล้ว")}
+  toast("อนุมัติวันที่ "+dayOf(d)+" แล้ว")}
 }
 function leftSigOf(d){return JSON.stringify([d,isWide(),media(d).map(x=>x.src),downloads?1:0,dlDead,assets?1:0])}
 function fillLeft(anim){
@@ -1153,7 +1195,8 @@ function refreshModal(){
  if(!open||!document.getElementById("ov"))return;
  const d=open;
  document.getElementById("sh-foot").innerHTML=footHTML(d);wireFoot(d);
- const t=document.querySelector(".sh-date .d1");if(t){const tmp=document.createElement("div");tmp.innerHTML=headHTML(d);t.replaceWith(tmp.querySelector(".d1"))}
+ const t=document.querySelector(".sh-date .d1");if(t){const tmp=document.createElement("div");tmp.innerHTML=headHTML(d);t.replaceWith(tmp.querySelector(".d1"));
+  const sw=document.querySelector("#sh-head .pswitch"),nw=tmp.querySelector(".pswitch");if(sw&&nw){sw.replaceWith(nw);nw.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>goPost(kp(b.dataset.pk)))}}
  const fbT=document.getElementById("tab-fb");if(fbT){const has=!!(fb(d).note||fb(d).reply);const b=fbT.querySelector(".bdg");if(has&&!b)fbT.insertAdjacentHTML("beforeend",'<span class="bdg" aria-hidden="true"></span>');if(!has&&b)b.remove()}
  if(isWide()&&leftSigOf(d)!==leftSig){const L=document.getElementById("sh-left"),top=L.scrollTop,si=slideIdx;fillLeft("");L.scrollTop=top;if(si)goSlide(si,false)}
  if(bodySig(d)===sheetSig)return;
@@ -1296,7 +1339,7 @@ function reviewer(){let n="";try{n=localStorage.getItem("plan_reviewer")||""}cat
  if(!n){n=(prompt("ใส่ชื่อของคุณ (ใช้แสดงว่าใครตรวจ)")||"").trim().slice(0,60);if(n){try{localStorage.setItem("plan_reviewer",n)}catch(e){}}}
  return n}
 function buildFB(){FB={};
- for(const r of REV){const key="d"+pad(r.day),cur=FB[key]||{history:[],notes:[]};
+ for(const r of REV){const key=fbKey(kp(String(r.day))),cur=FB[key]||{history:[],notes:[]};
   cur.status=r.status==="ok"?"ok":"change";cur.updatedAt=r.created_at;
   cur.history.push({status:cur.status,at:r.created_at,by:r.reviewer,part:r.part,comment:r.comment||""});
   if(r.status==="fix"&&r.comment)cur.notes.push(r);
@@ -1306,14 +1349,16 @@ function reviewsHTML(d){const f=fb(d),h=(f.history||[]).slice().reverse();
  if(!h.length)return `<p class="note">ยังไม่มีใครตรวจวันนี้</p>`;
  return `<ol class="hist" aria-label="ผลตรวจของทีม">${h.map(x=>`<li style="align-items:flex-start"><span class="hd ${x.status==="ok"?"ok":"change"}" aria-hidden="true"></span><span><b>${esc(x.by||"")}</b> ${x.status==="ok"?"ผ่าน":"ขอแก้ "+esc(PARTN[x.part]||"")}${x.comment?`<br>${esc(x.comment)}`:""}<br><span class="note">${esc(when(x.at))}</span></span></li>`).join("")}</ol>`}
 let LINKS={};
+/* links: the primary post uses channel fb/ig, an extra post "2b" uses fb_b/ig_b */
+function linkKey(d,ch){const s=sfx(d);return dayOf(d)+"-"+ch+(s?"_"+s:"")}
 async function linksLoad(){try{const r=await fetch("/plan/api/links?month="+DATA_MONTH,{credentials:"same-origin"});if(!r.ok)return;const a=await r.json();LINKS={};(a||[]).forEach(x=>LINKS[x.day+"-"+x.channel]=x);refreshModal()}catch(e){}}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-lsave]");if(!b)return;const ch=b.dataset.lsave,d=+b.dataset.d,inp=document.getElementById("lin-"+ch),u=(inp.value||"").trim();
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-lsave]");if(!b)return;const ch=b.dataset.lsave,d=kp(b.dataset.d),inp=document.getElementById("lin-"+ch),u=(inp.value||"").trim();
  const isFb=/^https:\/\/(www\.|m\.)?(facebook\.com|fb\.watch)\//.test(u),isIg=/^https:\/\/(www\.)?instagram\.com\//.test(u);
  if(u&&ch==="fb"&&!isFb){toast(isIg?"ลิงก์นี้เป็นของ Instagram ใส่ในช่อง Instagram":"ช่องนี้รับเฉพาะลิงก์ facebook.com");return}
  if(u&&ch==="ig"&&!isIg){toast(isFb?"ลิงก์นี้เป็นของ Facebook ใส่ในช่อง Facebook":"ช่องนี้รับเฉพาะลิงก์ instagram.com");return}
  const who=reviewer();if(!who)return;b.disabled=true;
  try{const r=await fetch("/plan/api/links",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({month:DATA_MONTH,day:d,channel:ch,url:u,by:who})});if(!r.ok)throw 0;
-  const x=await r.json();if(x.url)LINKS[d+"-"+ch]=x;else delete LINKS[d+"-"+ch];toast(u?"บันทึกลิงก์แล้ว":"ลบลิงก์แล้ว")}catch(err){toast("บันทึกไม่สำเร็จ ลองอีกครั้ง")}finally{b.disabled=false}});
+  const x=await r.json();if(x.url)LINKS[linkKey(d,ch)]=x;else delete LINKS[linkKey(d,ch)];toast(u?"บันทึกลิงก์แล้ว":"ลบลิงก์แล้ว")}catch(err){toast("บันทึกไม่สำเร็จ ลองอีกครั้ง")}finally{b.disabled=false}});
 async function siteLoad(){linksLoad();const note=document.getElementById("dbnote");
  try{const r=await fetch("/plan/api/review?month="+DATA_MONTH,{credentials:"same-origin"});if(!r.ok)throw 0;REV=await r.json();buildFB();dbReady=true;if(note)note.textContent="";renderView(false);renderStats();renderFilters();refreshModal()}
  catch(e){if(note)note.textContent="โหลดผลตรวจไม่สำเร็จ ลองรีเฟรชอีกครั้ง"}}
