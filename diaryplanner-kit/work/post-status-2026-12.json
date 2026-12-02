@@ -56,8 +56,8 @@
    "note": "v19 replaced old scheduled video 2 Dec 16:23 (Ice approved)"
   },
   "ig": {
-   "state": "send_later 20:00",
-   "trigger": "trig_01NQnHm3iHj64jpSSqH6a35H"
+   "state": "failed_api",
+   "note": "IG Reels API error 2207076 three times 2 Dec 20:00 (site URL, FB video source, no cover). Asked Ice to post manually."
   },
   "fb_comments": {
    "trigger": "trig_01Q31YWpDS3rFA7sqDHCcPHy"
