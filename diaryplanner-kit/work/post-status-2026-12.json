@@ -47,13 +47,15 @@
  },
  "2": {
   "fb": {
-   "state": "scheduled",
+   "state": "posted",
    "at": "2026-12-02T20:00:00+07:00",
    "video_id": "1169930398818491",
    "post_id": "197337890133099_122297335388175179",
    "url": "https://www.facebook.com/197337890133099_122297335388175179",
    "format": "video (reel)",
-   "note": "v19 replaced old scheduled video 2 Dec 16:23 (Ice approved)"
+   "note": "v19 replaced old scheduled video 2 Dec 16:23 (Ice approved)",
+   "permalink": "https://www.facebook.com/reel/1169930398818491/",
+   "comments": 4
   },
   "ig": {
    "state": "failed_api",
