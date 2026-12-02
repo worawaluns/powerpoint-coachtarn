@@ -1,4 +1,4 @@
-# Midjourney: หลงทาง ไม่รู้ว่าอยากทำอะไร! (15 ธ.ค. 2026 20:00 อัลบั้ม 6 รูป)
+# Midjourney: หลงทาง ไม่รู้ว่าอยากทำอะไรต่อ! (15 ธ.ค. 2026 20:00 อัลบั้ม 6 รูป)
 
 ตัวละคร: ออม (VARIETY-PLAN ใช้ประโยคเดิมทุกคำ ยังไม่ได้ใช้ในเดือน ธ.ค.) `a young Thai woman in her late twenties with shoulder-length dark hair, in a soft butter-yellow knit cardigan over a cream tee` / มือ `a young woman's hands with short natural nails, soft butter-yellow knit cardigan cuffs at the wrists`
 ธีมสี: D มิ้นต์ + ปะการัง `mint green and coral pink on cream with a touch of butter yellow` แสง bright warm daylight (อัลบั้มอื่นของ ธ.ค. ใช้ C ลาเวนเดอร์ และ E กรมท่า ส่วนตัวละครใช้มิ้นท์ ฝ้าย แม่นก จึงไม่ซ้ำ)
