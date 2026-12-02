@@ -1,0 +1,392 @@
+[
+{
+"t": 0.06,
+"sfx": "plug",
+"gain": 0.315,
+"pitch": 1.0
+},
+{
+"t": 0.22,
+"sfx": "drain",
+"gain": 0.21,
+"pitch": 1.05
+},
+{
+"t": 1.59,
+"sfx": "tick_c",
+"gain": 0.147,
+"pitch": 0.9
+},
+{
+"t": 3.1399999999999997,
+"sfx": "whoosh",
+"gain": 0.231,
+"pitch": 0.98
+},
+{
+"t": 3.53,
+"sfx": "pop",
+"gain": 0.273,
+"pitch": 1.0
+},
+{
+"t": 4.13,
+"sfx": "drain",
+"gain": 0.252,
+"pitch": 0.94
+},
+{
+"t": 5.2,
+"sfx": "dotpop",
+"gain": 0.294,
+"pitch": 0.86
+},
+{
+"t": 6.340000000000001,
+"sfx": "whip_c",
+"gain": 0.336,
+"pitch": 1.0
+},
+{
+"t": 6.53,
+"sfx": "phoneglow",
+"gain": 0.137,
+"pitch": 1.0
+},
+{
+"t": 7.26,
+"sfx": "bubblepop",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 7.77,
+"sfx": "tick_c",
+"gain": 0.21,
+"pitch": 1.1
+},
+{
+"t": 8.41,
+"sfx": "pop",
+"gain": 0.21,
+"pitch": 1.2
+},
+{
+"t": 9.21,
+"sfx": "pullback",
+"gain": 0.294,
+"pitch": 0.96
+},
+{
+"t": 9.34,
+"sfx": "sighwind",
+"gain": 0.15,
+"pitch": 1.1
+},
+{
+"t": 9.39,
+"sfx": "cardslide",
+"gain": 0.231,
+"pitch": 1.0
+},
+{
+"t": 9.82,
+"sfx": "dotpop",
+"gain": 0.231,
+"pitch": 0.9
+},
+{
+"t": 10.68,
+"sfx": "sighwind",
+"gain": 0.188,
+"pitch": 0.95
+},
+{
+"t": 11.68,
+"sfx": "whoosh_b",
+"gain": 0.231,
+"pitch": 1.02
+},
+{
+"t": 12.28,
+"sfx": "dotpop",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 12.63,
+"sfx": "tick_b",
+"gain": 0.168,
+"pitch": 0.95
+},
+{
+"t": 13.4,
+"sfx": "pop",
+"gain": 0.189,
+"pitch": 1.1
+},
+{
+"t": 14.09,
+"sfx": "bubblepop",
+"gain": 0.147,
+"pitch": 1.1
+},
+{
+"t": 14.71,
+"sfx": "cardslide",
+"gain": 0.252,
+"pitch": 1.04
+},
+{
+"t": 14.92,
+"sfx": "counter",
+"gain": 0.179,
+"pitch": 1.0
+},
+{
+"t": 15.76,
+"sfx": "marker",
+"gain": 0.189,
+"pitch": 0.9
+},
+{
+"t": 17.360000000000003,
+"sfx": "whoosh",
+"gain": 0.189,
+"pitch": 1.06
+},
+{
+"t": 17.72,
+"sfx": "leafrustle",
+"gain": 0.3,
+"pitch": 1.0
+},
+{
+"t": 20.79,
+"sfx": "whip_d",
+"gain": 0.336,
+"pitch": 1.0
+},
+{
+"t": 21.0,
+"sfx": "paperslide",
+"gain": 0.273,
+"pitch": 1.0
+},
+{
+"t": 21.4,
+"sfx": "cardslide",
+"gain": 0.21,
+"pitch": 0.94
+},
+{
+"t": 21.9,
+"sfx": "tick_b",
+"gain": 0.189,
+"pitch": 1.0
+},
+{
+"t": 22.6,
+"sfx": "dotpop",
+"gain": 0.231,
+"pitch": 0.95
+},
+{
+"t": 23.75,
+"sfx": "rain",
+"gain": 0.25,
+"pitch": 1.0
+},
+{
+"t": 23.8,
+"sfx": "whoosh_b",
+"gain": 0.168,
+"pitch": 0.9
+},
+{
+"t": 24.15,
+"sfx": "drain",
+"gain": 0.252,
+"pitch": 0.9
+},
+{
+"t": 25.25,
+"sfx": "puff",
+"gain": 0.315,
+"pitch": 1.0
+},
+{
+"t": 25.95,
+"sfx": "whip_c",
+"gain": 0.252,
+"pitch": 1.08
+},
+{
+"t": 26.2,
+"sfx": "charge",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 26.6,
+"sfx": "flag",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 28.24,
+"sfx": "sighwind",
+"gain": 0.2,
+"pitch": 0.92
+},
+{
+"t": 29.67,
+"sfx": "plug",
+"gain": 0.273,
+"pitch": 1.0
+},
+{
+"t": 31.91,
+"sfx": "water",
+"gain": 0.375,
+"pitch": 1.0
+},
+{
+"t": 34.05,
+"sfx": "bookopen",
+"gain": 0.252,
+"pitch": 1.0
+},
+{
+"t": 34.09,
+"sfx": "pencil_long_b",
+"gain": 0.189,
+"pitch": 1.0
+},
+{
+"t": 34.57,
+"sfx": "pencil",
+"gain": 0.231,
+"pitch": 1.0
+},
+{
+"t": 37.97,
+"sfx": "pencil_b",
+"gain": 0.21,
+"pitch": 1.03
+},
+{
+"t": 38.65,
+"sfx": "pencil_c",
+"gain": 0.21,
+"pitch": 0.98
+},
+{
+"t": 39.85,
+"sfx": "pencil_long",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 41.0,
+"sfx": "whip_d",
+"gain": 0.147,
+"pitch": 0.9
+},
+{
+"t": 41.23,
+"sfx": "pencil_b",
+"gain": 0.231,
+"pitch": 0.96
+},
+{
+"t": 41.25,
+"sfx": "paperslide",
+"gain": 0.252,
+"pitch": 1.06
+},
+{
+"t": 41.9,
+"sfx": "puff",
+"gain": 0.273,
+"pitch": 0.92
+},
+{
+"t": 42.92,
+"sfx": "whoosh",
+"gain": 0.189,
+"pitch": 1.0
+},
+{
+"t": 45.02,
+"sfx": "pencil_long_b",
+"gain": 0.21,
+"pitch": 1.02
+},
+{
+"t": 46.76,
+"sfx": "pencil_c",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 49.49,
+"sfx": "marker",
+"gain": 0.273,
+"pitch": 1.0
+},
+{
+"t": 49.92,
+"sfx": "pencil_long",
+"gain": 0.252,
+"pitch": 1.05
+},
+{
+"t": 50.82,
+"sfx": "pullback",
+"gain": 0.189,
+"pitch": 1.05
+},
+{
+"t": 51.04,
+"sfx": "bubbles",
+"gain": 0.25,
+"pitch": 1.0
+},
+{
+"t": 53.54,
+"sfx": "whip_c",
+"gain": 0.315,
+"pitch": 0.96
+},
+{
+"t": 53.76,
+"sfx": "pop",
+"gain": 0.252,
+"pitch": 1.0
+},
+{
+"t": 53.98,
+"sfx": "charge",
+"gain": 0.147,
+"pitch": 1.06
+},
+{
+"t": 54.94,
+"sfx": "confetti",
+"gain": 0.336,
+"pitch": 1.0
+},
+{
+"t": 56.14,
+"sfx": "whoosh_b",
+"gain": 0.21,
+"pitch": 1.0
+},
+{
+"t": 59.46,
+"sfx": "notedrop",
+"gain": 0.399,
+"pitch": 1.0
+}
+]
