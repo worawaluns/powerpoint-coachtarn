@@ -1,5 +1,18 @@
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render_base.py')).read())
 WARM = 0.2
+import cv2
+# acting beats in clip time (seconds of final clip)
+_ACTS = {'s1_socket': [(0.6, 0.4, 'look', 2.5), (1.5, 0.5, 'turn', 4.0)], 'min_full34': [(5.3, 0.6, 'turn', -5.0)],
+         's3_sofa_phone': [(6.45, 1.7, 'look', -3.0), (8.35, 1.2, 'sigh', 1.0), (22.3, 1.3, 'look', -4.0), (23.85, 1.2, 'sigh', 2.0)], 's_bed_calm': [(22.5, 1.3, 'look', 4.0), (26.1, 1.4, 'relax', 1.8), (51.1, 1.4, 'relax', 1.0)],
+         's4_sofa_sleep': [(10.55, 1.4, 'sigh', 0.8)], 's5_temples': [(15.75, 1.1, 'shake', 2.5)],
+         'face_tired': [(28.4, 3.0, 'droop', 1.6), (30.55, 1.4, 'sigh', 0.3)],
+         's8_sea': [(32.2, 1.4, 'sigh', 0.8)],
+         'min_stand_smile': [(54.85, 0.6, 'hop', 1.5)]}
+for _k, _v in _ACTS.items(): anim.CFG[_k]['acts'] = _v
+SHAKE = [(16.12, 0.45, 7.0)]  # clip time, dur, px
+def zoomc(c, z, ox=0.0, oy=0.0):
+    cw, ch = W / z, H / z; x0 = clamp((W - cw) / 2 + ox, 0, W - cw); y0 = clamp((H - ch) / 2 + oy, 0, H - ch)
+    return c.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
 RED = (214, 72, 44); GRN = (98, 160, 92); BLU = (60, 84, 130); CRM2 = (255, 250, 240)
 def ov():
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); return L, ImageDraw.Draw(L)
@@ -21,24 +34,24 @@ def popin(t, t0, d=0.5): return spring((t - t0) / d) if t > t0 else 0
 
 @shot(0, 4.5)
 def s_socket(t, u):
-    im, T = cover('s1_socket', 1.02 + 0.08 * eout(u), .5, .42)
-    blink = 1.0 if t < 1.2 else (0.35 + 0.65 * (math.sin(t * 7) > 0))
-    k = popin(t, -1.0)
+    im, T = cover('s1_socket', 1.18 - 0.14 * eout(t / 0.5) + 0.05 * ease(u), .5, .42)
+    blink = 1.0 if t < 0.3 else (0.35 + 0.65 * (math.sin(t * 7) > 0))
+    k = popin(t, 0.08, .3)
     if k > 0: battery(im, 560, 1010, 280, 125, 0.05, alpha=clamp(k), fill_a=blink)
     return im
-@shot(4.5, 9.3)
+@shot(4.5, 9.3, panx=(40, -30))
 def s_body(t, u):
-    c = paperbg((238, 236, 232), 21); card(c, 'min_full34', 470, 360, 760, -2, 1.0 + 0.03 * ease(u))
+    c = paperbg((238, 236, 232), 21); card(c, 'min_full34', 560, 350, 760, -2, 1.0 + 0.03 * ease(u))
     k = popin(t, 4.9)
     lvl = lerp(0.62, 0.12, ease((t - 5.76) / 1.6))
     if k > 0:
-        battery(c, 790, 700, 280, 130, lvl, 'แบตในตัวเรา', alpha=clamp(k), pct=False)
+        battery(c, 830, 700, 280, 130, lvl, 'แบตในตัวเรา', alpha=clamp(k), pct=False)
         if t > 7.4:
-            L, d = ov(); d.text((790, 560), '?', font=font(FB, int(150 * spring((t - 7.4) * 1.5))), fill=RED + (255,), anchor='mm'); c.alpha_composite(L)
+            L, d = ov(); d.text((830, 560), '?', font=font(FB, int(150 * spring((t - 7.4) * 1.5))), fill=RED + (255,), anchor='mm'); c.alpha_composite(L)
     return c
-@shot(9.3, 13.54)
+@shot(9.3, 13.54, tr='whip')
 def s_sofa(t, u):
-    im, T = cover('s3_sofa_phone', 1.04 + 0.1 * ease(u), .5, .55)
+    im, T = cover('s3_sofa_phone', 1.04 + 0.06 * ease(u), .5, .6)
     L, d = ov(); px, py = 540, 860
     for i, t0 in enumerate([10.6, 11.4, 12.4]):
         k = popin(t, t0, .45)
@@ -49,7 +62,7 @@ def s_sofa(t, u):
         w = 190 * k; d.rounded_rectangle((x - w / 2, y - 42 * k, x + w / 2, y + 42 * k), 30, fill=CRM2 + (a,), outline=INK + (a,), width=4)
         for j in range(3): d.ellipse((x - 40 + j * 40 - 9, y - 9, x - 40 + j * 40 + 9, y + 9), fill=INK + (a,))
     im.alpha_composite(L); return im
-@shot(13.54, 17.8)
+@shot(13.54, 17.8, zp=-0.07)
 def s_sleep(t, u):
     c = paperbg((238, 236, 232), 22); card(c, 's4_sofa_sleep', 560, 540, 880, 1.5, 1.0 + 0.03 * ease(u))
     for i, (lab, lv, t0, x) in enumerate([('กาย', .22, 13.7, 330), ('ใจ', .1, 14.48, 730)]):
@@ -68,7 +81,7 @@ def thought(c, t, t0, x, y, r, col):
 @shot(17.8, 24.74)
 def s_head(t, u):
     im, T = cover('s5_temples', 1.02 + 0.06 * ease(u), .5, .45)
-    for (x, y, r, col, t0) in [(230, 380, 52, GRN, 18.3), (830, 420, 44, RED, 18.7), (400, 300, 34, GRN, 19.2), (660, 290, 52, RED, 19.6), (850, 600, 30, GRN, 20.0), (150, 560, 36, RED, 20.4)]:
+    for (x, y, r, col, t0) in [(120, 330, 52, GRN, 18.3), (960, 360, 44, RED, 18.7), (150, 560, 34, GRN, 19.2), (950, 580, 52, RED, 19.6), (110, 780, 30, GRN, 20.0), (975, 800, 36, RED, 20.4)]:
         thought(im, t, t0, x, y, r, col)
     k = popin(t, 21.0, .6)
     if k > 0:
@@ -91,52 +104,82 @@ def research_bg():
     if 'r' not in _RB:
         c = paperbg((238, 236, 232), 23); b_, _ = cover('s6_walk', 1.0); b_ = b_.filter(ImageFilter.GaussianBlur(30)); b_.putalpha(30); c.alpha_composite(b_); _RB['r'] = c
     return _RB['r'].copy()
-@shot(29.16, 39.14)
+_AV = {}
+def avatar(c, n, box, x, y, a, D=170):
+    im = AN(n).crop(box).resize((D, D), Image.LANCZOS)
+    if 'm' not in _AV:
+        m = Image.new('L', (D * 4, D * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, D * 4 - 1, D * 4 - 1), fill=255); _AV['m'] = m.resize((D, D), Image.LANCZOS)
+    im.putalpha(_AV['m']); ring = Image.new('RGBA', (D + 16, D + 16), (0, 0, 0, 0)); ImageDraw.Draw(ring).ellipse((0, 0, D + 15, D + 15), fill=(255, 252, 245, 255), outline=INK + (255,), width=5)
+    ring.alpha_composite(im, (8, 8)); paste(c, ring, x, y, 'c', alpha=a, s=0.5 + 0.5 * a if a < 1 else 1.0)
+@shot(29.16, 39.14, tr='whip', zp=0.05)
 def s_research(t, u):
-    c = research_bg(); L, d = ov()
+    bg = research_bg(); c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); L, d = ov()
     k = popin(t, 29.17, .6)
     if k > 0:
-        a = int(255 * clamp(k))
-        d.rounded_rectangle((130, 300, 940, 1110), 34, fill=(255, 252, 245, a), outline=(196, 98, 45, a), width=6)
-        d.text((535, 390), 'งานวิจัย', font=font(FB, 80), fill=INK + (a,), anchor='mm')
-        d.text((535, 475), 'Sonnentag & Fritz, 2007', font=font(FBD, 40), fill=(120, 90, 70, a), anchor='mm')
+        a = 255
+        d.rounded_rectangle((130, 250, 940, 1080), 34, fill=(255, 252, 245, a), outline=(196, 98, 45, a), width=6)
+        d.text((535, 340), 'งานวิจัย', font=font(FB, 80), fill=INK + (a,), anchor='mm')
+        d.text((535, 422), 'Sonnentag & Fritz, 2007', font=font(FBD, 40), fill=(120, 90, 70, a), anchor='mm')
+        sc_ = 0.55 + 0.45 * k; L = L.rotate(-6 * (1 - k), Image.BICUBIC, center=(535, 665))
+        L = L.resize((round(W * sc_), round(H * sc_)), Image.BILINEAR); L2 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); L2.alpha_composite(L, (int(535 - 535 * sc_), int(665 - 665 * sc_)))
+        L2.putalpha(L2.getchannel('A').point(lambda v: int(v * clamp(k * 1.5)))); L = L2
     c.alpha_composite(L)
     for x, lv0, lv1, lab1, lab2, t0, res, rc in [(345, .6, .18, 'ยังคิด', 'เรื่องงานต่อ', 33.09, 'เหนื่อยกว่า', RED), (725, .3, .85, 'วางเรื่องงาน', 'ได้ตอนพัก', 36.16, 'เหนื่อยน้อยกว่า', GRN)]:
-        g = popin(t, 29.8, .6)
+        g = popin(t, 29.9 if x < 540 else 30.3, .5)
         if g <= 0: continue
         on = t > t0; q = popin(t, t0)
-        lv = lerp(lv0, lv1, ease((t - t0 - 0.2) / 1.2)) if on else 0
-        battery(c, x, 680, 250, 115, lv, None, alpha=clamp(g) * (0.4 + 0.6 * clamp(q)), pct=False)
+        lv = lerp(lv0, lv1, ease((t - t0 - 0.2) / 1.2)) if on else lv0 * (0.85 + 0.15 * math.sin(t * 2.2))
+        avatar(c, 's3_sofa_phone' if x < 540 else 's_bed_calm', (230, 110, 590, 470) if x < 540 else (220, 140, 580, 500), x - 60, 540 + 4 * math.sin(t * 1.7 + x), clamp(g), 150)
+        gs = 0.6 + 0.4 * g; battery(c, x, 740 + 57 * (1 - gs), 250 * gs, 115 * gs, lv, None, alpha=clamp(g) * (0.55 + 0.45 * clamp(q)), pct=False)
         if on:
             L, d = ov(); a = int(255 * clamp(q))
-            d.text((x, 845), lab1, font=font(FB, 48), fill=INK + (a,), anchor='mm')
-            d.text((x, 905), lab2, font=font(FB, 48), fill=INK + (a,), anchor='mm')
-            tr = t0 + 1.4 if x < 540 else t0 + 1.6
-            if t > tr: d.text((x, 1010), res, font=font(FB, max(8, int(52 * spring((t - tr) * 1.4)))), fill=rc + (255,), anchor='mm')
+            d.text((x, 825), lab1, font=font(FB, 48), fill=INK + (a,), anchor='mm')
+            d.text((x, 885), lab2, font=font(FB, 48), fill=INK + (a,), anchor='mm')
+            tr = t0 + 0.8 if x < 540 else t0 + 0.9
+            if t > tr: d.text((x, 985), res, font=font(FB, max(8, int(52 * spring((t - tr) * 1.4)))), fill=rc + (255,), anchor='mm')
             c.alpha_composite(L)
-    return c
-@shot(39.14, 44.02)
+    if k > 0:
+        tc = TN[0]; fl = min(1.0, (tc - 21.4) / 0.6) if tc > 21.4 else 0.0
+        c = c.rotate(0.5 * math.sin(tc * 0.9) * fl, Image.BICUBIC, center=(535, 665), translate=(0, 5 * math.sin(tc * 1.3) * fl))
+    bg.alpha_composite(c); c = bg
+    pz = 0.035 * ease((t - 33.0) / 0.7) + 0.035 * ease((t - 36.1) / 0.7)
+    return zoomc(c, 1 + pz, 85 * pz / 0.07, -95 * ease((t - 33.0) / 0.7))
+@shot(39.14, 44.02, zp=0.06)
 def s_tired(t, u):
-    c = paperbg((238, 236, 232), 24); card(c, 'face_tired', 560, 540, 640, -1.5, 1.0 + 0.04 * ease(u))
+    c = paperbg((238, 236, 232), 24); card(c, 'face_tired', 560, 560, 640, -1.5, 1.0 + 0.1 * ease(u))
     k = popin(t, 41.0)
     if k > 0: battery(c, 560, 1040, 300, 125, 0.12, alpha=clamp(k), cable=True, pct=False)
     return c
-@shot(44.02, 46.58)
+@shot(44.02, 46.705, flash=True, zp=0)
 def s_sea(t, u):
-    im, _ = cover('s8_sea', 1.03 + 0.07 * ease(u), .5, .55); return im
+    im, _ = cover('s8_sea', 1.12 - 0.08 * ease(u), .5, lerp(.6, .5, ease(u))); return im
 F_ = 1121 / 816
 NBR = [round((406 + 20.6 * k) * F_) for k in (3, 6, 9, 12)]
 def nbimg_mj():
     if 'mj' not in _NB: _NB['mj'] = Image.open('a/nb_mj_clean.png').convert('RGBA').resize((1121, 2000), Image.LANCZOS)
     return _NB['mj'].copy()
+TIP = []
+def wl2(c, text, size, x, base, k, col, right):
+    wline(c, text, size, x, base, k, col, right)
+    if 0 < k < 1.25:
+        im, by = _HI[('L', text, size, col, x)]; TIP.append((x + 6 + (im.width - 16) * clamp(k), base - 10, k))
+def pencil(c, x, y, a):
+    L = Image.new('RGBA', c.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    ang = math.radians(-58); ux, uy = math.cos(ang), math.sin(ang); px, py = -uy, ux
+    def P(s, o): return (x + ux * s + px * o, y + uy * s + py * o)
+    A_ = int(255 * a)
+    d.polygon([P(4, 0), P(40, -13), P(40, 13)], fill=(240, 215, 180, A_)); d.polygon([P(0, 0), P(14, -5), P(14, 5)], fill=(50, 44, 44, A_))
+    d.polygon([P(40, -13), P(300, -13), P(300, 13), P(40, 13)], fill=(205, 110, 60, A_)); d.line([P(40, 0), P(300, 0)], fill=(185, 92, 48, A_), width=4)
+    d.polygon([P(300, -13), P(336, -13), P(336, 13), P(300, 13)], fill=(225, 150, 160, A_))
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); sh.paste((60, 40, 30, 70), (14, 18), L.getchannel('A').point(lambda v: v // 3)); c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); c.alpha_composite(L)
 def nbdraw(t):
-    c = nbimg_mj(); g = (58, 44, 40); L_, R = 300, 596
-    wline(c, 'เติมแบต', 56, L_, NBR[0], (t - 47.3) / 0.7, (60, 120, 70), right=570)
-    wline(c, 'ค้างในหัว', 56, R, NBR[0], (t - 55.96) / 0.7, (180, 70, 50), right=860)
+    c = nbimg_mj(); g = (58, 44, 40); L_, R = 300, 596; TIP.clear()
+    wl2(c, 'เติมแบต', 56, L_, NBR[0], (t - 47.3) / 0.7, (60, 120, 70), 570)
+    wl2(c, 'ค้างในหัว', 56, R, NBR[0], (t - 55.96) / 0.7, (180, 70, 50), 860)
     for i, (s_, t0) in enumerate([('นอนเต็มอิ่ม', 51.32), ('เดินเล่นตอนเย็น', 52.29), ('คุยกับเพื่อนสนิท', 54.0)]):
-        wline(c, s_, 38, L_, NBR[1 + i] + 5, (t - t0) / 0.9, g, right=570)
+        wl2(c, s_, 38, L_, NBR[1 + i] + 5, (t - t0) / 0.9, g, 570)
     for i, (s_, t0) in enumerate([('คำพูดเมื่อเช้า', 60.88), ('ที่ยังวนในหัว', 63.16)]):
-        wline(c, s_, 38, R, NBR[1 + i] + 5, (t - t0) / 0.9, g, right=860)
+        wl2(c, s_, 38, R, NBR[1 + i] + 5, (t - t0) / 0.9, g, 860)
     d = ImageDraw.Draw(c)
     top = NBR[0] - 70; bot = NBR[3] + 20
     d.line((582, top, 582, top + (bot - top) * eout((t - 46.7) / 0.8)), fill=(120, 100, 90, 255), width=3)
@@ -144,34 +187,61 @@ def nbdraw(t):
         if t > t0:
             q = eout((t - t0) / .45); y = NBR[1 + i] - 20
             d.line((R - 6, y, R - 6 + 250 * q, y - 4), fill=(214, 72, 44, 255), width=8)
+            if t - t0 < 0.6: TIP.append((R - 6 + 250 * q, y - 4, (t - t0) / 0.45))
+    if TIP:
+        x_, y_, k_ = TIP[-1]; pencil(c, x_, y_, clamp(min(k_ * 6, (1.25 - k_) * 4)))
     return c
-@shot(46.58, 68.74, nopunch=True)
+NBK = [(33.9, 1.26, .50), (36.9, 1.36, .47), (37.7, 1.50, .40), (41.0, 1.52, .40), (41.28, 1.36, .55), (48.2, 1.44, .56), (49.0, 1.24, .53), (50.9, 1.27, .53)]
+def nbcam(tc):
+    for (a0, z0, x0), (a1, z1, x1) in zip(NBK, NBK[1:]):
+        if tc <= a1:
+            k = ease((tc - a0) / (a1 - a0)); return lerp(z0, z1, k), lerp(x0, x1, k)
+    return NBK[-1][1], NBK[-1][2]
+@shot(46.705, 68.74, nopunch=True)
 def s_nb(t, u):
-    z = 1.30 + 0.05 * ease((t - 46.6) / 8) - 0.03 * ease((t - 64.5) / 3)
-    return nbtop(nbdraw(t), z, NBR[0] - 80, 480, .515)
+    tc = TN[0]; z, xc = nbcam(tc)
+    out = nbtop(nbdraw(t), z, NBR[0] - 80, 480, xc)
+    if 41.0 < tc < 41.28:
+        k = math.sin(math.pi * (tc - 41.0) / 0.28); n = int(2 + 60 * k) | 1
+        out = Image.fromarray(cv2.blur(np.asarray(out), (n, 1)))
+    return out
 def bubbles_soft(c, t, t0):
     L, d = ov(); r = np.random.default_rng(3)
     for i in range(10):
         dt = t - t0 - i * .2
         if dt < 0: continue
-        x = r.uniform(120, 960); y = 900 - dt * r.uniform(60, 120); rr = r.uniform(8, 18)
-        a = int(170 * clamp(dt * 2) * clamp(3 - dt))
+        x = r.uniform(120, 960); x = x if not 380 < x < 700 else (x - 260 if x < 540 else x + 260); y = 900 - dt * r.uniform(60, 120); rr = r.uniform(14, 26)
+        a = int(120 * clamp(dt * 2) * clamp(3 - dt))
         if a > 0: d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 250, 235, a))
     c.alpha_composite(L)
-@shot(68.74, 72.36)
+@shot(68.74, 72.36, flash=True, zp=0)
 def s_calm(t, u):
-    im, _ = cover('s_bed_calm', 1.03 + 0.06 * ease(u), .5, .45)
+    im, _ = cover('s_bed_calm', 1.10 - 0.08 * ease(u), .5, .45)
     bubbles_soft(im, t, 69.0); return im
 @shot(72.36, 75.86)
 def s_full(t, u):
     c = paperbg((238, 236, 232), 25); card(c, 'min_stand_smile', 500, 540, 860, 1.5, 1.0 + 0.03 * ease(u))
     k = popin(t, 72.5)
-    if k > 0: lv_ = lerp(0.15, 1.0, ease((t - 72.8) / 1.3)); battery(c, 560, 400, 300, 125, lv_, alpha=clamp(k), pct=lv_ >= 0.995)
-    return c
-@shot(75.86, 80.04)
+    if k > 0:
+        lv_ = lerp(0.15, 1.0, ease((t - 72.8) / 1.3)); pp = t - 74.1; sc_ = 1 + (0.14 * math.sin(math.pi * clamp(pp / 0.45)) if pp > 0 else 0)
+        battery(c, 560, 400 - 62 * (sc_ - 1), 300 * sc_, 125 * sc_, lv_, alpha=clamp(k), pct=lv_ >= 0.995)
+    q = TN[0] - 54.94
+    if 0 < q < 0.8:
+        L, d = ov()
+        for j in range(8):
+            ang = j * math.pi / 4 + .2; rr = 120 + 170 * eout(q / 0.6)
+            star(d, 500 + math.cos(ang) * rr * 1.3, 345 + math.sin(ang) * rr * .8, 26 * (1 - q / 0.8), (245, 175, 50, int(255 * (1 - q / 0.8))))
+        c.alpha_composite(L)
+    e_ = ease((TN[0] - 54.5) / 0.6)
+    return zoomc(c, 1 + 0.10 * e_, -20 * e_, -110 * e_)
+@shot(75.86, 80.04, flash=True, zp=0)
 def s_close(t, u):
-    im, _ = cover('end2', 1.0 + 0.05 * ease(u)); dust(im, t, 7, 24)
-    write(im, 'แบตใจเหลือน้อยเมื่อไร', 84, 545, 820, (t - 75.95) / 1.5, (35, 40, 80), 'c', fp=FBD)
+    im, _ = cover('end2', 1.0 + 0.05 * ease(u)); dt_ = t - 75.86
+    rot = -5 * math.exp(-dt_ * 4.5) * math.cos(dt_ * 10); yo = -140 * (1 - eout(dt_ / 0.4)) + 18 * math.exp(-dt_ * 6) * math.sin(dt_ * 16) * (dt_ > .4)
+    M = cv2.getRotationMatrix2D((540, 960), rot, 1.0); M[1, 2] += yo
+    im = Image.fromarray(cv2.warpAffine(np.asarray(im), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101))
+    im = zoomc(im, 1.0 + 0.12 * math.exp(-dt_ * 3)); dust(im, t, 7, 24)
+    write(im, 'แบตใจเหลือน้อยเมื่อไร', 76, 530, 820, (t - 75.95) / 1.5, (35, 40, 80), 'c', fp=FBD)
     write(im, 'พักชาร์จได้เสมอ', 96, 545, 990, (t - 77.72) / 1.2, (35, 40, 80), 'c', fp=FBD)
     if t > 79.0:
         L, d = ov(); q = eout((t - 79.0) / 0.6); pts = []
@@ -250,16 +320,31 @@ def s_logo(t, u):
     return im
 
 def frame(fi):
-    tn = fi / FPS; t = inv(tn)
+    tn = fi / FPS; t = M2A(inv(tn)); TN[0] = tn
     for i, (t0, t1, fn, o) in enumerate(SH):
         if t0 <= t < t1: break
     u = (t - t0) / (t1 - t0)
     c = fn(t, u).convert('RGBA'); c.putalpha(255)
-    zp = 1 + 0.035 * ease(u); cw, ch = W / zp, H / zp
-    c = c.crop(((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2)).resize((W, H), Image.BILINEAR)
-    # punch-in on cut
+    o = SH[i][3]; zpv = o.get('zp', 0.035)
+    zf = 1 + zpv * ease(u) if zpv >= 0 else 1 - zpv * (1 - ease(u))
+    ox = lerp(*o['panx'], ease(u)) if 'panx' in o else 0.0
+    for (s0, sd, sa) in SHAKE:
+        if 0 <= tn - s0 < sd:
+            e = math.exp(-(tn - s0) * 7); ox += sa * e * math.sin((tn - s0) * 70); zf = max(zf, 1.02)
+    oy = 0.0
+    for (s0, sd, sa) in SHAKE:
+        if 0 <= tn - s0 < sd: oy += sa * math.exp(-(tn - s0) * 7) * math.cos((tn - s0) * 55)
+    if zf != 1 or ox or oy: c = zoomc(c, max(zf, 1.0 + abs(ox) * 2 / W + 0.001), ox, oy)
+    # transition on cut
     dt = t - t0
-    if i > 0 and dt < 0.3 and not SH[i][3].get('nopunch'):
+    if i > 0 and o.get('tr') == 'whip' and tn - A2M(t0) < 0.2:
+        k = 1 - eout((tn - A2M(t0)) / 0.2); sh_ = int(220 * k)
+        c = zoomc(c, 1.0 + 0.45 * k, 0, 0); arr = np.roll(np.asarray(c), -sh_, axis=1); n = int(3 + 70 * k) | 1
+        c = Image.fromarray(cv2.blur(arr, (n, 1)))
+    elif i + 1 < len(SH) and SH[i + 1][3].get('tr') == 'whip' and A2M(SH[i][1]) - tn < 0.1:
+        k = 1 - (A2M(SH[i][1]) - tn) / 0.1; arr = np.roll(np.asarray(c), int(120 * k), axis=1); n = int(3 + 50 * k) | 1
+        c = Image.fromarray(cv2.blur(arr, (n, 1)))
+    if i > 0 and dt < 0.3 and not o.get('nopunch') and o.get('tr') != 'whip':
         z = 1 + 0.06 * (1 - eout(dt / 0.22)); cw, ch = W / z, H / z
         c = c.crop(((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2)).resize((W, H), Image.BILINEAR)
     if t < 75.86:
@@ -277,8 +362,8 @@ def frame(fi):
         paste(c, _A['lgs'] if reg > 125 else _A['lgl'], lx, ly, 'c', alpha=0.95)
     caption(c, tn, CAPY(t))
     out = fx.look(c.convert('RGB'), tn, fi, warm=WARM if t < 75.86 else 0.3, leak=1.0 if t < 75.86 else 0.35)
-    if i > 0 and dt < 2 / FPS:
-        out = Image.blend(out, Image.new('RGB', (W, H), (255, 246, 228)), 0.25 * (1 - dt * FPS / 2))
+    if i > 0 and o.get('flash') and tn - A2M(t0) < 2 / FPS:
+        out = Image.blend(out, Image.new('RGB', (W, H), (255, 246, 228)), 0.25 * (1 - (tn - A2M(t0)) * FPS / 2))
     return out
 
 if __name__ == '__main__':
