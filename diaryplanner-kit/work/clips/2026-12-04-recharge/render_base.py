@@ -5,10 +5,21 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 sys.path.insert(0, os.path.expanduser('~/.claude/skills/diaryplanner-illustrated-clip/engine/v2'))
 import fx
+sys.path.insert(0, HERE)
+import anim
 W, H, FPS = 1080, 1920, 24
 TL = json.load(open('tl.json'))
 TM = json.load(open('tmap.json')); KEEP = TM['keep']
 NEWDUR = sum(b - a for a, b in KEEP); END = NEWDUR + 2.4
+A2M_P = json.load(open('a2m.json'))
+def _pl(x, P, i, j):
+    for (a0, b0), (a1, b1) in zip(P, P[1:]):
+        if x <= a1 if i == 0 else x <= b1:
+            u0, u1, v0, v1 = (a0, a1, b0, b1) if i == 0 else (b0, b1, a0, a1)
+            return v0 + (x - u0) * (v1 - v0) / max(1e-6, u1 - u0)
+    a1, b1 = P[-1]; return (b1 + x - a1) if i == 0 else (a1 + x - b1)
+def A2M(x): return _pl(x, A2M_P, 0, 1)
+def M2A(x): return _pl(x, A2M_P, 1, 0)
 def fwd(t):
     acc = 0
     for a, b in KEEP:
@@ -67,8 +78,12 @@ def paste(c, im, x, y, anchor='c', alpha=1.0, rot=0, s=1.0):
 def _paste_clip(c, im, x0, y0):
     l = Image.new('RGBA', c.size, (0, 0, 0, 0)); l.paste(im, (x0, y0), im); c.alpha_composite(l)
 
+def AN(n):
+    if n in anim.CFG: return anim.frame(n, TN[0], base=A(n))
+    return A(n)
+TN = [0.0]
 def cover(n, z=1.0, cx=.5, cy=.5):
-    im = A(n); s = max(W / im.width, H / im.height) * z
+    im = AN(n); s = max(W / im.width, H / im.height) * z
     nw, nh = im.width * s, im.height * s
     x0 = clamp(cx * nw - W / 2, 0, nw - W); y0 = clamp(cy * nh - H / 2, 0, nh - H)
     box = (x0 / s, y0 / s, (x0 + W) / s, (y0 + H) / s)
@@ -87,7 +102,7 @@ def paperbg(col=(253, 240, 214), seed=3):
     return _PB[k].copy()
 
 def card(c, n, w, cx, cy, rot, s=1.0):
-    im = A(n); k = w / im.width * s
+    im = AN(n); k = w / im.width * s
     im2 = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     sh = Image.new('RGBA', (im2.width + 60, im2.height + 60), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rectangle((30, 30, 30 + im2.width, 30 + im2.height), fill=(110, 60, 20, 70))
@@ -141,11 +156,11 @@ LT = []
 def buildLT():
     for j, L in enumerate(TL['lines']):
         a = fwd(L['wt'][0]) - 0.02
-        cuts_ = [fwd(t0) for t0, _, _, _ in SH if a - 0.01 < fwd(t0) <= a + 0.35]
+        cuts_ = [A2M(t0) for t0, _, _, _ in SH if a - 0.01 < A2M(t0) <= a + 0.35]
         if cuts_: a = max(cuts_) + 0.01
         nxt = fwd(TL['lines'][j + 1]['wt'][0]) if j + 1 < len(TL['lines']) else 1e9
-        cut = min([fwd(t0) for t0, _, _, _ in SH if fwd(t0) > a + 0.1] + [1e9])
-        b = min(fwd(L['end']) + 0.18, nxt - 0.1, cut - 0.14)
+        cut = min([A2M(t0) for t0, _, _, _ in SH if A2M(t0) > a + 0.1] + [1e9])
+        b = min(fwd(L['end']) + 0.18, nxt - (0.06 if j == 10 else 0.1), cut - 0.14)
         LT.append((a, b, [fwd(x) for x in L['wt']]))
 
 def caption(c, tn, cy):
