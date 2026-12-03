@@ -36,9 +36,12 @@
   },
   "updated": "2026-11-30T19:37:16.484310+07:00",
   "ig": {
-   "state": "blocked_retry",
-   "trigger": "trig_01FaNVbNu8Ws7F2SSJBbKoxC",
-   "note": "21:01 IG 2207051 action is blocked; retry trig_01DYNnBNhiPppTfVwCjkTqS3 at 22:24"
+   "state": "posted",
+   "media_id": "17973443525963239",
+   "url": "https://www.instagram.com/p/DgfS_PHpag1/",
+   "at": "2026-12-03T21:01:46+07:00",
+   "comments": 2,
+   "note": "API returned 2207051 but the post went live anyway; comments added 22:25"
   }
  },
  "6": {
