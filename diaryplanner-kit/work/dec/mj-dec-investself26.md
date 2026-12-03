@@ -1,0 +1,18 @@
+# Midjourney: 7 อย่างที่ลงทุนกับตัวเองแล้วคุ้ม ก่อนเริ่มปีใหม่ (26 ธ.ค. 2026 20:00 อัลบั้ม 9 รูป slot b)
+
+ตัวละคร: แทน (VARIETY-PLAN ใช้ประโยคเดิมทุกคำ ตัวนำชายวันที่ 2 ของเดือน ธ.ค. ข้อ 17 ให้ได้ 1-2 วันต่อเดือน ครั้งก่อนคือ 20 ธ.ค. ธีม A ครั้งนี้ใช้ธีมอื่น) `a Thai man around thirty with short neat black hair and round black-framed glasses, in a mustard corduroy overshirt over a white tee`
+ธีมสี: C ลาเวนเดอร์ยามเย็น + พีช `soft lavender and peach with blush-pink accents on warm cream` แสง warm golden dusk glow (วันข้างเคียง 25 ใช้ D มิ้นต์ + ปะการัง, 26 โพสต์เดิม lucky ใช้ B กับป้าอร, 27 ใช้ E กับแม่นกและฝ้าย ธีม C ครั้งก่อนคือ 23 ธ.ค.)
+สไตล์: crayon_diary กระดาษครีม
+ภาพเปรียบของเรา: ต้นกล้าเล็กที่งอกจากสมุดบันทึกที่ซ้อนกันบนขอบหน้าต่าง เขากำลังรดน้ำด้วยกาเล็กๆ ข้างแฟ้มเอกสารที่จัดเรียบร้อย (ลงทุนกับตัวเองทีละนิด แล้วค่อยๆ โต)
+ไม่ใส่ตัวเลข 7 ในภาพ เพราะเป็นแค่จำนวนข้อ ไม่ใช่ชื่อกฎ จึงคง numbers ไว้ใน --no
+บรรทัดที่อยู่ใน [ ] คือป้ายบอกเลขรูป ไม่ใช่ส่วนของ prompt
+
+เจนแค่ 2 ภาพ: [1] ปก และ [2] พื้นหลังหน้าในภาพเดียว ใช้วางคำของรูป 2 เป็นต้นไปทุกหน้า (ใช้กับ Midjourney V8 ได้ ไม่มีพารามิเตอร์อ้างอิงภาพหรือ seed)
+
+```
+[1 ปก]
+Poster layout with a big empty area at the bottom for a headline: the character and every object are drawn small and kept in the top half of the frame, nothing below the middle; the bottom 45% of the frame is only a wide bare plain pale lavender surface with nothing on it, fading to near-white cream; medium shot from a slight side angle of a Thai man around thirty with short neat black hair and round black-framed glasses, in a mustard corduroy overshirt over a white tee, standing at a wide window ledge at chest height and gently watering a tiny green seedling that sprouts from the top of a small stack of closed notebooks, a neat cream folder and a small pen cup resting beside it on the ledge, a soft content smile as he leans in to look at the new leaf, sleeves rolled to the forearms, warm golden dusk glow pouring through the window and catching his glasses, a few peach clouds outside, cozy small details, hand-drawn illustration printed full-bleed in soft colored pencil and waxy crayon on warm cream paper, sketchy dark-brown outlines, visible directional crayon strokes with paper tooth showing through, palette of soft lavender and peach with blush-pink accents on warm cream, simple rounded shapes, calm and hopeful, empty bottom half kept clear --ar 7:10 --style raw --stylize 130 --no letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, black, table, desk, foreground objects, cropped legs at bottom edge
+
+[2 พื้นหลังหน้าใน (ใช้ทุกหน้าที่เหลือ)]
+Atmospheric background page for text, a deep muted heather-violet color field, a deep mid-dark tone so cream-white text placed in the center reads clearly, a soft radiant light burst glowing only from the upper right corner with fine stippled rays and tiny floating specks of light, the burst glows warm peach like the last golden light of dusk, heavy film grain and fine speckled stipple texture over the whole frame, the center and most of the frame is an even calm low-contrast field with no bright spots and nothing in it, only a tiny green seedling in a small clay pot and the edge of a neat cream folder peeking in small from the lower left corner, palette of deep heather violet, warm peach and blush pink to match the cover, hand-drawn in soft colored pencil and grainy crayon with visible paper tooth, quiet cinematic mood, empty center kept clear --ar 4:5 --style raw --stylize 120 --no text, letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, person, people, hands, clutter, white background, pastel, bright center
+```

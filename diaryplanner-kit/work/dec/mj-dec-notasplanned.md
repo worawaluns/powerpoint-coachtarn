@@ -1,0 +1,18 @@
+# Midjourney: ปีนี้ไม่เป็นอย่างที่หวัง 10 วิธีรับมือแบบใจดีกับตัวเอง (28 ธ.ค. 2026 20:00 อัลบั้ม 7 รูป slot b)
+
+ตัวละคร: มิ้นท์ (VARIETY-PLAN ใช้ประโยคเดิมทุกคำ ครั้งก่อน 21 ธ.ค. ห่าง 7 วัน วันข้างเคียง 26b แทน, 27 แม่นกกับฝ้าย, 30 ป้าอร จึงไม่ซ้ำ) `a Thai woman around thirty with big loose curly dark hair tied half-up, in a sage-green cotton overshirt over a white tee`
+ธีมสี: A ฟ้าเช้า + เหลืองเนย `soft sky blue and butter yellow with coral-pink accents on warm cream` แสง soft early-morning light (ธีม A ครั้งก่อน 20 ธ.ค. ห่าง 8 วัน วันข้างเคียง 26b ใช้ C, 27 และ 30 ใช้ E, 29 เป็นริโซ M8 ภาพเช้า 28 เป็นริโซ M5 คนละสไตล์)
+สไตล์: crayon_diary กระดาษครีม
+ภาพเปรียบของเรา: กระดาษแผนปีที่เคยยับ ถูกคลี่ออกแล้วพับเป็นเรือกระดาษลำเล็กวางบนขอบหน้าต่าง เธอถือแก้วชาอุ่นมองมันด้วยรอยยิ้มบางๆ (แผนไม่ได้หายไป แค่เปลี่ยนรูปแล้วไปต่อ)
+ไม่มีตัวเลขเด่นในภาพ จึงคง numbers ไว้ใน --no
+บรรทัดที่อยู่ใน [ ] คือป้ายบอกเลขรูป ไม่ใช่ส่วนของ prompt
+
+เจนแค่ 2 ภาพ: [1] ปก และ [2] พื้นหลังหน้าในภาพเดียว ใช้วางคำของรูป 2 เป็นต้นไปทุกหน้า (ใช้กับ Midjourney V8 ได้ ไม่มีพารามิเตอร์อ้างอิงภาพหรือ seed)
+
+```
+[1 ปก]
+Poster layout with a big empty area at the bottom for a headline: the character and every object are drawn small and kept in the top half of the frame, nothing below the middle; the bottom 45% of the frame is only a wide bare plain pale sky-blue surface with nothing on it, fading to near-white cream; waist-up shot from a low three-quarter angle of a Thai woman around thirty with big loose curly dark hair tied half-up, in a sage-green cotton overshirt over a white tee, leaning on a sunny window ledge at chest height with both hands wrapped around a warm mug of tea, looking down with a soft gentle smile at a small paper boat folded from a smoothed-out creased planner page resting on the ledge, a pencil and a little sprig of butter-yellow flowers in a glass beside it, her eyes a little tired but calm, soft early-morning light washing over her face and curls, pale clouds outside the window, cozy small details, hand-drawn illustration printed full-bleed in soft colored pencil and waxy crayon on warm cream paper, sketchy dark-brown outlines, visible directional crayon strokes with paper tooth showing through, palette of soft sky blue and butter yellow with coral-pink accents on warm cream, simple rounded shapes, tender and quietly hopeful, empty bottom half kept clear --ar 7:10 --style raw --stylize 130 --no letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, black, table, desk, foreground objects, cropped legs at bottom edge
+
+[2 พื้นหลังหน้าใน (ใช้ทุกหน้าที่เหลือ)]
+Atmospheric background page for text, a deep muted denim-blue color field, a deep mid-dark tone so cream-white text placed in the center reads clearly, a soft radiant light burst glowing only from the upper left corner with fine stippled rays and tiny floating specks of light, the burst glows warm butter-yellow like the first light of morning, heavy film grain and fine speckled stipple texture over the whole frame, the center and most of the frame is an even calm low-contrast field with no bright spots and nothing in it, only a small paper boat folded from lined paper and a little mug with a curl of steam peeking in small from the lower right corner, palette of deep denim blue, butter yellow and soft coral to match the cover, hand-drawn in soft colored pencil and grainy crayon with visible paper tooth, quiet cinematic mood, empty center kept clear --ar 4:5 --style raw --stylize 120 --no text, letters, words, numbers, logo, watermark, signature, frame, border, margin, mat, mockup, person, people, hands, clutter, white background, pastel, bright center
+```
