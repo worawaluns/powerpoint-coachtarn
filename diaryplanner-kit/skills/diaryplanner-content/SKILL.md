@@ -355,3 +355,4 @@ Claude เป็นคนตั้งโพสต์ล่วงหน้า จ
 - วิธีโพสต์ Reels: รัน make_feed.py ให้มี /plan/feed/<วันที่>/clip.mp4 แล้ว push เว็บ รอ deploy เสร็จ แล้ว POST /<ig_id>/media media_type=REELS video_url=<ลิงก์ feed> รอ status_code FINISHED (เช็กทุก 20 วิ ไม่เกิน 10 นาที) แล้ว media_publish
 - ภาพ IG ก็ใช้ลิงก์ /plan/feed/<วันที่>/<n>.jpg ได้ตรงๆ แล้ว
 - ไฟล์อื่นใต้ /plan/ (หน้าแพลนเนอร์ v0x.mp4 ไฟล์ json) ยังล็อกรหัส ห้ามใช้เป็นลิงก์ให้ IG
+- ถ้า IG ตอบ error ตอนโพสต์ (เช่น 2207051 action is blocked) ให้เช็ก /media ก่อนเสมอ เพราะ 3 ธ.ค. API ตอบ error แต่โพสต์ขึ้นจริง ห้ามสร้าง container หรือ publish ซ้ำจนกว่าจะเช็กแล้ว
