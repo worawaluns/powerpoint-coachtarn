@@ -1,4 +1,4 @@
-# Midjourney: แด่วัยสามสิบ ผู้สับสน เหนื่อยล้ากับชีวิต (25 ธ.ค. 2026 20:00 อัลบั้ม 7 รูป)
+# Midjourney: แด่วัยสามสิบ ผู้สับสน เหนื่อยล้ากับชีวิต (25 ธ.ค. 2026 20:00 อัลบั้ม 8 รูป)
 
 ตัวละคร: สาวหางม้าเสื้อลายทาง (ใช้ประโยคเดิมทุกคำจาก 16 ธ.ค. ห่าง 9 วัน วันข้างเคียง 23 และ 26 เป็นป้าอร 27 แม่นก 22 นักศึกษาเปีย จึงไม่ซ้ำ) `a young Thai woman around twenty-six with a high straight ponytail, in a cream and navy striped long-sleeve top`
 ธีมสี: D มิ้นต์ + ปะการัง `mint green and coral pink on cream with a touch of butter yellow` แสง soft warm evening lamp glow (วันข้างเคียง 23 ใช้ C ลาเวนเดอร์ 24 เป็นภาพเดียว M1 เหลืองเนย 26 ใช้ B เสจ ธีม D ครั้งก่อนคือ 22 ธ.ค. ไม่ติดกัน)
