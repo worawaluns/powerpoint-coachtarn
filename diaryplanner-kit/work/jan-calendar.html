@@ -595,6 +595,73 @@ body.empty-month .prog,body.empty-month .controls,body.empty-month #view{display
 }
 @media (max-width:440px){ .post.mini{min-height:18px} .post.mini .f{font-size:9.5px} .cell .dn{gap:1px} .mcnt{font-size:8.5px;padding:0 3px;letter-spacing:-.01em} }
 @media (min-width:1024px){ .pswitch{max-width:520px} }
+/* month view, day with 2+ posts shown as one picture split per post (?split=a|b|c|d, trial) */
+.spl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sfw{padding:5px 6px;border-radius:8px;background:var(--soft)}
+.sfr{position:relative;width:100%;aspect-ratio:4/5;border-radius:5px;overflow:hidden;background:#fff;isolation:isolate}
+.stile{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;overflow:hidden;font:inherit;color:#fff;display:block;background:var(--cream);-webkit-tap-highlight-color:transparent;transition:filter .18s,opacity .2s}
+.stile.t-car{--dk:var(--d-car);background:var(--c-car)} .stile.t-clip{--dk:var(--d-clip);background:var(--c-clip)} .stile.t-img{--dk:var(--d-img);background:var(--c-img)} .stile.t-quiz{--dk:var(--d-quiz);background:var(--c-quiz)}
+.stile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.stile .sfb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dk)}
+.stile .sfb svg{width:42%;max-width:30px;height:auto;aspect-ratio:1}
+.stile .stm{position:absolute;left:0;right:0;bottom:0;padding:12px 3px 3px;font-size:11px;font-weight:700;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;background:linear-gradient(rgba(17,20,24,0),rgba(17,20,24,.62));text-shadow:0 1px 2px rgba(17,20,24,.35)}
+.stile.noimg .stm{background:none;color:var(--dk);text-shadow:none}
+.stile .sdot{position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;z-index:2}
+.sdot.ok{background:var(--ok)} .sdot.change{background:var(--chg)} .sdot.revised{background:var(--rev)}
+.stile.dim{opacity:.25}
+.stile:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media (hover:hover){.stile:hover{filter:brightness(1.06)}}
+/* a: side by side */
+.sp-a,.sp-b{display:flex;gap:2px}
+.sp-b{flex-direction:column}
+.sp-a .stile{container-type:inline-size}
+.sp-a .stile,.sp-b .stile{position:relative;inset:auto;flex:1 1 0;min-width:0;min-height:0}
+/* b: stacked strips, label on the left of each strip */
+.sp-b .stm{left:0;right:auto;top:0;bottom:0;display:flex;align-items:flex-end;padding:3px 14px 3px 4px;background:linear-gradient(90deg,rgba(17,20,24,.55),rgba(17,20,24,0))}
+/* c: diagonal */
+.sp-c .stile.s0{clip-path:polygon(0 0,100% 0,0 100%)}
+.sp-c .stile.s1{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.sp-c .sline{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1.2px),#fff calc(50% - 1.2px),#fff calc(50% + 1.2px),transparent calc(50% + 1.2px))}
+.sp-c .stm{left:auto;right:auto;bottom:auto;padding:1px 5px;border-radius:999px;background:rgba(17,20,24,.58);text-shadow:none}
+.sp-c .s0 .stm{top:4px;left:4px} .sp-c .s1 .stm{bottom:4px;right:4px}
+.sp-c .s0 .sdot{top:auto;right:auto;left:5px;top:22px} .sp-c .s1 .sdot{top:auto;right:5px;bottom:22px}
+.sp-c .stile.noimg .stm{background:rgba(255,255,255,.85);color:var(--dk)}
+.sp-c .s0 .sfb{inset:0 34% 34% 0} .sp-c .s1 .sfb{inset:34% 0 0 34%} .sp-c .sfb svg{width:38%}
+.sp-d .s0 .sfb{inset:0 42% 36% 0}
+/* d: photo stack */
+.sp-d{overflow:visible}
+.sp-d .s0{border-radius:5px}
+.sp-d .s0 .stm{right:auto;bottom:auto;top:4px;left:4px;padding:1px 5px;border-radius:999px;background:rgba(17,20,24,.58);text-shadow:none}
+.sp-d .s0.noimg .stm{background:rgba(255,255,255,.85);color:var(--dk)}
+.sp-d .s1{inset:auto;right:4px;bottom:4px;width:46%;aspect-ratio:4/5;border-radius:4px;transform:rotate(5deg);box-shadow:0 0 0 2px #fff,0 3px 8px rgba(17,20,24,.38);z-index:2}
+.sp-d .s1 .sdot{top:3px;right:3px;width:7px;height:7px}
+.sp-d .s1 .stm{font-size:10px;padding:8px 2px 2px}
+.sp-d .s1.noimg .stm{color:var(--dk)}
+.sp-d .s2{inset:auto;right:calc(4px + 13%);bottom:calc(4px + 12%);width:46%;aspect-ratio:4/5;border-radius:4px;transform:rotate(-6deg);box-shadow:0 0 0 2px #fff,0 3px 8px rgba(17,20,24,.3);z-index:1}
+.sp-d .s2 .stm{display:none}
+.sp-d .s2 .sdot{top:3px;right:auto;left:3px;width:7px;height:7px}
+.sp-d .smore{position:absolute;top:3px;left:3px;z-index:3;padding:0 4px;border-radius:999px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;line-height:15px;box-shadow:0 0 0 1.5px #fff}
+.sp-d .scnt{position:absolute;bottom:4px;left:4px;z-index:3;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 1.5px #fff;pointer-events:none}
+@media (max-width:640px){
+  .sfw{padding:3px}
+  .sdesk{display:none}
+  .stile .stm{font-size:8.5px;padding:8px 1px 2px;letter-spacing:-.02em}
+  .stile .sdot{top:2px;right:2px;width:7px;height:7px}
+  .sp-b .stm{padding:2px 8px 2px 2px}
+  .sp-c .stm{padding:0 2px;font-size:8px}
+  .sp-c .s0 .stm{top:2px;left:2px} .sp-c .s1 .stm{bottom:2px;right:2px}
+  .sp-c .s0 .sdot{left:3px;top:15px} .sp-c .s1 .sdot{right:3px;bottom:15px}
+  .sp-a .stm{font-size:clamp(6.5px,37cqw,11px);letter-spacing:-.03em;padding:8px 0 2px}
+  .sp-d .s0 .stm{top:2px;left:2px;padding:0 2px;font-size:8px}
+  .sp-d .s1{right:2px;bottom:3px;width:48%;box-shadow:0 0 0 1.5px #fff,0 2px 5px rgba(17,20,24,.38)}
+  .sp-d .s1 .stm{display:none}
+  .sp-d .s1 .sdot{top:2px;right:2px;width:6px;height:6px}
+  .sp-d .s2{right:calc(2px + 15%);bottom:calc(3px + 14%);width:48%;box-shadow:0 0 0 1.5px #fff,0 2px 5px rgba(17,20,24,.3)}
+  .sp-d .s2 .sdot{top:2px;left:2px;width:6px;height:6px}
+  .sp-d .smore{top:2px;left:2px;font-size:8px;line-height:11px;padding:0 2px;box-shadow:0 0 0 1px #fff}
+  .sp-d .scnt{bottom:3px;left:2px;min-width:13px;height:13px;line-height:13px;font-size:9px;padding:0 3px}
+  .stile .sfb svg{width:55%}
+}
 </style>
 </head>
 <body><style>html{scroll-padding-top:56px}.apptabs{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCF;font-family:"IBM Plex Sans Thai",system-ui,sans-serif}.apptabs ul{list-style:none;margin:0 auto;max-width:1180px;display:flex;gap:4px;padding:0 16px}.apptabs li{flex:1 1 0}.apptabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;font-size:15px;font-weight:500;color:#7A6656;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.apptabs a:hover{color:#3A2418}.apptabs a[aria-current="page"]{color:#3A2418;font-weight:600;border-bottom-color:#C9772F}@media (min-width:640px){.apptabs li{flex:none}}</style>
@@ -748,7 +815,7 @@ function wireImgs(root){
  root.querySelectorAll("img:not([data-w])").forEach(im=>{im.dataset.w="1";
   const ok=()=>{im.classList.add("on");const sk=im.closest(".sk");if(sk)sk.classList.add("loaded");
    const s=im.closest(".slide[data-first]");if(s&&im.naturalWidth){const car=s.closest(".car");car&&car.style.setProperty("--ar",(im.naturalWidth/im.naturalHeight).toFixed(4))}};
-  const bad=()=>{const sk=im.closest(".sk");if(sk)sk.classList.add("loaded");im.remove();const host=sk||null;if(host&&host.classList.contains("slide"))host.insertAdjacentHTML("beforeend",`<div class="imgerr">โหลดภาพนี้ไม่ได้</div>`)};
+  const bad=()=>{const st=im.closest(".stile");if(st){const t=(st.className.match(/\bt-(\w+)/)||[])[1];st.classList.add("noimg");im.remove();st.insertAdjacentHTML("afterbegin",`<span class="sfb">${fmtIcon(t)}</span>`);return}const sk=im.closest(".sk");if(sk)sk.classList.add("loaded");im.remove();const host=sk||null;if(host&&host.classList.contains("slide"))host.insertAdjacentHTML("beforeend",`<div class="imgerr">โหลดภาพนี้ไม่ได้</div>`)};
   if(im.complete&&im.naturalWidth)ok();else{im.addEventListener("load",ok,{once:true});im.addEventListener("error",bad,{once:true})}
  });
 }
@@ -818,7 +885,19 @@ function postBtn(p){
 /* a day with 2+ posts: one compact row per post (time, type, short title) */
 function miniBtn(p){const m=M(p[0]);
  return `<button type="button" class="post mini t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} เวลา ${esc(m?m.time:"")} ${esc(FMTS[p[1]])} ${esc(p[3])}${spAria(p[0])}"><span class="f"><span class="tm">${esc(m?m.time:"")}</span><span class="lbl">${esc(FMTS[p[1]])}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
-function cellPosts(d){const ps=dayPosts(d);return ps.length>1?`<div class="multi">${ps.map(miniBtn).join("")}</div>`:postBtn(P[d-1])}
+/* trial layouts for a day with 2+ posts, picked by ?split=a|b|c|d (no param keeps the text rows) */
+/* layout for a day with 2+ posts: d (photo stack) by default; ?split=a|b|c to try the others, ?split=none for the old text rows */
+const SPLIT=(()=>{try{const v=new URLSearchParams(location.search).get("split");return v==="none"?"":/^[abcd]$/.test(v||"")?v:"d"}catch(e){return "d"}})();
+function tileSrc(k){return coverSrc(k)||(typeof CLIPCOVERS!=="undefined"&&CLIPCOVERS[String(k)])||""}
+function splitTile(p,i,lay,more){const k=p[0],m=M(k),src=tileSrc(k),s=fb(k).status,tm=m?m.time:"";
+ const dot=s?`<span class="sdot ${s==="ok"?"ok":s==="change"?"change":"revised"}" aria-hidden="true"></span>`:"";
+ return `<button type="button" class="stile s${i} t-${p[1]}${src?"":" noimg"}${match(p)?"":" dim"}" data-d="${k}" aria-label="${dayOf(k)} ${MFULL} เวลา ${esc(tm)} ${esc(FMTS[p[1]])} ${esc(p[3])} สถานะ ${statusText(k)}${spAria(k)}">${src?imgTag(src,"",""):`<span class="sfb">${fmtIcon(p[1])}</span>`}${dot}${tm?`<span class="stm">${esc(tm)}</span>`:""}${more?`<span class="smore" aria-hidden="true">+${more}</span>`:""}</button>`}
+function splitCell(ps){let lay=SPLIT;if(lay==="c"&&ps.length!==2)lay="a";
+ /* d: the first post fills the frame, posts 2 and 3 are small cards stacked in the corner; the top card counts the rest */
+ const more=lay==="d"&&ps.length>3?ps.length-3:0;
+ const tiles=(lay==="d"?ps.slice(0,3):ps).map((p,i)=>splitTile(p,i,lay,i===1?more:0)).join("");
+ return `<div class="spl"><div class="sfw"><div class="sfr sp-${lay}">${tiles}${lay==="c"?`<span class="sline" aria-hidden="true"></span>`:""}${lay==="d"?`<span class="scnt" aria-hidden="true">${ps.length}</span>`:""}</div></div><div class="multi sdesk">${ps.map(miniBtn).join("")}</div></div>`}
+function cellPosts(d){const ps=dayPosts(d);return ps.length>1?(SPLIT?splitCell(ps):`<div class="multi">${ps.map(miniBtn).join("")}</div>`):postBtn(P[d-1])}
 function renderMonth(){
  let h=`<div class="month"><div class="mhead">${["จ","อ","พ","พฤ","ศ","ส","อา"].map(x=>`<div>${x}</div>`).join("")}</div><div class="mgrid">`;
  const lead=(dow(1)+6)%7; for(let k=0;k<lead;k++) h+=`<div class="cell out" aria-hidden="true"></div>`;
@@ -862,7 +941,7 @@ function renderView(anim){
  if(anim&&!RM){el.classList.remove("v-enter");void el.offsetWidth;el.classList.add("v-enter")}else el.classList.remove("v-enter");
  document.getElementById("filters").hidden=view==="img";
  document.getElementById("legend").hidden=view==="img";
- el.querySelectorAll(".post,.fcard,.open-d").forEach(b=>b.addEventListener("click",()=>openModal(kp(b.dataset.d),b)));
+ el.querySelectorAll(".post,.fcard,.open-d,.stile").forEach(b=>b.addEventListener("click",()=>openModal(kp(b.dataset.d),b)));
  wireImgs(el);
  if(view==="img"){
   el.querySelectorAll(".cp").forEach(b=>b.onclick=e=>copyText(promptCopy(kp(b.dataset.d),+b.dataset.i),e.currentTarget));
