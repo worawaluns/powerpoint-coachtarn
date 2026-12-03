@@ -349,8 +349,9 @@ Claude เป็นคนตั้งโพสต์ล่วงหน้า จ
 - แอป Meta "DoubleCraft Content" (ID 34857972860485011) ต้องอยู่สถานะ Live เสมอ ถ้าเป็น Development โพสต์ที่ลงผ่าน API จะเห็นแค่คนที่มีสิทธิ์ในแอป คนอื่นมองไม่เห็น (เคยเกิดถึง 2 ธ.ค. 2026 ไอซ์เปลี่ยนเป็น Live แล้ว และโพสต์เก่าที่ลงตอนยังไม่ Live กลับมาเห็นได้เองโดยไม่ต้องลงใหม่) ถ้าไอซ์แจ้งว่าโพสต์มองไม่เห็นอีก ให้เช็กสถานะแอปก่อนอย่างอื่น
 - **ตั้งโพสต์ FB ภาพเดียว (เรียนรู้ 1 ธ.ค. 2026)**: ห้ามตั้งผ่าน /photos พร้อม published=false+scheduled_publish_time ตรงๆ โพสต์จะเป็นแบบ photo (permalink photo.php) คนอื่นไม่เห็นในหน้าโปรไฟล์ เห็นแค่แท็บรูปภาพ ให้อัปโหลดภาพ JPG แบบ published=false temporary=true แล้วสร้างโพสต์ที่ /feed ด้วย attached_media[0]={media_fbid} published=false scheduled_publish_time unpublished_content_type=SCHEDULED แล้วเช็กว่า permalink เป็น /posts/
 
-## IG Reels ผ่าน API (ผลทดสอบ 3 ธ.ค. 2026)
-- error 2207076 ไม่ได้มาจากไฟล์: ทดสอบคลิปเดียวกันทั้ง ยาว 4 ถึง 67 วิ, 360p ถึง 1080p, 24/30 fps, High/Main, มี/ไม่มีเสียง ผลเหมือนกันหมด
-- ทุกไฟล์ที่ฝากบน diaryplanners.com พังหมด (IG ดึงไฟล์จากโดเมนนี้ไม่ได้ น่าจะโดน Cloudflare กันบอทของ Meta) ขณะที่คลิปตัวอย่างจากโดเมนอื่นผ่าน (FINISHED)
-- ลิงก์ source ของวิดีโอ FB แบบ published=false ก็ไม่ผ่าน
-- ทางแก้: ให้ไอซ์ตั้ง Cloudflare ยกเว้น Meta สำหรับ /plan/*.mp4 หรือฝากคลิปบนโฮสต์อื่นที่เปิดสาธารณะ ระหว่างนี้ไอซ์ลง Reels เอง
+## IG Reels ผ่าน API (แก้แล้ว 3 ธ.ค. 2026)
+- สาเหตุ error 2207076 ที่แท้จริง: ระบบรหัสผ่านของ /plan/ (functions/plan/_middleware.js) ตอบ 401 ให้ตัวดึงไฟล์ของ Meta (facebookexternalhit) ไม่ใช่ไฟล์และไม่ใช่ Cloudflare (Claude in Chrome ตรวจแล้ว Cloudflare ไม่ได้บล็อกอะไร)
+- แก้แล้ว: ไฟล์ jpg, png, mp4 ใน /plan/feed/<วันที่>/ เปิดได้โดยไม่ใช้รหัส ทดสอบ Reels จาก https://diaryplanners.com/plan/feed/2026-12-02/clip.mp4 ได้ FINISHED
+- วิธีโพสต์ Reels: รัน make_feed.py ให้มี /plan/feed/<วันที่>/clip.mp4 แล้ว push เว็บ รอ deploy เสร็จ แล้ว POST /<ig_id>/media media_type=REELS video_url=<ลิงก์ feed> รอ status_code FINISHED (เช็กทุก 20 วิ ไม่เกิน 10 นาที) แล้ว media_publish
+- ภาพ IG ก็ใช้ลิงก์ /plan/feed/<วันที่>/<n>.jpg ได้ตรงๆ แล้ว
+- ไฟล์อื่นใต้ /plan/ (หน้าแพลนเนอร์ v0x.mp4 ไฟล์ json) ยังล็อกรหัส ห้ามใช้เป็นลิงก์ให้ IG
