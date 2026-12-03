@@ -33,7 +33,11 @@
    "url": "https://www.facebook.com/197337890133099_122297218106175179",
    "format": "single image (feed post + attached_media)"
   },
-  "updated": "2026-11-30T19:37:16.484310+07:00"
+  "updated": "2026-11-30T19:37:16.484310+07:00",
+  "ig": {
+   "state": "send_later 21:00",
+   "trigger": "trig_01FaNVbNu8Ws7F2SSJBbKoxC"
+  }
  },
  "6": {
   "fb": {
