@@ -92,9 +92,18 @@
  },
  "5": {
   "pinpin": {
-   "state": "waiting_new_image",
-   "plan": "2026-12-05 10:00 FB+IG, caption F with 8 Dec line",
-   "note": "6 Dec 10:00 FB post deleted and IG wake deleted 3 Dec (Ice). New image not found on branch content/pinpin-coming-soon (still says 10 Dec)."
+   "fb": {
+    "state": "scheduled",
+    "at": "2026-12-05T10:00:00+07:00",
+    "post_id": "197337890133099_122297558204175179",
+    "url": "https://www.facebook.com/122296728110175179/posts/122297558204175179"
+   },
+   "ig": {
+    "state": "send_later",
+    "trigger": "trig_01Tdq6moMi3s8FersYtT1ygg"
+   },
+   "source": "diary-planner content/pinpin-coming-soon 93b10ed image (8 Dec), 38b9e00 caption F",
+   "note": "Ice 3 Dec: moved from 6 Dec; extra post besides 21:00"
   }
  }
 }
