@@ -313,3 +313,27 @@ print('page comment days:', sorted(PCOM, key=lambda k: (int(re.match(r'\d+', k).
 print('MJ prompt days:', sorted(MJ, key=int) or 'none (fallback to old prompts)')
 print('FILES to publish with the page (published path -> source):')
 print(json.dumps(FILES, indent=1, ensure_ascii=False))
+
+# Site overlay: posts added straight to the live page by other chats (campaign posts such as Pinpin / Holly Jolly).
+# Kept in dec/site-overlay-<month>.json so rebuilding never drops them again (lost once on 4 Dec 2026).
+def _apply_overlay():
+    import os, re as _re
+    out = 'jan-calendar.html' if JAN else MONTH + '-calendar.html'
+    ovp = f'dec/site-overlay-{MONTH}.json'
+    if not os.path.exists(ovp):
+        return
+    ov = json.load(open(ovp))
+    html = open(out).read()
+    for name, add in ov.items():
+        m = _re.search(r'const ' + name + r'=', html)
+        if not m:
+            continue
+        obj, end = json.JSONDecoder().raw_decode(html, m.end())
+        if isinstance(obj, dict):
+            obj.update(add)
+        else:
+            keys = {x[0] for x in add}
+            obj = [x for x in obj if not (isinstance(x, list) and x and x[0] in keys)] + add
+        html = html[:m.end()] + json.dumps(obj, ensure_ascii=False) + html[end:]
+    open(out, 'w').write(html)
+_apply_overlay()
