@@ -356,3 +356,8 @@ Claude เป็นคนตั้งโพสต์ล่วงหน้า จ
 - ภาพ IG ก็ใช้ลิงก์ /plan/feed/<วันที่>/<n>.jpg ได้ตรงๆ แล้ว
 - ไฟล์อื่นใต้ /plan/ (หน้าแพลนเนอร์ v0x.mp4 ไฟล์ json) ยังล็อกรหัส ห้ามใช้เป็นลิงก์ให้ IG
 - ถ้า IG ตอบ error ตอนโพสต์ (เช่น 2207051 action is blocked) ให้เช็ก /media ก่อนเสมอ เพราะ 3 ธ.ค. API ตอบ error แต่โพสต์ขึ้นจริง ห้ามสร้าง container หรือ publish ซ้ำจนกว่าจะเช็กแล้ว
+
+## โพสต์ที่แชทอื่นใส่ในหน้าแพลนเนอร์ (บทเรียน 4 ธ.ค. 2026)
+- หน้า /plan/<เดือน>/ สร้างจาก build_liked.py ทับทั้งไฟล์ทุกครั้ง โพสต์ที่แชทอื่นแก้ใน index.html บนเว็บโดยตรงจะหายตอน rebuild (4 ธ.ค. โพสต์ Pinpin 5b และ Holly Jolly 8b 8c หายไปแบบนี้)
+- โพสต์พวกนี้เก็บใน dec/site-overlay-<เดือน>.json (VIDEOS POSTERS CLIPCOVERS IMAGES META PX) build_liked.py ใส่ให้เองตอนท้าย
+- ก่อน rebuild และ push ทุกครั้ง: เทียบ index.html บนเว็บล่าสุดกับไฟล์ที่ build ใหม่ ถ้ามี key ที่หายไป ย้ายเข้า overlay ก่อน
