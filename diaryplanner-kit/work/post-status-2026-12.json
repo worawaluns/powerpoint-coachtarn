@@ -127,5 +127,32 @@
    "note": "Claude in Chrome prompt sent (TikTok + Lemon8)"
   },
   "updated": "2026-12-04T08:10:00+07:00"
+ },
+ "8": {
+  "holly": {
+   "fb_video": {
+    "state": "scheduled",
+    "at": "2026-12-08T10:00:00+07:00",
+    "video_id": "1626969358692807",
+    "post_id": "197337890133099_122297622458175179",
+    "url": "https://www.facebook.com/reel/1626969358692807/"
+   },
+   "fb_image": {
+    "state": "scheduled",
+    "at": "2026-12-08T10:10:00+07:00",
+    "post_id": "197337890133099_122297622518175179",
+    "url": "https://www.facebook.com/122296728110175179/posts/122297622518175179"
+   },
+   "ig_clip": {
+    "state": "send_later",
+    "trigger": "trig_01KLjvsWmyKLET4nCRYiAZrx",
+    "video_url": "https://diaryplanners.com/plan/feed/2026-12-08/holly-clip.mp4"
+   },
+   "ig_image": {
+    "state": "waiting_ice",
+    "note": "IG 4:5 version not approved yet"
+   },
+   "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7"
+  }
  }
 }
