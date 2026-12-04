@@ -1,0 +1,137 @@
+{
+  "note": "Dec 8 clip 'วันแย่ๆ ทุกคนก็เจอ พรุ่งนี้คือวันใหม่'. Narration is NOT made by npm run voice: it reuses the finished Dec 8 voice and mix (ElevenLabs Thrisha, work/clips/2026-12-08-badday/voice_tight.wav and snd/mix08.wav, copied to public/dp/mix08.wav). 'at'/'end' are frames at 30 fps from that folder's tl.json; the scene reads them for acting and subtitles.",
+  "speakers": {
+    "narrator": {
+      "edge": "th-TH-PremwadeeNeural",
+      "elevenlabs": "X7TtRynXWwJOYbYkfL7B",
+      "rate": 1.0
+    }
+  },
+  "pronounce": {},
+  "lines": [
+    {
+      "id": "l0",
+      "speaker": "narrator",
+      "at": 3,
+      "end": 81,
+      "text": "บางวัน ไม่มีอะไรเป็นอย่างที่หวังเลย"
+    },
+    {
+      "id": "l1",
+      "speaker": "narrator",
+      "at": 91,
+      "end": 217,
+      "text": "งานไม่เดิน แผนพัง คนที่หวังว่าจะเข้าใจ ก็ไม่เข้าใจ"
+    },
+    {
+      "id": "l2",
+      "speaker": "narrator",
+      "at": 230,
+      "end": 299,
+      "text": "ยิ่งคิด ก็ยิ่งกังวลไปถึงพรุ่งนี้"
+    },
+    {
+      "id": "l3",
+      "speaker": "narrator",
+      "at": 312,
+      "end": 426,
+      "text": "คำว่า “เลิกกังวลเถอะ” พูดง่าย แต่ทำยากจริงๆ"
+    },
+    {
+      "id": "l4",
+      "speaker": "narrator",
+      "at": 437,
+      "end": 474,
+      "text": "ขอให้จำไว้อย่างหนึ่ง"
+    },
+    {
+      "id": "l5",
+      "speaker": "narrator",
+      "at": 484,
+      "end": 542,
+      "text": "วันแย่ๆ แบบนี้ ทุกคนเคยเจอ"
+    },
+    {
+      "id": "l6",
+      "speaker": "narrator",
+      "at": 555,
+      "end": 634,
+      "text": "ตอนอยู่ข้างใน มันดูหนักจนรับไม่ไหว"
+    },
+    {
+      "id": "l7",
+      "speaker": "narrator",
+      "at": 644,
+      "end": 724,
+      "text": "แต่มันจะผ่านไป เหมือนทุกครั้งที่ผ่านมา"
+    },
+    {
+      "id": "l8",
+      "speaker": "narrator",
+      "at": 735,
+      "end": 888,
+      "text": "มีงานวิจัยให้คนที่วิตกกังวลเรื้อรัง จดเรื่องที่กังวลไว้ทุกวัน"
+    },
+    {
+      "id": "l9",
+      "speaker": "narrator",
+      "at": 888,
+      "end": 1031,
+      "text": "แล้วตามดูทีหลัง พบว่าราวเก้าในสิบเรื่อง ไม่ได้เกิดขึ้นจริง"
+    },
+    {
+      "id": "l10",
+      "speaker": "narrator",
+      "at": 1045,
+      "end": 1152,
+      "text": "ถ้าใจเต็มไปด้วยความกังวล ก็ไม่เหลือที่ให้เรื่องดีๆ"
+    },
+    {
+      "id": "l11",
+      "speaker": "narrator",
+      "at": 1163,
+      "end": 1258,
+      "text": "คืนนี้ลองเขียนสิ่งที่กังวลลงกระดาษให้หมด"
+    },
+    {
+      "id": "l12",
+      "speaker": "narrator",
+      "at": 1265,
+      "end": 1372,
+      "text": "แล้วเขียนต่อท้าย อีกเรื่องเล็กๆ ที่วันนี้ยังดีอยู่"
+    },
+    {
+      "id": "l13",
+      "speaker": "narrator",
+      "at": 1373,
+      "end": 1476,
+      "text": "เช่น ข้าวเย็นอร่อย หรือมีเพื่อนทักมาถามไถ่"
+    },
+    {
+      "id": "l14",
+      "speaker": "narrator",
+      "at": 1486,
+      "end": 1546,
+      "text": "ปิดสมุด แล้วนอนให้เต็มอิ่ม"
+    },
+    {
+      "id": "l15",
+      "speaker": "narrator",
+      "at": 1557,
+      "end": 1597,
+      "text": "พรุ่งนี้คือวันใหม่นะคะ"
+    },
+    {
+      "id": "close",
+      "speaker": "narrator",
+      "at": 1609,
+      "text": "วันแย่ผ่านไปได้ วันดีๆ กำลังรอเราอยู่"
+    },
+    {
+      "id": "slogan",
+      "speaker": "narrator",
+      "at": 1723,
+      "text": "Diary Planner ทุกความตั้งใจ คือเส้นทางของคุณ"
+    }
+  ]
+}
