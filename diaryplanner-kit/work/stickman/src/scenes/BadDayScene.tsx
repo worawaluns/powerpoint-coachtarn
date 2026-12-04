@@ -370,7 +370,7 @@ function useLiveTex(w: number, h: number, key: string, draw: (g: CanvasRendering
 }
 
 // ---- notebook pages
-const WORRIES = ["งานส่งไม่ทัน", "แผนพังหมดเลย", "เขาไม่เข้าใจเรา", "พรุ่งนี้จะแย่กว่านี้ไหม"];
+const WORRIES = ["งานส่งไม่ทัน", "แผนพังหมดเลย", "เขาไม่เข้าใจเรา", "พรุ่งนี้แย่อีกไหม"];
 const GOOD = ["ข้าวเย็นอร่อย", "เพื่อนทักมาถาม"];
 
 function drawPage(g: CanvasRenderingContext2D, worries: number, ticks: number, good: number, underline: number) {
@@ -401,11 +401,7 @@ function drawPage(g: CanvasRenderingContext2D, worries: number, ticks: number, g
   g.font = `bold 46px ${HAND_FONT}`;
   g.fillText("เรื่องที่กังวล", 130, 100);
   g.font = `44px ${HAND_FONT}`;
-  for (let i = 0; i < Math.min(worries, WORRIES.length); i++) {
-    const t = WORRIES[i];
-    g.fillText(t.length > 13 ? t.slice(0, 13) : t, 130, 180 + i * 74);
-    if (t.length > 13) g.fillText(t.slice(13), 150, 180 + (i + 0.0) * 74 + 0); // never used for the short list
-  }
+  for (let i = 0; i < Math.min(worries, WORRIES.length); i++) g.fillText(WORRIES[i], 130, 180 + i * 74);
   // ticks: drawn check marks with a short note
   g.strokeStyle = "#2f8f6a";
   g.lineWidth = 7;
@@ -590,7 +586,7 @@ const Street: React.FC<{ readonly frame: number; readonly morning: boolean }> = 
   );
 };
 
-const Room: React.FC<{ readonly frame: number; readonly morning: boolean; readonly lampOn: boolean }> = ({ frame, morning, lampOn }) => {
+const Room: React.FC<{ readonly frame: number; readonly morning: boolean; readonly lampOn: boolean; readonly frontWall: boolean }> = ({ frame, morning, lampOn, frontWall }) => {
   const wall = useDisposable(wallTex);
   const floor = useDisposable(floorTex);
   const rug = useDisposable(rugTex);
@@ -633,7 +629,7 @@ const Room: React.FC<{ readonly frame: number; readonly morning: boolean; readon
       {/* side and front walls */}
       <Block pos={[-RW, RH / 2, 0]} rot={[0, Math.PI / 2, 0]} size={[RD * 2, RH, 0.05]} color="#ffffff" map={wall} />
       <Block pos={[RW, RH / 2, 0]} rot={[0, -Math.PI / 2, 0]} size={[RD * 2, RH, 0.05]} color="#ffffff" map={wall} />
-      <Block pos={[0, RH / 2, RD]} rot={[0, Math.PI, 0]} size={[RW * 2, RH, 0.05]} color="#ffffff" map={wall} />
+      {frontWall ? <Block pos={[0, RH / 2, RD]} rot={[0, Math.PI, 0]} size={[RW * 2, RH, 0.05]} color="#ffffff" map={wall} /> : null}
       {/* skirting */}
       <Block pos={[0, 0.06, -RD + 0.03]} size={[RW * 2, 0.12, 0.03]} color={NAVY} ink={0.004} />
       <Window frame={frame} morning={morning} />
@@ -676,7 +672,7 @@ const Room: React.FC<{ readonly frame: number; readonly morning: boolean; readon
         )}
       </group>
       {/* phone on the right */}
-      <group position={[0.28, DESK.top + 0.008, -0.12]} rotation={[-Math.PI / 2, 0, -0.3]}>
+      <group position={[0.5, DESK.top + 0.008, -0.08]} rotation={[-Math.PI / 2, 0, -0.3]}>
         <Block pos={[0, 0, 0]} size={[0.08, 0.15, 0.012]} color="#1c1b26" ink={0.003} />
         <mesh position={[0, 0, 0.0065]}>
           <planeGeometry args={[0.07, 0.135]} />
@@ -876,7 +872,7 @@ function mayPose(f: number): Pose {
       handL = hand(hip, yaw, 1, 0.3, 0.24, 0.6);
       headPitch = writing ? 0.38 : 0.05;
       const phone = smoothstep(S(47.95), S(48.3), f);
-      handR = lerpVec3(handR, [0.28, DESK.top + 0.06, -0.15], phone * 0.8);
+      handR = lerpVec3(handR, [0.46, DESK.top + 0.06, -0.12], phone * 0.8);
       if (!writing) spinePitch = 0.05;
     } else {
       // closes the notebook, then reaches for the lamp
@@ -900,8 +896,8 @@ function mayPose(f: number): Pose {
     let handR = hand(hip, yaw, -1, 0.2, 0.12, 0.32);
     handL = lerpVec3(handL, hand(hip, yaw, 1, 0.42, 0.24, 0.24), brace);
     handR = lerpVec3(handR, hand(hip, yaw, -1, 0.42, 0.24, 0.24), brace);
-    handL = lerpVec3(handL, hand(hip, yaw, 1, 0.55, 0.1, 0.3), slump);
-    handR = lerpVec3(handR, hand(hip, yaw, -1, 0.55, 0.1, 0.3), slump);
+    handL = lerpVec3(handL, hand(hip, yaw, 1, 0.66, 0.16, 0.24), slump);
+    handR = lerpVec3(handR, hand(hip, yaw, -1, 0.66, 0.16, 0.24), slump);
     return {
       hip,
       yaw,
@@ -990,7 +986,7 @@ const MAY_MOODS: readonly Mood[] = [
 /** Where the "9 ใน 10" card is (held up beside her head, screen left). */
 function nineCard(f: number): Vec3Tuple {
   const up = smoothstep(SH.nine, SH.nine + 10, f);
-  return [-0.5, lerp(0.95, 1.5, up), -0.75];
+  return [-0.46, lerp(0.95, 1.5, up), -0.75];
 }
 
 // the neighbour across the street: head in hands at the desk by the window, lifts his head as the windows light up
@@ -1052,7 +1048,7 @@ function clouds(f: number): Cloud[] {
   }
   if (f >= SH.jar && f < SH.write) {
     // the jar: packed with small worries
-    const J: Vec3Tuple = [0.32, DESK.top, -0.1];
+    const J: Vec3Tuple = [0.36, DESK.top, -0.02];
     const spots: [number, number, number][] = [
       [-0.05, 0.07, 0],
       [0.05, 0.08, 0.01],
@@ -1079,7 +1075,7 @@ const CloudSprite: React.FC<{ readonly c: Cloud }> = ({ c }) => {
 };
 
 const Jar: React.FC<{ readonly frame: number }> = ({ frame }) => {
-  const J: Vec3Tuple = [0.32, DESK.top, -0.1];
+  const J: Vec3Tuple = [0.36, DESK.top, -0.02];
   // a small good thing tries to get in and bounces off the full jar
   const t = clamp((frame - S(37.0)) / 22, 0, 1);
   const hop = Math.sin(t * Math.PI) * 0.12;
@@ -1110,30 +1106,30 @@ const CAMERA: readonly CameraKeyframe[] = [
   { frame: SH.bubble, glideFrames: 30, holdPushRate: 0.0012, state: C([-1.1, 1.5, 2.3], [-1.5, 1.5, 0.25], 48) },
   // S5 over her shoulder to the neighbour's window, the street lights up
   { frame: SH.neighbour, cut: true, holdPushRate: 0.0006, state: C([0.55, 1.62, -0.25], [0.2, 1.5, -1.6], 46) },
-  { frame: S(15.6), glideFrames: 40, holdPushRate: 0.0006, state: C([0.6, 1.7, -2.1], [0.85, 1.75, STREET], 44) },
+  { frame: S(15.6), glideFrames: 40, holdPushRate: 0.0006, state: C([0.6, 1.75, -1.75], [0.85, 1.95, STREET], 50) },
   // S6 high angle on the floor
   { frame: SH.floor, cut: true, holdPushRate: 0.0015, state: C([0.5, 2.05, 2.35], [1.0, 0.8, 0.3], 46) },
   // S7 the cloud drifts out of the window
   { frame: SH.letGo, cut: true, holdPushRate: 0.0006, state: C([-0.75, 1.5, 0.9], [0.1, 1.8, -1.8], 50) },
   // S8 top-down on the notebook
-  { frame: SH.notes, cut: true, holdPushRate: 0.0014, state: C([0.0, 1.38, 0.08], [0.0, 0.76, -0.25], 46) },
+  { frame: SH.notes, cut: true, holdPushRate: 0.0014, state: C([-0.13, 1.42, 0.12], [-0.13, 0.76, -0.24], 46) },
   // S8b the number card
-  { frame: SH.nine, cut: true, holdPushRate: 0.0014, state: C([-0.22, 1.38, 1.55], [-0.22, 1.2, -0.7], 44) },
+  { frame: SH.nine, cut: true, holdPushRate: 0.0014, state: C([-0.2, 1.38, 1.6], [-0.2, 1.2, -0.7], 46) },
   // S9 the jar, May blurred behind
-  { frame: SH.jar, cut: true, holdPushRate: 0.0016, state: C([0.12, 1.08, 0.95], [0.28, 0.94, -0.2], 40) },
+  { frame: SH.jar, cut: true, holdPushRate: 0.0016, state: C([0.3, 1.12, 1.05], [0.24, 0.98, -0.3], 40) },
   // S10 writing
   { frame: SH.write, cut: true, holdPushRate: 0.0012, state: DESK_FRONT },
   // S10b insert: the good-things page
-  { frame: SH.goodPage, cut: true, holdPushRate: 0.0012, state: C([0.0, 1.36, 0.08], [0.0, 0.76, -0.25], 46) },
+  { frame: SH.goodPage, cut: true, holdPushRate: 0.0012, state: C([0.13, 1.42, 0.12], [0.13, 0.76, -0.24], 46) },
   // S11 dinner and the friend's message
-  { frame: SH.dinner, cut: true, holdPushRate: 0.0012, state: C([-0.1, 1.36, 1.6], [-0.05, 1.0, -0.55], 44) },
+  { frame: SH.dinner, cut: true, holdPushRate: 0.0012, state: C([-0.22, 1.38, 1.6], [-0.12, 1.0, -0.55], 46) },
   // S12 notebook shut, lamp off, asleep
   { frame: SH.close, cut: true, holdPushRate: 0.001, state: DESK_FRONT },
   { frame: SH.sleep, cut: true, holdPushRate: 0.0014, state: C([-0.85, 1.55, 1.2], [-1.55, 1.0, -1.0], 46) },
   // S13 match cut to S1: morning at the same window
   { frame: SH.morning, cut: true, holdPushRate: 0.0012, state: C([0.05, 1.5, -3.15], [0.05, 1.42, -1.3], 40) },
   // S14 pull back for the closing card
-  { frame: SH.card, glideFrames: 40, holdPushRate: 0.0006, state: C([0.05, 1.45, -3.9], [0.05, 1.75, -1.3], 46) },
+  { frame: SH.card, glideFrames: 40, holdPushRate: 0.0006, state: C([0.05, 1.6, -3.9], [0.05, 1.25, -1.3], 46) },
 ];
 
 // ---------------------------------------------------------------- 2D overlays
@@ -1265,7 +1261,7 @@ const Inner: React.FC<{ readonly frame: number; readonly aspect: number }> = ({ 
   const sun: Vec3Tuple = morning ? [0.3, 2.2, -3] : [0.6, 3.2, 2.4];
   const focus: Vec3Tuple =
     frame >= SH.jar && frame < SH.write
-      ? [0.32, 0.92, -0.1]
+      ? [0.36, 0.92, -0.02]
       : frame >= SH.neighbour && frame < SH.floor
         ? [0.9, 1.6, STREET]
         : frame >= SH.notes && frame < SH.nine
@@ -1296,7 +1292,7 @@ const Inner: React.FC<{ readonly frame: number; readonly aspect: number }> = ({ 
         shadow-camera-bottom={-4}
       />
       <directionalLight position={[0.5, 2.5, 3]} intensity={morning ? 0.6 : 0.35} color="#fff2dc" />
-      <Room frame={frame} morning={morning} lampOn={lampOn} />
+      <Room frame={frame} morning={morning} lampOn={lampOn} frontWall={cam.pos[2] < -RD} />
       <Street frame={frame} morning={morning} />
       {frame >= SH.jar && frame < SH.write ? <Jar frame={frame} /> : null}
       {clouds(frame).map((c, i) => (
@@ -1304,7 +1300,8 @@ const Inner: React.FC<{ readonly frame: number; readonly aspect: number }> = ({ 
       ))}
       {frame >= SH.sleep + 8 && frame < SH.morning ? <Sticker make={zzzTex} pos={[-1.25, 1.62 + ((frame - SH.sleep) % 30) * 0.003, -0.95]} scale={[0.22, 0.22]} /> : null}
       {frame >= SH.nine && frame < SH.jar ? <NineCard frame={frame} /> : null}
-      <Character2D3D skeleton={solve(mayPose(frame))} face={moodFace(MAY_MOODS, frame, [44, 200, 330, 470, 610, 760, 990, 1200, 1420, 1590])} style={MAY} sunDirectionWorld={sun} frameKey={frame} nightMode={night} />
+      {topDown(frame) ? <Pencil frame={frame} /> : null}
+      {topDown(frame) ? null : <Character2D3D skeleton={solve(mayPose(frame))} face={moodFace(MAY_MOODS, frame, [44, 200, 330, 470, 610, 760, 990, 1200, 1420, 1590])} style={MAY} sunDirectionWorld={sun} frameKey={frame} nightMode={night} />}
       <Character2D3D skeleton={solve(neighbourPose(frame))} face={moodFace(N_MOODS, frame, [470, 520])} style={NEIGHBOUR} sunDirectionWorld={sun} frameKey={frame} nightMode={night} />
       <EffectComposer multisampling={4} frameBufferType={THREE.HalfFloatType}>
         <DepthOfField target={focus} worldFocusRange={dofRange} bokehScale={1.5} resolutionScale={0.5} />
@@ -1314,6 +1311,28 @@ const Inner: React.FC<{ readonly frame: number; readonly aspect: number }> = ({ 
         <Vignette offset={0.32} darkness={night ? 0.34 : 0.2} />
       </EffectComposer>
       <FrameReady frame={frame} cam={cam} aspect={aspect} />
+    </>
+  );
+};
+
+const topDown = (f: number) => (f >= SH.notes && f < SH.nine) || (f >= SH.goodPage && f < SH.dinner);
+
+/** The pencil that writes in the top-down notebook shots: it follows the line being written. */
+const Pencil: React.FC<{ readonly frame: number }> = ({ frame }) => {
+  // page is 0.52 x 0.366 m centred on NOTE; canvas 1024 x 720
+  const at = (px: number, py: number): Vec3Tuple => [NOTE[0] - 0.26 + (px / 1024) * 0.52, NOTE[1] + 0.012, NOTE[2] - 0.183 + (py / 720) * 0.366];
+  const left = frame < SH.nine;
+  const row = left ? clamp(Math.floor((frame - S(25.0)) / 30), 0, 3) : clamp(Math.floor((frame - S(42.5)) / 55), 0, 2);
+  const ticking = left && frame >= S(30.0);
+  const k = ((frame % 30) / 30) * 2 * Math.PI;
+  const x = ticking ? 440 : left ? 160 + ((frame * 9) % 260) : 610 + ((frame * 8) % 260);
+  const y = ticking ? 160 + clamp(Math.floor((frame - S(30.0)) / 13), 0, 3) * 74 : (left ? 170 : 95) + row * 74 + Math.sin(k * 3) * 6;
+  const tip = at(x, y);
+  const end: Vec3Tuple = [tip[0] + 0.07, tip[1] + 0.12, tip[2] + 0.1];
+  return (
+    <>
+      <Tube points={[tip, end]} radius={0.007} color={MUSTARD} lit />
+      <Tube points={[tip, [tip[0] + 0.008, tip[1] + 0.014, tip[2] + 0.012]]} radius={0.004} color={INKC} />
     </>
   );
 };
