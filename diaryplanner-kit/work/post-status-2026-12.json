@@ -149,8 +149,11 @@
     "video_url": "https://diaryplanners.com/plan/feed/2026-12-08/holly-clip.mp4"
    },
    "ig_image": {
-    "state": "waiting_ice",
-    "note": "IG 4:5 version not approved yet"
+    "state": "send_later",
+    "trigger": "trig_01DriBNhrrNjSFn7XFDjNjn5",
+    "at": "2026-12-08T10:10:00+07:00",
+    "image_url": "https://diaryplanners.com/plan/feed/2026-12-08/holly-1.jpg",
+    "note": "Ice OK'd 4:5 via Timeline chat"
    },
    "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7"
   }
