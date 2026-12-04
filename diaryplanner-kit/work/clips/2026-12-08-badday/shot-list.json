@@ -1,0 +1,24 @@
+{
+ "clip": "2026-12-08 วันแย่ๆ ทุกคนก็เจอ พรุ่งนี้คือวันใหม่",
+ "status": "DRAFT scene plan matched to voice_tight.wav timing. Midjourney prompts ON HOLD until Ice picks the character and style (badday-characters.jpg). Character below assumes candidate A (Min, gouache).",
+ "visual_idea": "weather inside her room: rain at night and a grey worry cloud over her head, the cloud drifts out of the window, the same window becomes a sunny morning (match cut S1 to S13)",
+ "end": 63.6,
+ "scenes": [
+  {"id": "S1", "t0": 0.0, "t1": 3.0, "line": 0, "shot": "close-up, Min's forehead against a rainy window at night, warm lamp behind, tired eyes", "move": "slow push in, raindrops run (MJ Animate), lamp flicker", "src": "MJ"},
+  {"id": "S2", "t0": 3.0, "t1": 7.55, "line": 1, "shot": "medium shot at her desk at night, slumped over a laptop, a ripped planner page and a phone lit up beside her", "move": "3 beats on the words: laptop (งานไม่เดิน), page tears (แผนพัง), phone glow (คนที่หวังว่าจะเข้าใจ)", "src": "MJ"},
+  {"id": "S3", "t0": 7.55, "t1": 10.3, "line": 2, "shot": "top-down, lying awake in bed, eyes open", "move": "code-drawn scribbly grey worry clouds grow above her head on กังวล", "src": "MJ + code"},
+  {"id": "S4", "t0": 10.3, "t1": 14.45, "line": 3, "shot": "full-screen text card on dusty blue: speech bubble 'เลิกกังวลเถอะ', then 'พูดง่าย แต่ทำยากจริงๆ' with mustard highlight", "move": "words assemble, bubble bounces on twos", "src": "code"},
+  {"id": "S5", "t0": 14.45, "t1": 18.4, "line": "4-5", "shot": "wide: apartment building at night in the rain, many lit windows with small figures, Min in one window", "move": "pull out from her window to the whole building, windows light up one by one on ทุกคนเคยเจอ", "src": "MJ + code"},
+  {"id": "S6", "t0": 18.4, "t1": 21.4, "line": 6, "shot": "Min sitting on the floor hugging her knees, a small grey rain cloud hovering over her inside the room, teary but okay", "move": "cloud sinks a little on หนัก, light rain lines", "src": "MJ"},
+  {"id": "S7", "t0": 21.4, "t1": 24.4, "line": 7, "shot": "Min at the open window watching the grey cloud drift out into the night, a patch of moonlight", "move": "cloud slides out of frame, room warms by colour grade", "src": "MJ + code"},
+  {"id": "S8", "t0": 24.4, "t1": 31.0, "line": "8-9a", "shot": "top-down notebook (existing characters/notebook-topdown-gouache-clean.png), handwritten worry list, later small ticks beside each line", "move": "handwriting draws itself on the ruled lines, ticks on ตามดูทีหลัง", "src": "existing image + code"},
+  {"id": "S8b", "t0": 31.0, "t1": 34.7, "line": "9b", "shot": "big number card '9 ใน 10' on warm terracotta, then 'ไม่ได้เกิดขึ้นจริง' in a cloud badge", "move": "number pops straight to the real value (no counting), highlight after the phrase", "src": "code"},
+  {"id": "S9", "t0": 34.7, "t1": 38.6, "line": 10, "shot": "close-up prop: a big glass jar packed with grey scribbly worry clouds, small warm things (a flower, a little cup, a heart) waiting outside", "move": "a small good thing bounces off the full jar", "src": "MJ"},
+  {"id": "S10", "t0": 38.6, "t1": 45.7, "line": "11-12", "shot": "over-the-shoulder: Min writing in her notebook at night under a warm lamp; insert of the notebook page with 'วันนี้ยังดีอยู่' underlined", "move": "pencil moves (MJ Animate), handwriting on lines in the insert", "src": "MJ + existing notebook"},
+  {"id": "S11", "t0": 45.7, "t1": 49.4, "line": 13, "shot": "split screen: top = Min eating a warm bowl of rice with a small smile; bottom = Min in bed smiling at her phone (friend message, chat bubble drawn by code)", "move": "halves slide in, steam rises, phone glows", "src": "MJ x2 + code"},
+  {"id": "S12", "t0": 49.4, "t1": 51.8, "line": 14, "shot": "Min asleep peacefully, notebook closed on the nightstand, soft moonlight", "move": "slow breath scale, lamp clicks off", "src": "MJ"},
+  {"id": "S13", "t0": 51.8, "t1": 53.6, "line": 15, "shot": "match cut: the same window as S1, now a bright morning after rain, Min stretching with a smile (REF5 glow possible)", "move": "whip into sunlight bloom", "src": "MJ"},
+  {"id": "S14", "t0": 53.6, "t1": 57.4, "line": 16, "shot": "Canva DAHcZlQX-Q4 page 3 (stamp-edge paper): 'วันแย่ผ่านไปได้ วันดีๆ กำลังรอเราอยู่'", "move": "text placed by code", "src": "Ice (Canva)"},
+  {"id": "S15", "t0": 57.4, "t1": 63.6, "line": 17, "shot": "Canva page 4 logo card + slogan 'ทุกความตั้งใจ คือเส้นทางของคุณ'", "move": "slogan types on", "src": "Ice (Canva)"}
+ ]
+}

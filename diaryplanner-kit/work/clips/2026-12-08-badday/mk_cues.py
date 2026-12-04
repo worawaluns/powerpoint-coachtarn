@@ -60,7 +60,7 @@ C = [
  (w(15, 2), 'sighwind', .13, 1.12, 'S13 fresh morning air'),
  # S14 closing card / S15 logo card (Canva from Ice)
  (st(16) - 0.08, 'paperslide', .21, 0.98, 'S14 closing sentence paper card'),
- (st(17) - 0.1, 'notedrop', .34, 1.0, 'S15 logo note card drops'),
+ (st(17) - 0.1, 'notedrop', .30, 1.0, 'S15 logo note card drops'),
 ]
 C.sort()
 json.dump({'end': END, 'note': 'time in seconds on the final clip timeline (= tight voice time). gain before the BED x1.25 / other x1.05 multiplier in mix08.py',
