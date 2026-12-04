@@ -146,13 +146,13 @@ window.setT=function(t,opt={}){
   sticker('s08',t,T.bear,still,0);sticker('s15',t,T.gift,still,1.3);
   sticker('s13',t,T.cane,still,2.2,.55,-16);
   // chat -> logo card
-  const o=p(t,T.out,T.out+.55);
+  const o=p(t,T.out,T.out+(T.od||.55));
   S($('chat'),1-eio(o),`scale(${1-.08*eo(o)})`,'50% 50%');
-  const l=p(t,T.lc,T.lc+.75);
+  const l=p(t,T.lc,T.lc+(T.ld||.75));
   $('lc').style.opacity=cl(p(t,T.lc-.1,T.lc+.3));
   const lg=$('lclogo');lg.style.opacity=eo(l);lg.style.transformOrigin='50% 50%';
   lg.style.transform=`scale(${.92+.08*back(l,.9)})`;lg.style.filter=`blur(${(1-eo(l))*8}px)`;
-  const aq=p(t,T.lc+.1,T.lc+1.1);const tw=t>T.lc+1.1?Math.pow(Math.max(0,Math.sin((t-T.lc-1.1)*2.2)),6):0;
+  const aq=p(t,T.lc+.1,T.lc+.1+(T.ld||.75)*1.33);const tw=t>T.lc+1.1?Math.pow(Math.max(0,Math.sin((t-T.lc-1.1)*2.2)),6):0;
   $('ast').style.transform=`rotate(${-200*(1-eo(aq))+14*tw}deg) scale(${1+.12*Math.sin(aq*Math.PI)+.08*tw})`;
   const dr=eio(p(t,T.lc+.8,T.end));$('lcin').style.transform=`scale(${1+.02*dr})`;$('lcin').style.transformOrigin='50% 50%';
   const sw=T.ct?SEGS.map(([ix])=>T.ct[ix]):[];document.querySelectorAll('#slogan span').forEach((w,i)=>{const a=sw[i]!=null?sw[i]:T.slogan+i*.2;const q=p(t,a-.05,a+.35);
