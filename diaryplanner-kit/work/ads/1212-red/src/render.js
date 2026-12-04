@@ -26,7 +26,7 @@ body{margin:0;width:1600px;height:2000px;position:relative;overflow:hidden;font-
 <img class=a src=bg.webp style="left:0;top:0;width:1600px">
 <div class="a collab">${logo}<svg width="40" height="40" viewBox="0 0 512 512"><path fill="#fff" d="M102 0 256 154 410 0 512 102 358 256 512 410 410 512 256 358 102 512 0 410 154 256 0 102z"/></svg><img src=avatar.webp style="width:74px;height:74px;border-radius:50%">Pinpin Crayon</div>
 <div class="a ttl"><div><span class=cap>M</span><span class=sm>ERRY</span></div><div style="margin-top:-22px"><span class=cap>P</span><span class=sm>LANNING</span></div></div>
-<div class="a dl">9 ถึง 13 ธ.ค. นี้ <b>เท่านั้น</b></div>
+<div class="a dl">ราคานี้ <b>จำกัด 100 สิทธิ์แรก</b> เท่านั้น</div>
 <img class="a hero" src=hero-${k}.webp>
 <img class="a gl" src=hj07.webp style="left:20px;top:1010px;width:350px">
 <img class="a gl" src=hj02.webp style="left:1262px;top:790px;width:300px">
