@@ -6,15 +6,15 @@ const gold=`color:#EDCE6A;background:linear-gradient(180deg,#fff3b8 0%,#EDCE6A 3
 function html(k){const [p2,n2,c2]=ST[k];
 const cards=[['holly.png','Holly Jolly',16],[p2,n2,c2],['pack-essentials.webp','Essentials',6],['pack-month-by-month.webp','Month by Month',24]];
 return `<!doctype html><html><head><meta charset=utf-8><style>
-@font-face{font-family:Cin;src:url(cinzel-latin-600-normal.woff2)}@font-face{font-family:Pin;src:url(pinyon-script-latin-400-normal.woff2)}
+@font-face{font-family:Cin;src:url(felix.ttf)}@font-face{font-family:Pin;src:url(fortalesia.otf)}
 @font-face{font-family:LS;src:url(LINESeedSansTH_Bd.ttf);font-weight:700}@font-face{font-family:LS;src:url(LINESeedSansTH_Rg.ttf);font-weight:400}@font-face{font-family:LS;src:url(LINESeedSansTH_XBd.ttf);font-weight:800}
 body{margin:0;width:1600px;height:2000px;position:relative;overflow:hidden;font-family:LS}
 .a{position:absolute}
 .collab{top:38px;right:44px;display:flex;align-items:center;gap:18px;color:#fff;font:700 38px LS;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .ttl{left:770px;top:150px;width:560px;text-align:center;line-height:.86}
 .ttl div{white-space:nowrap;${gold}}
-.cap{font-family:Pin;font-size:150px;vertical-align:-14px;margin-right:6px}
-.sm{font-family:Cin;font-size:84px;letter-spacing:-2px}
+.cap{font-family:Pin;font-size:150px;letter-spacing:-26px;vertical-align:-6px;margin-right:0}
+.sm{font-family:Cin;font-size:90px;letter-spacing:-6px}
 .dl{top:606px;left:0;width:1600px;text-align:center;color:#fff;font:800 58px LS;letter-spacing:.5px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
 .dl b{color:#FFE08A}
 .hero{left:290px;top:705px;width:1020px;border-radius:52px;filter:drop-shadow(0 24px 40px rgba(40,0,0,.55))}
