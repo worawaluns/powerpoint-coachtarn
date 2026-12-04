@@ -318,5 +318,40 @@
   "license": "ElevenLabs Starter plan, commercial use, no credit needed",
   "made": "2026-12-01",
   "first_used": "clip 2026-12-04"
+ },
+ {
+  "file": "sfx/sfx_rainwindow.mp3",
+  "type": "sfx",
+  "key": "rainwindow",
+  "prompt": "soft steady rain against a window at night heard from inside a quiet room, gentle patter, no thunder, calm",
+  "tags": [
+   "rain",
+   "night",
+   "ambience"
+  ],
+  "seconds": 10.03,
+  "source": "ElevenLabs sound-generation",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-04",
+  "first_used": "clip 2026-12-08"
+ },
+ {
+  "file": "music/soft-night-to-morning-64s.mp3",
+  "type": "music",
+  "key": "soft_night_to_morning_64",
+  "prompt": "Gentle instrumental background for a 64-second comforting short video about a bad day passing and tomorrow being a new day. 66 bpm, soft felt piano, warm cello pad, light fingerpicked nylon guitar, faint soft rain texture at the start. 0-14s: quiet, melancholic, sparse low piano with a soft cello pad, heavy-hearted night mood. 14-24s: the harmony turns gentle and reassuring, a little warmer. 24-35s: light curious steady pulse on soft guitar, thoughtful. 35-53s: warm, cozy and hopeful, simple piano melody over guitar, like writing in a notebook at night. 53-60s: opens up brighter like morning light, gentle uplift. 60-64s: warm resolved ending chord that rings out softly. Calm, intimate, not dramatic, no drums, no bells, no chimes, no vocals, leaves room for a voiceover.",
+  "tags": [
+   "melancholic",
+   "hopeful",
+   "piano",
+   "night",
+   "morning"
+  ],
+  "seconds": 64.03,
+  "source": "ElevenLabs music",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-04",
+  "first_used": "clip 2026-12-08",
+  "note": "first 2.0 s silent, trim before use"
  }
 ]

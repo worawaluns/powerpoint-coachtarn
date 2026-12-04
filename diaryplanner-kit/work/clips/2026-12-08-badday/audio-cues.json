@@ -1,0 +1,272 @@
+{
+ "end": 63.6,
+ "note": "time in seconds on the final clip timeline (= tight voice time). gain before the BED x1.25 / other x1.05 multiplier in mix08.py",
+ "cues": [
+  {
+   "t": 0.0,
+   "sfx": "rainwindow",
+   "gain": 0.2,
+   "pitch": 1.0,
+   "why": "S1-S3 rain bed on the window, fades out at 10.2"
+  },
+  {
+   "t": 2.997,
+   "sfx": "paperslide",
+   "gain": 0.2,
+   "pitch": 0.96,
+   "why": "S2 cut to desk, papers"
+  },
+  {
+   "t": 3.906,
+   "sfx": "tick_c",
+   "gain": 0.14,
+   "pitch": 0.88,
+   "why": "S2 \"แผนพัง\" planner page ripped (pencil stroke stand-in)"
+  },
+  {
+   "t": 4.909,
+   "sfx": "phoneglow",
+   "gain": 0.12,
+   "pitch": 1.0,
+   "why": "S2 phone lights up, nobody understands"
+  },
+  {
+   "t": 7.544,
+   "sfx": "whoosh",
+   "gain": 0.17,
+   "pitch": 0.97,
+   "why": "transition 1 of 5"
+  },
+  {
+   "t": 8.755,
+   "sfx": "sighwind",
+   "gain": 0.14,
+   "pitch": 0.92,
+   "why": "S3 worry clouds swell on \"กังวล\""
+  },
+  {
+   "t": 10.323,
+   "sfx": "cardslide",
+   "gain": 0.22,
+   "pitch": 1.0,
+   "why": "S4 text card slides in"
+  },
+  {
+   "t": 12.291,
+   "sfx": "dotpop",
+   "gain": 0.19,
+   "pitch": 0.92,
+   "why": "S4 \"พูดง่าย\" bubble"
+  },
+  {
+   "t": 13.057,
+   "sfx": "pop",
+   "gain": 0.18,
+   "pitch": 1.08,
+   "why": "S4 \"แต่ทำยากจริงๆ\" highlight lands (after phrase)"
+  },
+  {
+   "t": 14.459,
+   "sfx": "whoosh_b",
+   "gain": 0.17,
+   "pitch": 1.0,
+   "why": "transition 2 of 5, pull out to the building"
+  },
+  {
+   "t": 16.148,
+   "sfx": "tick_b",
+   "gain": 0.13,
+   "pitch": 0.95,
+   "why": "S5 windows light up one by one (1)"
+  },
+  {
+   "t": 17.069,
+   "sfx": "dotpop",
+   "gain": 0.15,
+   "pitch": 0.86,
+   "why": "S5 more windows light (2)"
+  },
+  {
+   "t": 18.453,
+   "sfx": "rain",
+   "gain": 0.18,
+   "pitch": 0.94,
+   "why": "S6 small rain from the cloud above her"
+  },
+  {
+   "t": 19.979,
+   "sfx": "puff",
+   "gain": 0.18,
+   "pitch": 0.82,
+   "why": "S6 \"หนัก\" heavy cloud sinks (low puff)"
+  },
+  {
+   "t": 21.956,
+   "sfx": "sighwind",
+   "gain": 0.15,
+   "pitch": 1.08,
+   "why": "S7 \"ผ่านไป\" cloud drifts out"
+  },
+  {
+   "t": 23.564,
+   "sfx": "leafrustle",
+   "gain": 0.14,
+   "pitch": 1.1,
+   "why": "S7 curtain moves as the last cloud leaves"
+  },
+  {
+   "t": 24.385,
+   "sfx": "whip_c",
+   "gain": 0.28,
+   "pitch": 1.0,
+   "why": "transition 3 of 5 into the notebook"
+  },
+  {
+   "t": 24.636,
+   "sfx": "bookopen",
+   "gain": 0.22,
+   "pitch": 1.0,
+   "why": "S8 notebook opens"
+  },
+  {
+   "t": 27.608,
+   "sfx": "pencil_b",
+   "gain": 0.2,
+   "pitch": 1.02,
+   "why": "S8 \"จด\" worries written"
+  },
+  {
+   "t": 28.58,
+   "sfx": "pencil_c",
+   "gain": 0.19,
+   "pitch": 0.97,
+   "why": "S8 second worry line"
+  },
+  {
+   "t": 30.075,
+   "sfx": "tick_c",
+   "gain": 0.18,
+   "pitch": 1.04,
+   "why": "S8 checking back (1)"
+  },
+  {
+   "t": 30.512,
+   "sfx": "tick_b",
+   "gain": 0.15,
+   "pitch": 0.92,
+   "why": "S8 checking back (2)"
+  },
+  {
+   "t": 32.33,
+   "sfx": "pop",
+   "gain": 0.24,
+   "pitch": 1.0,
+   "why": "S8b big \"9 ใน 10\" pops in at its real value"
+  },
+  {
+   "t": 34.262,
+   "sfx": "marker",
+   "gain": 0.19,
+   "pitch": 0.94,
+   "why": "S8b highlight \"ไม่ได้เกิดขึ้นจริง\" after the phrase"
+  },
+  {
+   "t": 34.774,
+   "sfx": "cardslide",
+   "gain": 0.19,
+   "pitch": 0.94,
+   "why": "S9 jar shot slides in"
+  },
+  {
+   "t": 37.694,
+   "sfx": "dotpop",
+   "gain": 0.17,
+   "pitch": 1.1,
+   "why": "S9 small good thing bounces off the full jar"
+  },
+  {
+   "t": 38.657,
+   "sfx": "whoosh",
+   "gain": 0.15,
+   "pitch": 1.04,
+   "why": "transition 4 of 5 to over-the-shoulder writing"
+  },
+  {
+   "t": 39.822,
+   "sfx": "pencil_long",
+   "gain": 0.2,
+   "pitch": 1.0,
+   "why": "S10 writing worries"
+  },
+  {
+   "t": 42.349,
+   "sfx": "pencil_long_b",
+   "gain": 0.2,
+   "pitch": 1.03,
+   "why": "S10 writing the good thing"
+  },
+  {
+   "t": 45.209,
+   "sfx": "pencil",
+   "gain": 0.19,
+   "pitch": 0.96,
+   "why": "S10 underline \"ยังดีอยู่\""
+  },
+  {
+   "t": 45.701,
+   "sfx": "paperslide",
+   "gain": 0.2,
+   "pitch": 1.06,
+   "why": "S11 split screen slides in"
+  },
+  {
+   "t": 47.936,
+   "sfx": "phoneglow",
+   "gain": 0.13,
+   "pitch": 1.04,
+   "why": "S11 friend message arrives"
+  },
+  {
+   "t": 49.529,
+   "sfx": "bookopen",
+   "gain": 0.2,
+   "pitch": 0.88,
+   "why": "S12 notebook closes (book sound pitched down)"
+  },
+  {
+   "t": 50.576,
+   "sfx": "leafrustle",
+   "gain": 0.14,
+   "pitch": 0.9,
+   "why": "S12 blanket settles (soft rustle)"
+  },
+  {
+   "t": 51.783,
+   "sfx": "whip_d",
+   "gain": 0.26,
+   "pitch": 1.0,
+   "why": "transition 5 of 5, match cut night window to morning window"
+  },
+  {
+   "t": 52.52,
+   "sfx": "sighwind",
+   "gain": 0.13,
+   "pitch": 1.12,
+   "why": "S13 fresh morning air"
+  },
+  {
+   "t": 53.599,
+   "sfx": "paperslide",
+   "gain": 0.21,
+   "pitch": 0.98,
+   "why": "S14 closing sentence paper card"
+  },
+  {
+   "t": 57.401,
+   "sfx": "notedrop",
+   "gain": 0.34,
+   "pitch": 1.0,
+   "why": "S15 logo note card drops"
+  }
+ ]
+}
