@@ -353,5 +353,26 @@
   "made": "2026-12-04",
   "first_used": "clip 2026-12-08",
   "note": "first 2.0 s silent, trim before use"
+ },
+ {
+  "file": "music/xmas-cosy-bells-15s.mp3",
+  "type": "music",
+  "key": "xmas_cosy_bells_15",
+  "prompt": "Original bright cosy Christmas instrumental background for a 15-second cute sticker announcement video, 104 bpm, major key. Light sleigh bells keeping a gentle steady shuffle, sparkling celesta and glockenspiel playing a simple cheerful original melody, soft warm piano chords, light pizzicato strings and a soft upright bass. Playful, warm, festive, like a cosy holiday shop window. Starts immediately with no intro silence, keeps an even energy throughout, and ends on the tonic chord in time so it can loop smoothly. Not dramatic, no vocals, no choir, leaves room for a voiceover.",
+  "tags": [
+   "christmas",
+   "festive",
+   "bright",
+   "cosy",
+   "sleigh bells",
+   "celesta",
+   "loop"
+  ],
+  "seconds": 15.05,
+  "source": "ElevenLabs music",
+  "license": "ElevenLabs Starter plan, commercial use, no credit needed",
+  "made": "2026-12-04",
+  "first_used": "clip coming soon Diary Planner x Pinpin Crayon (Holly Jolly), Dec 2026",
+  "note": "starts with no lead silence; last 0.18 s silent. Loops by trimming to 14.86 s and crossfading 0.25 s. Bells/celesta are part of the bed, so do not add chime/twinkle SFX on top."
  }
 ]
