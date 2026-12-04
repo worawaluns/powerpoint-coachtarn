@@ -20,7 +20,7 @@ STY={
 }
 bold=ImageFont.truetype(FT+'LINESeedSansTH_Bd.ttf',25); reg=ImageFont.truetype(FT+'LINESeedSansTH_Rg.ttf',23)
 for k,(p2,n2,c2) in STY.items():
-    bg=Image.open(I+'97.jpg').convert('RGBA')
+    bg=Image.open(I+'103.jpg').convert('RGBA')
     h=Image.open(P+f'images/themes/{k}/hero-mobile.webp').convert('RGBA')
     if Image.open(P+f'images/themes/{k}/hero-mobile.webp').mode!='RGBA': h.putalpha(mask_hero)
     h=h.resize((572,468),Image.LANCZOS); bg.alpha_composite(h,(194,404))
