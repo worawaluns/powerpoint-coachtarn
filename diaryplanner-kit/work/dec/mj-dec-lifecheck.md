@@ -1,3 +1,16 @@
+# ภาพเดียว 10 ธ.ค. 2026 (พฤหัส) 20:00: ชีวิตตอนนี้ ใช่ชีวิตที่เราอยากมีไหม (L2 วางคำด้วยโค้ด)
+
+ไอซ์สั่ง 4 ธ.ค.: ทำเป็นภาพเดียวแบบมีคำวางด้านบน ไม่ใช้ Canva เจนแค่ภาพหลัก 1 ภาพ ตัวละครแม่นก ใช้ --v 7 และแนบภาพแม่นก (ที่ไอซ์เลือกของ 22 หรือ 27 ธ.ค.) เป็น Omni Reference ในหน้าเว็บ Midjourney ความแรงราว 300 ปิด Personalization
+
+```
+[ภาพหลัก | 10 ธ.ค. 20:00 | กลางคืน กรมท่า + ทองโคมไฟ | L2]
+Minimal composition, a low horizon with the subject grouped along the bottom third of the frame only, the top two-thirds is large empty negative space, a calm deep navy-indigo night wall with a very soft warm glow, no detail in the upper area; at the bottom a Thai mother in her late thirties with a short pixie cut and small gold hoop earrings, in a soft cream knit cardigan, sits at a small table by a dark window at night, an open notebook in front of her with a pen resting on it, she has paused writing and looks up thoughtfully toward the window where her faint reflection shows in the glass, calm honest reflective mood, a small table lamp casting warm golden light on her face, hands and the notebook, a mug beside the notebook, the table and the woman cropped by the bottom edge, natural human proportions, crayon diary illustration with soft colored pencil texture and gentle hand-drawn lines, palette of deep navy, indigo, warm lamp gold and cream --ar 4:5 --v 7 --style raw --stylize 120 --no text, letters, words, typography, numbers, caption, watermark, signature, logo, speech, bubble, frame, border, neon, clutter, multiple people
+```
+
+Text step (Claude วางคำเอง): โลโก้ครีมบนกลาง หัวใหญ่ LINE Seed Sans TH XBd ราว 64 px 2 บรรทัดจัดกลาง สี #FFF3DC เงาอ่อน รอง LINE Seed Sans TH Rg ราว 44 px สี #F2C879 คนอยู่ล่าง 1 ใน 3
+
+---
+## ประวัติ (แบบอัลบั้มเดิม ก่อนไอซ์สั่งเปลี่ยน 4 ธ.ค.)
 # Midjourney: ชีวิตตอนนี้ ใช่ชีวิตที่เราอยากมีไหม (10 ธ.ค. 2026 20:00 อัลบั้ม 6 รูป)
 
 ตัวละคร: แม่นก (VARIETY-PLAN ใช้ประโยคเดิมทุกคำ ใช้ 22 และ 27 ธ.ค. ห่าง 12 วันขึ้นไป วันข้างเคียง 8 และ 14 เป็นคลิปมิน 6 มิ้นท์ 15 ออม 11 และ 12 คลิปตัวละครเสื้อเหลือง 9 ภาพคำคมไม่มีตัวละคร จึงไม่ซ้ำ เลือกแม่นกเพราะคำถามเรื่องงาน เวลาให้คนที่รัก และเรื่องที่อดทนมานาน ตรงกับวัยทำงานที่มีครอบครัว) `a Thai mother in her late thirties with a short pixie cut and small gold stud earrings, in a terracotta linen shirt with rolled sleeves`
