@@ -25,6 +25,7 @@ for k,(p2,n2,c2) in STY.items():
     if Image.open(P+f'images/themes/{k}/hero-mobile.webp').mode!='RGBA': h.putalpha(mask_hero)
     h=h.resize((572,468),Image.LANCZOS); bg.alpha_composite(h,(194,404))
     bg.alpha_composite(L('98.png'),(626,688))
+    bg.alpha_composite(L('99.png'),(51,769))
     cards=[(card('stickers/holly-jolly-bag-full.webp'),'Holly Jolly',16),(card(p2),n2,c2),(card('stickers/pack-essentials.webp'),'Essentials',6),(card('stickers/pack-month-by-month.webp'),'Month by Month',24)]
     d=ImageDraw.Draw(bg)
     for i,(im,n,c) in enumerate(cards):
@@ -34,7 +35,7 @@ for k,(p2,n2,c2) in STY.items():
         cx=x+89
         for t,f,y in [(n,bold,1124),(f'{c} ชิ้น',reg,1153)]:
             d.text((cx+1,y+2),t,font=f,fill=(0,0,0,110),anchor='mm'); d.text((cx,y),t,font=f,fill='white',anchor='mm')
-    for f,xy in [('99.png',(51,769)),('100.png',(0,536)),('102.png',(730,447)),('101.png',(762,993))]:
+    for f,xy in [('100.png',(0,536)),('102.png',(730,447)),('101.png',(762,993))]:
         bg.alpha_composite(L(f),xy)
     bg.convert('RGB').save(O+f'1212-{k}.jpg',quality=94)
 print('ok')
