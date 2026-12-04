@@ -1,0 +1,14 @@
+{
+  "speakers": {
+    "pon": { "edge": "th-TH-NiwatNeural", "elevenlabs": "", "rate": 1.0 },
+    "min": { "edge": "th-TH-PremwadeeNeural", "edgeBackup": "en-US-AvaMultilingualNeural", "elevenlabs": "", "rate": 1.0 }
+  },
+  "pronounce": {},
+  "lines": [
+    { "id": "p1", "speaker": "pon", "at": 68, "text": "เอ๊ะ… ลิฟต์ค้างเหรอ!?" },
+    { "id": "m1", "speaker": "min", "at": 162, "text": "ถ้าเราไม่รอด… ข้าวกล่องในตู้เย็น ฉันกินเองนะ" },
+    { "id": "p2", "speaker": "pon", "at": 280, "text": "ฉันก็ยืมร่มเธอไป… แล้วไม่ได้คืน" },
+    { "id": "m2", "speaker": "min", "at": 484, "text": "ยังไม่มีใครกดชั้นเลยนี่" },
+    { "id": "p3", "speaker": "pon", "at": 590, "text": "เรื่องเมื่อกี้ ลืมๆ ไปนะ" }
+  ]
+}

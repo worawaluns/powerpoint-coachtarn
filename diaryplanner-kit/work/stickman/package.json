@@ -1,0 +1,37 @@
+{
+  "name": "cartoon-stickman-free",
+  "private": true,
+  "version": "2.0.2",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "voice": "node scripts/story-voice.mjs",
+    "studio": "remotion studio",
+    "typecheck": "tsc -p tsconfig.json",
+    "stills": "node scripts/stills.mjs",
+    "sample": "remotion render Short out/sample.mp4 --frames=50-199",
+    "render": "remotion render Short out/short.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.448",
+    "@remotion/cli": "4.0.448",
+    "@remotion/renderer": "4.0.448",
+    "@remotion/three": "4.0.448",
+    "postprocessing": "6.39.6",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "remotion": "4.0.448",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "@types/three": "0.186.0",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "yauzl": "^3.4.0"
+  },
+  "description": "Free Remotion kit: a Thai vertical stickman cartoon (2D characters in an inked three.js set) with free Edge TTS voices."
+}

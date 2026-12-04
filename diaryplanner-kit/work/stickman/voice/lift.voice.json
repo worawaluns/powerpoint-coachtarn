@@ -1,0 +1,40 @@
+{
+  "provider": "edge",
+  "lines": [
+    {
+      "id": "p1",
+      "speaker": "pon",
+      "at": 68,
+      "file": "voice/lift-edge/p1.mp3",
+      "duration": 2.088
+    },
+    {
+      "id": "m1",
+      "speaker": "min",
+      "at": 162,
+      "file": "voice/lift-edge/m1.mp3",
+      "duration": 3.648
+    },
+    {
+      "id": "p2",
+      "speaker": "pon",
+      "at": 280,
+      "file": "voice/lift-edge/p2.mp3",
+      "duration": 4.104
+    },
+    {
+      "id": "m2",
+      "speaker": "min",
+      "at": 484,
+      "file": "voice/lift-edge/m2.mp3",
+      "duration": 2.64
+    },
+    {
+      "id": "p3",
+      "speaker": "pon",
+      "at": 590,
+      "file": "voice/lift-edge/p3.mp3",
+      "duration": 2.328
+    }
+  ]
+}
