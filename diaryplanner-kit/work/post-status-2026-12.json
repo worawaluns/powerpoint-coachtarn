@@ -123,13 +123,13 @@
  },
  "4": {
   "fb": {
-   "state": "scheduled",
+   "state": "posted",
    "at": "2026-12-04T20:00:00+07:00",
    "video_id": "1874075183724697",
    "post_id": "197337890133099_122297605430175179",
    "permalink": "https://www.facebook.com/reel/1874075183724697/",
    "format": "video (reel) v19",
-   "comments": 0,
+   "comments": 3,
    "note": "extras has no comments field, nothing to comment"
   },
   "ig": {
