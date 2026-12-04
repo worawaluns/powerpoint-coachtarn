@@ -133,9 +133,12 @@
    "note": "extras has no comments field, nothing to comment"
   },
   "ig": {
-   "state": "pending_send_later",
-   "video_url": "https://diaryplanners.com/plan/feed/2026-12-04/clip.mp4",
-   "feed_commit": "e9edd8d2ae346c725a43f5113aa401609ef9b58c"
+   "state": "posted",
+   "media_id": "18131590597906153",
+   "url": "https://www.instagram.com/reel/Dghw2_mOeJ6/",
+   "at": "2026-12-04T20:01:00+07:00",
+   "comments": 2,
+   "note": "first automatic Reels after /plan/feed fix"
   },
   "tiktok": {
    "state": "waiting_ice",
