@@ -13,7 +13,7 @@ body{margin:0;width:1600px;height:2000px;position:relative;overflow:hidden;font-
 .collab{top:38px;right:44px;display:flex;align-items:center;gap:18px;color:#fff;font:700 38px LS;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .ttl{left:770px;top:150px;width:560px;text-align:center;line-height:.86}
 .ttl div{white-space:nowrap;${gold}}
-.cap{font-family:Pin;font-size:150px;letter-spacing:-26px;vertical-align:-6px;margin-right:0}
+.cap{font-family:Pin;font-size:150px;letter-spacing:-26px;vertical-align:-6px;margin-right:22px}
 .sm{font-family:Cin;font-size:90px;letter-spacing:-6px}
 .dl{top:606px;left:0;width:1600px;text-align:center;color:#fff;font:800 58px LS;letter-spacing:.5px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
 .dl b{color:#FFE08A}
