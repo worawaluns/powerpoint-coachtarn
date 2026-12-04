@@ -105,5 +105,27 @@
    "source": "diary-planner content/pinpin-coming-soon 93b10ed image (8 Dec), 38b9e00 caption F",
    "note": "Ice 3 Dec: moved from 6 Dec; extra post besides 21:00"
   }
+ },
+ "4": {
+  "fb": {
+   "state": "scheduled",
+   "at": "2026-12-04T20:00:00+07:00",
+   "video_id": "1874075183724697",
+   "post_id": "197337890133099_122297605430175179",
+   "permalink": "https://www.facebook.com/reel/1874075183724697/",
+   "format": "video (reel) v19",
+   "comments": 0,
+   "note": "extras has no comments field, nothing to comment"
+  },
+  "ig": {
+   "state": "pending_send_later",
+   "video_url": "https://diaryplanners.com/plan/feed/2026-12-04/clip.mp4",
+   "feed_commit": "e9edd8d2ae346c725a43f5113aa401609ef9b58c"
+  },
+  "tiktok": {
+   "state": "waiting_ice",
+   "note": "Claude in Chrome prompt sent (TikTok + Lemon8)"
+  },
+  "updated": "2026-12-04T08:10:00+07:00"
  }
 }
