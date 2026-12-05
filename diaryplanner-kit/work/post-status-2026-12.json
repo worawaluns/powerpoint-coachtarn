@@ -93,15 +93,16 @@
  "5": {
   "pinpin": {
    "fb": {
-    "state": "scheduled",
+    "state": "posted",
     "at": "2026-12-05T10:10:00+07:00",
     "post_id": "197337890133099_122297558204175179",
     "url": "https://www.facebook.com/122296728110175179/posts/122297558204175179"
    },
    "ig": {
-    "state": "send_later",
-    "trigger": "trig_01Tdq6moMi3s8FersYtT1ygg",
-    "at": "2026-12-05T10:10:00+07:00"
+    "state": "posted",
+    "url": "https://www.instagram.com/p/DgjSGqUjIKQ/",
+    "at": "2026-12-05T10:11:00+07:00",
+    "note": "publish returned 2207051 but post is live (checked /media)"
    },
    "source": "diary-planner content/pinpin-coming-soon 93b10ed image (8 Dec), 38b9e00 caption F",
    "note": "Ice 4 Dec: clip 10:00 + image 10:10 (moved from 10:00)",
@@ -134,7 +135,7 @@
    "at": "2026-12-05T21:00:00+07:00",
    "image_url": "https://diaryplanners.com/plan/feed/2026-12-05/1.jpg"
   },
-  "updated": "2026-12-05T10:05:00+07:00"
+  "updated": "2026-12-05T10:15:00+07:00"
  },
  "4": {
   "fb": {
