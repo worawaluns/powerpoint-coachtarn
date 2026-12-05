@@ -123,19 +123,29 @@
    }
   },
   "fb": {
-   "state": "scheduled",
+   "state": "posted",
    "post_id": "197337890133099_122297745266175179",
    "at": "2026-12-05T21:00:00+07:00",
    "url": "https://www.facebook.com/122296728110175179/posts/122297745266175179",
    "photo_id": "122297745236175179",
-   "post": "decembertheory"
+   "post": "decembertheory",
+   "comments": [
+    "122297745266175179_2036816100244548",
+    "122297745266175179_1493561889585209"
+   ]
   },
   "ig": {
-   "state": "pending_send_later",
-   "at": "2026-12-05T21:00:00+07:00",
-   "image_url": "https://diaryplanners.com/plan/feed/2026-12-05/1.jpg"
+   "state": "posted",
+   "media_id": "17929977705204569",
+   "url": "https://www.instagram.com/p/DgkciaPjIOa/",
+   "at": "2026-12-05T21:01:00+07:00",
+   "comments": [
+    "18080696519580996",
+    "18425264302095798"
+   ],
+   "note": "publish returned 2207051 but post is live (checked /media)"
   },
-  "updated": "2026-12-05T10:15:00+07:00"
+  "updated": "2026-12-05T21:03:00+07:00"
  },
  "4": {
   "fb": {
