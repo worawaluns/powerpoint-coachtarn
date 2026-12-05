@@ -27,7 +27,7 @@ else:
     for i, p in enumerate(imgs, 1):
         Image.open(p).convert('RGB').save(f'{out_dir}/{i}.jpg', quality=92); media.append(f'{base}/{i}.jpg')
     kind = 'photo'
-cm = entry.get('comments', [])
+cm = [c if isinstance(c, dict) else {'text': c, 'type': 'link' if 'http' in c else 'text'} for c in entry.get('comments', [])]
 first = next((c['text'] for c in cm if c.get('type') != 'link'), '')
 rest = [c['text'] for c in cm if c.get('type') != 'link' and c['text'] != first]
 cap = entry.get('ig_caption') or entry.get('caption', '')
