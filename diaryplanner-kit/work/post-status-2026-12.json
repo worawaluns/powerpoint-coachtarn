@@ -52,12 +52,14 @@
    "url": "https://www.facebook.com/197337890133099_122297218172175179",
    "format": "single image (feed post + attached_media)"
   },
-  "updated": "2026-12-06T10:25:00+07:00",
+  "updated": "2026-12-06T20:05:00+07:00",
   "ig": {
-   "state": "send_later",
-   "trigger": "trig_011iNeAbuENx8bsWWJn6QSpW",
-   "at": "2026-12-06T20:00:00+07:00",
-   "feed": "https://diaryplanners.com/plan/feed/2026-12-06/ (7 jpg)"
+   "state": "posted",
+   "media_id": "18156224656503610",
+   "url": "https://www.instagram.com/p/Dgm6nPPnXs6/",
+   "at": "2026-12-06T20:02:41+07:00",
+   "comments": 4,
+   "note": "publish returned 2207051 but live once (checked /media)"
   }
  },
  "2": {
