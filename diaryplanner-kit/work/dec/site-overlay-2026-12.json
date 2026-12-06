@@ -1,14 +1,14 @@
 {
  "VIDEOS": {
-  "8c": "../holly-jolly-v2.mp4",
+  "8c": "../holly-jolly-v2.mp4?v=20261206",
   "5c": "../feed/2026-12-05/pinpin-clip.mp4"
  },
  "POSTERS": {
-  "8c": "../posters/holly-jolly-v2.jpg",
+  "8c": "../posters/holly-jolly-v2.jpg?v=20261206",
   "5c": "../feed/2026-12-05/pinpin-clip-cover.jpg"
  },
  "CLIPCOVERS": {
-  "8c": "../posters/holly-jolly-v2.jpg",
+  "8c": "../posters/holly-jolly-v2.jpg?v=20261206",
   "5c": "../feed/2026-12-05/pinpin-clip-cover.jpg"
  },
  "IMAGES": {
@@ -16,7 +16,7 @@
    "post-images/2026-12/day05b-1.png"
   ],
   "8b": [
-   "post-images/2026-12/day08b-2.jpg"
+   "post-images/2026-12/day08b-2.jpg?v=20261206"
   ]
  },
  "META": {
