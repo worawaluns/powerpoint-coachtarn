@@ -183,15 +183,17 @@
    "fb_video": {
     "state": "scheduled",
     "at": "2026-12-08T10:00:00+07:00",
-    "video_id": "1626969358692807",
-    "post_id": "197337890133099_122297622458175179",
-    "url": "https://www.facebook.com/reel/1626969358692807/"
+    "video_id": "1684103876771124",
+    "post_id": "197337890133099_122297945852175179",
+    "url": "https://www.facebook.com/reel/1684103876771124/",
+    "note": "replaced 6 Dec with garland clip (main f7e2667); old 1626969358692807 deleted"
    },
    "fb_image": {
     "state": "scheduled",
     "at": "2026-12-08T10:10:00+07:00",
-    "post_id": "197337890133099_122297622518175179",
-    "url": "https://www.facebook.com/122296728110175179/posts/122297622518175179"
+    "post_id": "197337890133099_122297947556175179",
+    "url": "https://www.facebook.com/122296728110175179/posts/122297947556175179",
+    "note": "replaced 6 Dec with garland image day08b-2 (main 170e909); old post deleted"
    },
    "ig_clip": {
     "state": "send_later",
