@@ -52,7 +52,13 @@
    "url": "https://www.facebook.com/197337890133099_122297218172175179",
    "format": "single image (feed post + attached_media)"
   },
-  "updated": "2026-11-30T19:37:28.193593+07:00"
+  "updated": "2026-12-06T10:25:00+07:00",
+  "ig": {
+   "state": "send_later",
+   "trigger": "trig_011iNeAbuENx8bsWWJn6QSpW",
+   "at": "2026-12-06T20:00:00+07:00",
+   "feed": "https://diaryplanners.com/plan/feed/2026-12-06/ (7 jpg)"
+  }
  },
  "2": {
   "fb": {
@@ -201,5 +207,21 @@
    },
    "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7"
   }
+ },
+ "7": {
+  "fb": {
+   "state": "scheduled",
+   "video_id": "1686289283193144",
+   "at": "2026-12-07T08:00:00+07:00",
+   "url": "https://www.facebook.com/reel/1686289283193144/",
+   "file": "public/plan/v04.mp4"
+  },
+  "ig": {
+   "state": "send_later",
+   "trigger": "trig_01PmQLD81eM4REKaYZcGQVbN",
+   "at": "2026-12-07T08:00:00+07:00",
+   "video_url": "https://diaryplanners.com/plan/feed/2026-12-07/clip.mp4"
+  },
+  "updated": "2026-12-06T10:25:00+07:00"
  }
 }
