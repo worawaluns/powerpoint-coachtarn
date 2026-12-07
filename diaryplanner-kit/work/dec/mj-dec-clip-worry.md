@@ -41,11 +41,11 @@
 Diary Planner ทุกความตั้งใจ คือเส้นทางของคุณ
 
 [ภาพ 1 ฉาก ริมหน้าต่างคืนฝนตก]
-A window seat at night during rain, raindrops on the glass, a dim warm lamp, a cushion and a closed notebook, dusty blue night outside, the lower middle left empty for a character to sit, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --style raw --stylize 100
+A window seat at night during rain, raindrops on the glass, a dim warm lamp, a cushion and a closed notebook, dusty blue night outside, the lower middle left empty for a character to sit, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --stylize 100
 
 [ภาพ 2 ฉาก ริมหน้าต่างเช้าหลังฝน]
-The same window seat on a fresh sunny morning after rain, soft sunlight, a few drops left on the glass, sage green plants on the sill, the lower middle left empty for a character, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --style raw --stylize 100
+The same window seat on a fresh sunny morning after rain, soft sunlight, a few drops left on the glass, sage green plants on the sill, the lower middle left empty for a character, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --stylize 100
 
 [ภาพ 3 ฉาก สมุดมุมบนลงโต๊ะ]
-Straight top-down view of an open lined notebook lying flat on a warm wooden desk, both pages blank and filling most of the frame, a pencil at the edge, no writing on the pages, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --style raw --stylize 100
+Straight top-down view of an open lined notebook lying flat on a warm wooden desk, both pages blank and filling most of the frame, a pencil at the edge, no writing on the pages, warm palette with accents of sage green, dusty blue and terracotta, not all yellow, crayon and colored pencil, soft waxy texture, thin warm orange-brown outline, flat pastel colors, children's book illustration, no text --ar 9:16 --stylize 100
 ```

@@ -184,12 +184,9 @@
  "8": {
   "holly": {
    "fb_video": {
-    "state": "scheduled",
-    "at": "2026-12-08T10:00:00+07:00",
-    "video_id": "1684103876771124",
-    "post_id": "197337890133099_122297945852175179",
-    "url": "https://www.facebook.com/reel/1684103876771124/",
-    "note": "replaced 6 Dec with garland clip (main f7e2667); old 1626969358692807 deleted"
+    "state": "scheduled_by_timeline_chat",
+    "video_id": "1137824262499538",
+    "note": "Timeline chat re-set the reel in Business Suite 6 Dec (Ice). Claude reel 1684103876771124 was removed by them. Image 10:10 is Claude post 122297947556175179 (only one scheduled)."
    },
    "fb_image": {
     "state": "scheduled",
