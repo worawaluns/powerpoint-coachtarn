@@ -208,16 +208,19 @@
  "8": {
   "holly": {
    "fb_video": {
-    "state": "scheduled_by_timeline_chat",
-    "video_id": "1137824262499538",
-    "note": "Timeline chat re-set the reel in Business Suite 6 Dec (Ice). Claude reel 1684103876771124 was removed by them. Image 10:10 is Claude post 122297947556175179 (only one scheduled)."
+    "state": "scheduled",
+    "video_id": "2369993343785042",
+    "post_id": "197337890133099_122298132146175179",
+    "at": "2026-12-08T10:00:00+07:00",
+    "url": "https://www.facebook.com/reel/2369993343785042/",
+    "file": "public/plan/feed/2026-12-08/holly-clip.mp4 (f89066d snow)"
    },
    "fb_image": {
     "state": "scheduled",
+    "post_id": "197337890133099_122298132074175179",
     "at": "2026-12-08T10:10:00+07:00",
-    "post_id": "197337890133099_122297947556175179",
-    "url": "https://www.facebook.com/122296728110175179/posts/122297947556175179",
-    "note": "replaced 6 Dec with garland image day08b-2 (main 170e909); old post deleted"
+    "url": "https://www.facebook.com/197337890133099_122298132074175179",
+    "file": "day08b-2.jpg (f89066d snow)"
    },
    "ig_clip": {
     "state": "send_later",
@@ -231,7 +234,8 @@
     "image_url": "https://diaryplanners.com/plan/feed/2026-12-08/holly-1.jpg",
     "note": "Ice OK'd 4:5 via Timeline chat"
    },
-   "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7"
+   "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7",
+   "note": "7 Dec: Ice OK snow version; Claude re-set both via API, deleted old 1137824262499538 and 197337890133099_122297947556175179"
   },
   "fb_b": {
    "state": "scheduled",
