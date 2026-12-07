@@ -215,18 +215,18 @@
  },
  "7": {
   "fb": {
-   "state": "scheduled",
+   "state": "posted",
    "video_id": "1686289283193144",
    "at": "2026-12-07T08:00:00+07:00",
    "url": "https://www.facebook.com/reel/1686289283193144/",
    "file": "public/plan/v04.mp4"
   },
   "ig": {
-   "state": "send_later",
-   "trigger": "trig_01PmQLD81eM4REKaYZcGQVbN",
-   "at": "2026-12-07T08:00:00+07:00",
-   "video_url": "https://diaryplanners.com/plan/feed/2026-12-07/clip.mp4"
+   "state": "posted",
+   "media_id": "17999015778108127",
+   "url": "https://www.instagram.com/reel/DgoM3kupu4o/",
+   "at": "2026-12-07T08:01:42+07:00"
   },
-  "updated": "2026-12-06T10:25:00+07:00"
+  "updated": "2026-12-07T08:03:00+07:00"
  }
 }
