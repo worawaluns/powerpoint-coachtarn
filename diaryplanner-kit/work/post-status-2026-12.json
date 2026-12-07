@@ -154,7 +154,31 @@
    ],
    "note": "publish returned 2207051 but post is live (checked /media)"
   },
-  "updated": "2026-12-05T21:03:00+07:00"
+  "updated": "2026-12-05T21:03:00+07:00",
+  "fb_b": {
+   "state": "posted",
+   "at": "2026-12-05T10:10:00+07:00",
+   "post_id": "197337890133099_122297558204175179",
+   "url": "https://www.facebook.com/122296728110175179/posts/122297558204175179"
+  },
+  "ig_b": {
+   "state": "posted",
+   "at": "2026-12-05T10:11:00+07:00",
+   "media_id": "18509715118099600",
+   "url": "https://www.instagram.com/p/DgjSGqUjIKQ/"
+  },
+  "fb_c": {
+   "state": "posted",
+   "at": "2026-12-05T10:00:00+07:00",
+   "post_id": "3737868053037898",
+   "url": "https://www.facebook.com/reel/3737868053037898/"
+  },
+  "ig_c": {
+   "state": "posted",
+   "at": "2026-12-05T10:01:22+07:00",
+   "media_id": "18182733193450448",
+   "url": "https://www.instagram.com/reel/DgjQ7zcOX5Q/"
+  }
  },
  "4": {
   "fb": {
@@ -208,6 +232,18 @@
     "note": "Ice OK'd 4:5 via Timeline chat"
    },
    "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7"
+  },
+  "fb_b": {
+   "state": "scheduled",
+   "at": "2026-12-08T10:10:00+07:00",
+   "post_id": "197337890133099_122297947556175179",
+   "url": "https://www.facebook.com/122296728110175179/posts/122297947556175179"
+  },
+  "fb_c": {
+   "state": "scheduled",
+   "at": "2026-12-08T10:00:00+07:00",
+   "post_id": "",
+   "url": ""
   }
  },
  "7": {

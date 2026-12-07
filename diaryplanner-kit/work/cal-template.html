@@ -662,6 +662,21 @@ body.empty-month .prog,body.empty-month .controls,body.empty-month #view{display
   .sp-d .scnt{bottom:3px;left:2px;min-width:13px;height:13px;line-height:13px;font-size:9px;padding:0 3px}
   .stile .sfb svg{width:55%}
 }
+
+/* posted status: compact line + thumbnail badge (7 Dec) */
+.thw{position:relative;display:block;width:100%}
+.lrow .post .thw{width:auto;flex:none}
+.tbg{position:absolute;left:4px;top:4px;z-index:2;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(17,20,24,.28);pointer-events:none}
+.tbg svg{width:13px;height:13px;stroke-width:2.8}
+.tbg.b-posted,.tbg.b-part{background:var(--ok)} .tbg.b-sched{background:var(--rev)} .tbg.b-failed{background:var(--warn)}
+.stile .tbg{left:auto;right:4px;width:18px;height:18px} .stile .tbg svg{width:12px;height:12px}
+.sp-d .s1 .tbg,.sp-d .s2 .tbg{left:auto;right:2px;top:2px;width:13px;height:13px;box-shadow:0 0 0 1.5px #fff} .sp-d .s1 .tbg svg,.sp-d .s2 .tbg svg{width:9px;height:9px}
+.pst{display:inline-flex;align-items:center;gap:2px;min-width:0;white-space:nowrap;overflow:hidden}
+.pch{display:inline-flex;flex:none;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center}
+.pch svg{width:10px;height:10px}
+.pch.c-posted{background:var(--ok);color:#fff} .pch.c-sched{background:var(--rev-soft);color:var(--rev)} .pch.c-failed{background:var(--warn);color:#fff}
+.ptx{margin-left:3px;overflow:hidden;text-overflow:ellipsis;color:var(--ok-ink)} .p-sched .ptx{color:var(--rev)} .p-failed .ptx{color:var(--warn)}
+@media (max-width:640px){.post .ptx{display:none}}
 </style>
 </head>
 <body><style>html{scroll-padding-top:56px}.apptabs{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCF;font-family:"IBM Plex Sans Thai",system-ui,sans-serif}.apptabs ul{list-style:none;margin:0 auto;max-width:1180px;display:flex;gap:4px;padding:0 16px}.apptabs li{flex:1 1 0}.apptabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;font-size:15px;font-weight:500;color:#7A6656;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.apptabs a:hover{color:#3A2418}.apptabs a[aria-current="page"]{color:#3A2418;font-weight:600;border-bottom-color:#C9772F}@media (min-width:640px){.apptabs li{flex:none}}</style>
@@ -844,6 +859,14 @@ function spPill(ch,s,mode){const cls=`sp s-${s.st}`;
 function psChips(d){return ["fb","ig"].map(ch=>{const s=chState(d,ch);return s?spPill(ch,s,"hd"):""}).join("")}
 function spRow(d,mode,cls){const h=["fb","ig"].map(ch=>{const s=chState(d,ch);return s?spPill(ch,s,mode):""}).join("");return h?`<span class="${cls||"sps"}">${h}</span>`:""}
 function spAria(d){const t=["fb","ig"].map(ch=>{const s=chState(d,ch);return s?spText(ch,s):""}).filter(Boolean);return t.length?" "+t.join(" "):""}
+function psSum(d){const a=["fb","ig"].map(ch=>[ch,chState(d,ch)]).filter(x=>x[1]);if(!a.length)return null;
+ const st=a.some(x=>x[1].st==="failed")?"failed":a.every(x=>x[1].st==="posted")?"posted":a.some(x=>x[1].st==="posted")?"part":"sched";
+ const nx=a.map(x=>x[1]).find(c=>c.st==="sched"&&c.at);return {st,a,at:nx?nx.at:null}}
+function psWord(s){return s.st==="posted"?"โพสต์แล้ว":s.st==="failed"?"ไม่สำเร็จ":s.st==="part"?"โพสต์บางช่อง":(s.at?"ตั้ง "+s.at.hm:"ตั้งเวลาแล้ว")}
+function psLine(d){const s=psSum(d);if(!s)return "";
+ return `<span class="pst p-${s.st}">${s.a.map(([ch,c])=>`<span class="pch c-${c.st}" title="${esc(spText(ch,c))}">${ic(CH[ch].ico)}</span>`).join("")}<span class="ptx">${esc(psWord(s))}</span></span>`}
+function thumbBadge(d){const s=psSum(d);if(!s)return "";
+ return `<span class="tbg b-${s.st}" aria-hidden="true">${ic(s.st==="failed"?"alert":s.st==="sched"?"clock":"check")}</span>`}
 function thaiWhen(a){return a?`${DAYFULL[a.w]} ${a.d} ${MONTHS[a.m]} ${a.y} เวลา ${a.hm} น.`:""}
 function postStatusHTML(d){
  const rows=["fb","ig"].map(ch=>{const s=chState(d,ch),c=CH[ch];
@@ -868,17 +891,17 @@ function renderFeed(){
 function postBtn(p){
  if(p[1]==="none")return `<span class="empty-day">ว่าง</span>`;
  const src=coverSrc(p[0]);
- return `<button type="button" class="post t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} ${esc(p[3])}${spAria(p[0])}">${src?imgTag(src,"mth",""):""}<span class="f"><span class="lbl">${esc(FMTS[p[1]])}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span>${spRow(p[0],"cell")}</button>`}
+ return `<button type="button" class="post t-${p[1]}${hasPS(p[0])?" is-ps":""}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} ${esc(p[3])}${spAria(p[0])}">${src?`<span class="thw">${imgTag(src,"mth","")}${thumbBadge(p[0])}</span>`:""}<span class="f">${hasPS(p[0])?psLine(p[0]):`<span class="lbl">${esc(FMTS[p[1]])}</span>`}${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
 /* a day with 2+ posts: one compact row per post (time, type, short title) */
 function miniBtn(p){const m=M(p[0]);
- return `<button type="button" class="post mini t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} เวลา ${esc(m?m.time:"")} ${esc(FMTS[p[1]])} ${esc(p[3])}${spAria(p[0])}"><span class="f"><span class="tm">${esc(m?m.time:"")}</span><span class="lbl">${esc(FMTS[p[1]])}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
+ return `<button type="button" class="post mini t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} เวลา ${esc(m?m.time:"")} ${esc(FMTS[p[1]])} ${esc(p[3])}${spAria(p[0])}"><span class="f"><span class="tm">${esc(m?m.time:"")}</span>${hasPS(p[0])?psLine(p[0]):`<span class="lbl">${esc(FMTS[p[1]])}</span>`}${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
 /* trial layouts for a day with 2+ posts, picked by ?split=a|b|c|d (no param keeps the text rows) */
 /* layout for a day with 2+ posts: d (photo stack) by default; ?split=a|b|c to try the others, ?split=none for the old text rows */
 const SPLIT=(()=>{try{const v=new URLSearchParams(location.search).get("split");return v==="none"?"":/^[abcd]$/.test(v||"")?v:"d"}catch(e){return "d"}})();
 function tileSrc(k){return coverSrc(k)||(typeof CLIPCOVERS!=="undefined"&&CLIPCOVERS[String(k)])||""}
 function splitTile(p,i,lay,more){const k=p[0],m=M(k),src=tileSrc(k),s=fb(k).status,tm=m?m.time:"";
  const dot=s?`<span class="sdot ${s==="ok"?"ok":s==="change"?"change":"revised"}" aria-hidden="true"></span>`:"";
- return `<button type="button" class="stile s${i} t-${p[1]}${src?"":" noimg"}${match(p)?"":" dim"}" data-d="${k}" aria-label="${dayOf(k)} ${MFULL} เวลา ${esc(tm)} ${esc(FMTS[p[1]])} ${esc(p[3])} สถานะ ${statusText(k)}${spAria(k)}">${src?imgTag(src,"",""):`<span class="sfb">${fmtIcon(p[1])}</span>`}${dot}${tm?`<span class="stm">${esc(tm)}</span>`:""}${more?`<span class="smore" aria-hidden="true">+${more}</span>`:""}</button>`}
+ return `<button type="button" class="stile s${i} t-${p[1]}${src?"":" noimg"}${match(p)?"":" dim"}" data-d="${k}" aria-label="${dayOf(k)} ${MFULL} เวลา ${esc(tm)} ${esc(FMTS[p[1]])} ${esc(p[3])} สถานะ ${statusText(k)}${spAria(k)}">${src?imgTag(src,"",""):`<span class="sfb">${fmtIcon(p[1])}</span>`}${hasPS(k)?thumbBadge(k):dot}${tm?`<span class="stm">${esc(tm)}</span>`:""}${more?`<span class="smore" aria-hidden="true">+${more}</span>`:""}</button>`}
 function splitCell(ps){let lay=SPLIT;if(lay==="c"&&ps.length!==2)lay="a";
  /* d: the first post fills the frame, posts 2 and 3 are small cards stacked in the corner; the top card counts the rest */
  const more=lay==="d"&&ps.length>3?ps.length-3:0;
@@ -897,7 +920,7 @@ function renderMonth(){
 function weekPost(p){
  if(p[1]==="none")return `<span class="empty-day" style="padding-top:5px">ว่าง</span>`;
  const src=coverSrc(p[0]);
- return `<button type="button" class="post t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}">${src?imgTag(src,"mth",""):""}<span class="tx"><span class="f"><span class="lbl">${esc(fmtLabel(p))}  ${esc(M(p[0])?M(p[0]).time:"")}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span>${spRow(p[0],"cell")}</span></button>`}
+ return `<button type="button" class="post t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}">${src?`<span class="thw">${imgTag(src,"mth","")}${thumbBadge(p[0])}</span>`:""}<span class="tx"><span class="f"><span class="lbl">${esc(fmtLabel(p))}  ${esc(M(p[0])?M(p[0]).time:"")}</span>${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span>${hasPS(p[0])?`<span class="f">${psLine(p[0])}</span>`:""}</span></button>`}
 function renderWeek(){
  return `<div class="weeks">`+WEEKS.map((w,i)=>`<section class="week"><h3>สัปดาห์ ${i+1}: ${esc(w.name)}</h3><p class="idea">${esc(w.idea)}  (${w.start} ถึง ${w.end} ${MSH})</p>${
   P.slice(w.start-1,w.end).map(p=>{const ps=dayPosts(p[0]);return `<div class="lrow"><span class="d">${DAYN[dow(p[0])]} ${p[0]}</span>${ps.length>1?`<div class="lcol">${ps.map(weekPost).join("")}</div>`:weekPost(p)}</div>`}).join("")}</section>`).join("")+`</div>`;

@@ -265,11 +265,16 @@ PSF = 'post-status.json' if JAN else 'post-status-%s.json' % MONTH
 if os.path.exists(PSF):
     try:
         raw = json.load(open(PSF))
+        try:
+            _ovf = f'dec/site-overlay-{MONTH}.json'
+            _OVL_KEYS = list((json.load(open(_ovf)).get('META') or {}).keys()) if os.path.exists(_ovf) else []
+        except Exception:
+            _OVL_KEYS = []
         STATES = {'fb': ('scheduled', 'pending', 'posted', 'failed', 'none'), 'ig': ('scheduled', 'pending', 'posted', 'failed', 'none')}
         for k, v in (raw.items() if isinstance(raw, dict) else []):
             if not isinstance(v, dict) or not str(k).isdigit() or not 1 <= int(k) <= 31: continue
             # the day's primary post reads fb/ig; its extra post "<d>b" reads fb_extra/ig_extra (or fb_b/ig_b)
-            for key in [str(int(k))] + [x for x in META if re.fullmatch(str(int(k)) + '[b-z]', x)]:
+            for key in [str(int(k))] + sorted({x for x in list(META) + _OVL_KEYS if re.fullmatch(str(int(k)) + '[b-z]', x)}):
                 sfx = key[len(str(int(k))):]
                 day = {}
                 for ch, idk in (('fb', 'post_id'), ('ig', 'media_id')):
