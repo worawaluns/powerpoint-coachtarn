@@ -681,7 +681,35 @@ body.empty-month .prog,body.empty-month .controls,body.empty-month #view{display
 </head>
 <body><style>html{scroll-padding-top:56px}.apptabs{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCF;font-family:"IBM Plex Sans Thai",system-ui,sans-serif}.apptabs ul{list-style:none;margin:0 auto;max-width:1180px;display:flex;gap:4px;padding:0 16px}.apptabs li{flex:1 1 0}.apptabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;font-size:15px;font-weight:500;color:#7A6656;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}.apptabs a:hover{color:#3A2418}.apptabs a[aria-current="page"]{color:#3A2418;font-weight:600;border-bottom-color:#C9772F}@media (min-width:640px){.apptabs li{flex:none}}</style>
 <nav class="apptabs" aria-label="เลือกหน้า"><ul><li><a href="/plan/" aria-current="page">วางแผนคอนเทนต์</a></li><li><a href="/plan/stats/">สถิติลูกค้า</a></li></ul></nav>
-<style>.wrap{padding-block:8px 48px}@media(max-width:640px){.feed-head{display:none}.brandline{display:none}}</style>
+<style>.wrap{padding-block:8px 48px}@media(max-width:640px){.feed-head{display:none}.brandline{display:none}}
+/* review fixes 7 Dec */
+.tbg.b-posted,.tbg.b-part{background:#16181D}
+.pch.c-posted{background:#16181D;color:#fff}
+.pch.c-none{background:transparent;color:#A3A8AF;box-shadow:inset 0 0 0 1.2px #C9CDD2}
+.ptx{color:#16181D}
+.post .f .tm{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.cell.today{background:#FFFBEA;box-shadow:inset 0 0 0 2px #16181D}
+.cell.today .dn>span:first-child{color:#16181D;font-weight:800}
+.lg-ps{display:inline-flex;align-items:center;gap:5px}
+.lg-ps .tbg{position:static;width:10px;height:10px;box-shadow:none;display:inline-block;border-radius:50%}
+@media (max-width:640px){
+  .tbg{width:11px;height:11px;left:3px;top:3px;box-shadow:0 0 0 1.5px #fff}
+  .tbg svg{display:none}
+  .stile .tbg,.sp-d .s1 .tbg,.sp-d .s2 .tbg{width:9px;height:9px;right:2px;top:2px}
+  .stile .tbg svg{display:none}
+  .mcw{display:none}
+  .post .f .tm{font-size:9.5px}
+}
+
+@media (max-width:640px){
+  .post .pst .pch{display:none}
+  .post .pst::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#16181D;box-shadow:0 0 0 1.5px #fff}
+  .post .pst.p-sched::before{background:var(--rev)} .post .pst.p-failed::before{background:var(--warn)}
+  .post .f{flex-wrap:nowrap;min-width:0;overflow:hidden}
+}
+
+@media (max-width:640px){.thw .tbg{display:none}}
+</style>
 <div class="wrap">
   <div class="top">
     <div>
@@ -699,7 +727,7 @@ body.empty-month .prog,body.empty-month .controls,body.empty-month #view{display
       <button type="button" id="v-img" data-v="img" aria-pressed="false">ภาพที่ต้องเจน</button>
     </div></div>
     <div class="chips" role="group" aria-label="กรอง" id="filters"></div>
-    <div class="legend" id="legend"><span><i style="background:var(--d-car)"></i>อัลบั้ม</span><span><i style="background:var(--d-clip)"></i>วิดีโอ</span><span><i style="background:var(--d-img)"></i>ภาพเดียว</span><span><i style="background:var(--ok)"></i>อนุมัติ</span><span><i style="background:var(--chg)"></i>ขอแก้ไข</span><span><i style="background:var(--rev)"></i>แก้ไขแล้ว รอตรวจ</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #B9BEC5"></i>ยังไม่ตอบ</span></div>
+    <div class="legend" id="legend"><span><i style="background:var(--d-car)"></i>อัลบั้ม</span><span><i style="background:var(--d-clip)"></i>วิดีโอ</span><span><i style="background:var(--d-img)"></i>ภาพเดียว</span><span><i style="background:var(--ok)"></i>อนุมัติ</span><span><i style="background:var(--chg)"></i>ขอแก้ไข</span><span><i style="background:var(--rev)"></i>แก้ไขแล้ว รอตรวจ</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #B9BEC5"></i>ยังไม่ตอบ</span><span class="lg-ps"><b class="tbg b-posted"></b>โพสต์แล้ว</span><span class="lg-ps"><b class="tbg b-sched"></b>ตั้งเวลาแล้ว</span><span class="lg-ps"><b class="tbg b-failed"></b>ไม่สำเร็จ</span></div>
   </div>
   <div id="nomonth" class="nomonth" hidden><b>ยังไม่มีแผนคอนเทนต์ของเดือนนี้</b><span>เลือกเดือนอื่นจากเมนูด้านบน</span></div>
   <div id="view"></div>
@@ -877,7 +905,9 @@ function psSum(d){const a=["fb","ig"].map(ch=>[ch,chState(d,ch)]).filter(x=>x[1]
  const nx=a.map(x=>x[1]).find(c=>c.st==="sched"&&c.at);return {st,a,at:nx?nx.at:null}}
 function psWord(s){return s.st==="posted"?"โพสต์แล้ว":s.st==="failed"?"ไม่สำเร็จ":s.st==="part"?"โพสต์บางช่อง":(s.at?"ตั้ง "+s.at.hm:"ตั้งเวลาแล้ว")}
 function psLine(d){const s=psSum(d);if(!s)return "";
- return `<span class="pst p-${s.st}">${s.a.map(([ch,c])=>`<span class="pch c-${c.st}" title="${esc(spText(ch,c))}">${ic(CH[ch].ico)}</span>`).join("")}<span class="ptx">${esc(psWord(s))}</span></span>`}
+ const fail=s.a.filter(x=>x[1].st==="failed").map(x=>CH[x[0]].n).join("/");
+ const w=s.st==="failed"?fail+" ไม่สำเร็จ":psWord(s);
+ return `<span class="pst p-${s.st}">${["fb","ig"].map(ch=>{const c=chState(d,ch);return c?`<span class="pch c-${c.st}" title="${esc(spText(ch,c))}">${ic(CH[ch].ico)}</span>`:`<span class="pch c-none" title="${CH[ch].n} ยังไม่ได้ตั้ง">${ic(CH[ch].ico)}</span>`}).join("")}<span class="ptx">${esc(w)}</span></span>`}
 function thumbBadge(d){const s=psSum(d);if(!s)return "";
  return `<span class="tbg b-${s.st}" aria-hidden="true">${ic(s.st==="failed"?"alert":s.st==="sched"?"clock":"check")}</span>`}
 function thaiWhen(a){return a?`${DAYFULL[a.w]} ${a.d} ${MONTHS[a.m]} ${a.y} เวลา ${a.hm} น.`:""}
@@ -904,7 +934,7 @@ function renderFeed(){
 function postBtn(p){
  if(p[1]==="none")return `<span class="empty-day">ว่าง</span>`;
  const src=coverSrc(p[0]);
- return `<button type="button" class="post t-${p[1]}${hasPS(p[0])?" is-ps":""}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} ${esc(p[3])}${spAria(p[0])}">${src?`<span class="thw">${imgTag(src,"mth","")}${thumbBadge(p[0])}</span>`:""}<span class="f">${hasPS(p[0])?psLine(p[0]):`<span class="lbl">${esc(FMTS[p[1]])}</span>`}${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
+ return `<button type="button" class="post t-${p[1]}${hasPS(p[0])?" is-ps":""}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} ${esc(p[3])}${spAria(p[0])}">${src?`<span class="thw">${imgTag(src,"mth","")}${thumbBadge(p[0])}</span>`:""}<span class="f">${M(p[0])&&M(p[0]).time?`<span class="tm">${esc(M(p[0]).time)}</span>`:""}${hasPS(p[0])?psLine(p[0]):`<span class="lbl">${esc(FMTS[p[1]])}</span>`}${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
 /* a day with 2+ posts: one compact row per post (time, type, short title) */
 function miniBtn(p){const m=M(p[0]);
  return `<button type="button" class="post mini t-${p[1]}${match(p)?"":" dim"}" data-d="${p[0]}" aria-label="${dayOf(p[0])} ${MFULL} เวลา ${esc(m?m.time:"")} ${esc(FMTS[p[1]])} ${esc(p[3])}${spAria(p[0])}"><span class="f"><span class="tm">${esc(m?m.time:"")}</span>${hasPS(p[0])?psLine(p[0]):`<span class="lbl">${esc(FMTS[p[1]])}</span>`}${mark(p[0])}</span><span class="ttl">${esc(p[3])}</span></button>`}
@@ -921,12 +951,13 @@ function splitCell(ps){let lay=SPLIT;if(lay==="c"&&ps.length!==2)lay="a";
  const tiles=(lay==="d"?ps.slice(0,3):ps).map((p,i)=>splitTile(p,i,lay,i===1?more:0)).join("");
  return `<div class="spl"><div class="sfw"><div class="sfr sp-${lay}">${tiles}${lay==="c"?`<span class="sline" aria-hidden="true"></span>`:""}${lay==="d"?`<span class="scnt" aria-hidden="true">${ps.length}</span>`:""}</div></div><div class="multi sdesk">${ps.map(miniBtn).join("")}</div></div>`}
 function cellPosts(d){const ps=dayPosts(d);return ps.length>1?(SPLIT?splitCell(ps):`<div class="multi">${ps.map(miniBtn).join("")}</div>`):postBtn(P[d-1])}
+function isTodayD(d){try{const t=bkk(new Date().toISOString());return !!t&&t.d===d&&t.m===MIDX&&t.y===YEAR}catch(e){return false}}
 function renderMonth(){
  let h=`<div class="month"><div class="mhead">${["จ","อ","พ","พฤ","ศ","ส","อา"].map(x=>`<div>${x}</div>`).join("")}</div><div class="mgrid">`;
  const lead=(dow(1)+6)%7; for(let k=0;k<lead;k++) h+=`<div class="cell out" aria-hidden="true"></div>`;
  for(let d=1;d<=P.length;d++){const p=P[d-1],w=wkOf(d);
   const n=dayPosts(d).length;
-  h+=`<div class="cell"><div class="dn"><span>${d}</span>${w.start===d||dow(d)===1?`<span class="wkband">${esc(w.name)}</span>`:""}${n>1?`<span class="mcnt">${n} โพสต์</span>`:""}</div>${cellPosts(d)}</div>`;}
+  h+=`<div class="cell${isTodayD(d)?" today":""}"><div class="dn"><span>${d}</span>${w.start===d||dow(d)===1?`<span class="wkband">${esc(w.name)}</span>`:""}${n>1?`<span class="mcnt">${n}<span class="mcw"> โพสต์</span></span>`:""}</div>${cellPosts(d)}</div>`;}
  const tail=(7-((lead+P.length)%7))%7; for(let k=0;k<tail;k++) h+=`<div class="cell out" aria-hidden="true"></div>`;
  return h+`</div></div>`;
 }
