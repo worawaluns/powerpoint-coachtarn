@@ -26,3 +26,20 @@
 
 ## กฎตัวหนังสือของเพจ
 ไม่มีลูกศร ขีดยาว จุดกลาง ไม่ใช้คำ ต้อง/ไม่ต้อง ราคาและจำนวนชิ้นตรงกับเว็บเท่านั้น ห้ามแก้เทมเพลต Canva DAHbuwFMP70 และ DAHcZlQX-Q4
+
+## ฟอนต์และการปรับสไตล์ (ฉบับแดง ทำด้วยโค้ด ภาพ 1600x2000)
+| ส่วน | ฟอนต์ | ขนาด / ปรับ |
+|---|---|---|
+| ตัวแรก M และ P ของ Merry Planning | Fortalesia (ไฟล์ fortalesia.otf, ชื่อในไฟล์ "Fortalesia Plain PERSONAL USE") | 150px, letter-spacing -26px, ขยับลง 6px, เว้นขวา 22px |
+| ตัวที่เหลือ ERRY / LANNING | Felix Titling (diaryplanner-kit/fonts/FelixTitling.ttf) | 90px, letter-spacing -6px, line-height 0.86, บรรทัดที่ 2 ขยับขึ้น 22px |
+| สีหัวทอง | ไล่เฉดแนวตั้ง #fff3b8 (0%) ไป #EDCE6A (38%) ไป #d9b24a (100%) ตัดตามตัวอักษร (background-clip:text) | เงา 2 ชั้น: drop-shadow(0 1.8px 19.8px rgba(0,0,0,.25)) และ drop-shadow(0 2px 0 rgba(90,20,10,.35)) |
+| ข้อความ "ราคานี้ จำกัด 100 สิทธิ์แรก เท่านั้น" | LINE Seed Sans TH ExtraBold | 58px ตัวขาว คำเน้นสี #FFE08A เงา drop-shadow(0 3px 10px rgba(0,0,0,.45)) |
+| Diary Planner x Pinpin Crayon | LINE Seed Sans TH Bold | 38px ตัวขาว เงา 0 2px 8px rgba(0,0,0,.35) รูปโปรไฟล์วงกลม 74px |
+| ชื่อการ์ด / จำนวนชิ้น | LINE Seed Sans TH Bold 39px / Regular 37px | ตัวขาว เงา 0 2px 6px rgba(0,0,0,.55) |
+| สติกเกอร์เรืองแสง | | drop-shadow(0 0 10px rgba(255,226,140,.95)) และ drop-shadow(0 0 28px rgba(255,205,90,.75)) |
+| การ์ดแพลนเนอร์กลาง | | มุมมน 52px เงา 0 24px 40px rgba(40,0,0,.55) |
+ป้ายราคา "ลดเหลือ 279.-" และพื้นม่านแดงอยู่ในภาพพื้นหลัง bg.webp ที่ทำไว้ก่อน
+
+ฉบับเขียว: หัว 12.12 Merry Planning ป้ายราคา และพื้นต้นคริสต์มาส มาจากภาพพื้นที่ทำใน Canva (layer 103.jpg) โค้ดวางเพิ่มแค่ภาพแพลนเนอร์ สติกเกอร์ ป้ายฟรี และแถวการ์ด ชื่อการ์ดใช้ LINE Seed Sans TH Bold 25px / Regular 23px (ภาพ 960x1200) ตัวขาวเงาดำโปร่ง 110/255 เลื่อน 1px 2px
+
+ข้อควรระวัง: Fortalesia ที่ใช้เป็นไฟล์ PERSONAL USE ถ้าเอาไปยิงแอดหรือใช้เชิงพาณิชย์ ควรซื้อไลเซนส์เชิงพาณิชย์ก่อน หรือใช้ Felix Titling ตัวใหญ่แทนตัวแรก
