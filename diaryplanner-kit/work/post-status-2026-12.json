@@ -208,7 +208,7 @@
  "8": {
   "holly": {
    "fb_video": {
-    "state": "scheduled",
+    "state": "posted",
     "video_id": "2369993343785042",
     "post_id": "197337890133099_122298132146175179",
     "at": "2026-12-08T10:00:00+07:00",
@@ -216,23 +216,24 @@
     "file": "public/plan/feed/2026-12-08/holly-clip.mp4 (f89066d snow)"
    },
    "fb_image": {
-    "state": "scheduled",
+    "state": "posted",
     "post_id": "197337890133099_122298132074175179",
     "at": "2026-12-08T10:10:00+07:00",
     "url": "https://www.facebook.com/197337890133099_122298132074175179",
     "file": "day08b-2.jpg (f89066d snow)"
    },
    "ig_clip": {
-    "state": "send_later",
-    "trigger": "trig_01KLjvsWmyKLET4nCRYiAZrx",
-    "video_url": "https://diaryplanners.com/plan/feed/2026-12-08/holly-clip.mp4"
+    "state": "posted",
+    "media_id": "17981005758174568",
+    "url": "https://www.instagram.com/reel/Dgq_gQJvPe1/",
+    "at": "2026-12-08T10:02:56+07:00"
    },
    "ig_image": {
-    "state": "send_later",
-    "trigger": "trig_01DriBNhrrNjSFn7XFDjNjn5",
-    "at": "2026-12-08T10:10:00+07:00",
-    "image_url": "https://diaryplanners.com/plan/feed/2026-12-08/holly-1.jpg",
-    "note": "Ice OK'd 4:5 via Timeline chat"
+    "state": "posted",
+    "media_id": "18009156411002196",
+    "url": "https://www.instagram.com/p/DgrAc2rjGQC/",
+    "at": "2026-12-08T10:10:40+07:00",
+    "note": "publish returned 2207051 but post is live once"
    },
    "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7",
    "note": "7 Dec: Ice OK snow version; Claude re-set both via API, deleted old 1137824262499538 and 197337890133099_122297947556175179"
