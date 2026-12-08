@@ -213,27 +213,43 @@
     "post_id": "197337890133099_122298132146175179",
     "at": "2026-12-08T10:00:00+07:00",
     "url": "https://www.facebook.com/reel/2369993343785042/",
-    "file": "public/plan/feed/2026-12-08/holly-clip.mp4 (f89066d snow)"
+    "file": "public/plan/feed/2026-12-08/holly-clip.mp4 (f89066d snow)",
+    "comments": [
+     "122298132146175179_1822048092426197",
+     "122298132146175179_2133643893928239"
+    ]
    },
    "fb_image": {
     "state": "posted",
     "post_id": "197337890133099_122298132074175179",
     "at": "2026-12-08T10:10:00+07:00",
     "url": "https://www.facebook.com/197337890133099_122298132074175179",
-    "file": "day08b-2.jpg (f89066d snow)"
+    "file": "day08b-2.jpg (f89066d snow)",
+    "comments": [
+     "122298132074175179_947850138293264",
+     "122298132074175179_1823351312212387"
+    ]
    },
    "ig_clip": {
     "state": "posted",
     "media_id": "17981005758174568",
     "url": "https://www.instagram.com/reel/Dgq_gQJvPe1/",
-    "at": "2026-12-08T10:02:56+07:00"
+    "at": "2026-12-08T10:02:56+07:00",
+    "comments": [
+     "18119925200115813",
+     "18031546700866213"
+    ]
    },
    "ig_image": {
     "state": "posted",
     "media_id": "18009156411002196",
     "url": "https://www.instagram.com/p/DgrAc2rjGQC/",
     "at": "2026-12-08T10:10:40+07:00",
-    "note": "publish returned 2207051 but post is live once"
+    "note": "publish returned 2207051 but post is live once",
+    "comments": [
+     "18112515530260875",
+     "18224536480352720"
+    ]
    },
    "source": "Timeline chat (session_012FqkAD1RRZ9Bw72P4FrHZq) relaying Ice 4 Dec; captions META 8c/8b main 43ac3f7",
    "note": "7 Dec: Ice OK snow version; Claude re-set both via API, deleted old 1137824262499538 and 197337890133099_122297947556175179"
