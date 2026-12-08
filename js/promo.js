@@ -51,7 +51,7 @@
   // ตรวจโค้ดกับตาราง promo_codes — cb(โปร) ถ้าใช้ได้ cb(null, เหตุผล) ถ้าไม่ได้
   // RLS คืนมาแค่โค้ดที่ active อยู่ เลยไม่ต้องเช็ก active เองอีก
   function check(c, cb) {
-    fetch(API + '/rest/v1/promo_codes?select=code,discount_price,label,starts_at,ends_at&code=eq.' + encodeURIComponent(c), {
+    fetch(API + '/rest/v1/promo_codes?select=code,discount_price,label,starts_at,ends_at,display_ends_at&code=eq.' + encodeURIComponent(c), {
       headers: { apikey: ANON, Authorization: 'Bearer ' + ANON }
     })
       .then(function (r) { return r.json(); })
@@ -61,7 +61,8 @@
         var now = Date.now();
         if (now < Date.parse(p.starts_at)) return cb(null, 'โค้ดนี้ยังใช้ไม่ได้ในตอนนี้');
         if (now > Date.parse(p.ends_at))   return cb(null, 'โค้ดนี้หมดอายุแล้ว');
-        cb({ code: p.code, price: +p.discount_price, label: p.label, ends: p.ends_at, ref: ref });
+        // show = วันที่โชว์บนเว็บ ตั้งให้ก่อนวันหมดจริงได้ เผื่อรันขายต่อเงียบๆ อีกวัน (ไอซ์ 8 ธ.ค.)
+        cb({ code: p.code, price: +p.discount_price, label: p.label, ends: p.ends_at, show: p.display_ends_at || p.ends_at, ref: ref });
       })
       .catch(function () { cb(null, 'เช็กโค้ดไม่สำเร็จ ลองอีกครั้ง'); });
   }
@@ -123,7 +124,7 @@
     var d = document.createElement('div');
     d.className = 'ct-pstrip';
     d.innerHTML = TAG + '<p>ใส่โค้ด <b>' + p.code + '</b> ให้แล้ว ลดเพิ่มอีก <b>' + cut + '฿</b> ' +
-      (isChat(p) ? 'โอนแล้วรับโค้ดทางอีเมลทันที' : 'ถึง <b>' + endText(p.ends, false) + '</b>') + '</p>';
+      (isChat(p) ? 'โอนแล้วรับโค้ดทางอีเมลทันที' : 'ถึง <b>' + endText(p.show || p.ends, false) + '</b>') + '</p>';
     host.parentNode.insertBefore(d, host.nextSibling);
   }
 
@@ -208,7 +209,7 @@
           '<span class="ct-burst"></span>' +
         '</div>' +
         '<div class="ct-meta">' +
-          '<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>' + (isChat(p) ? 'โอนแล้วรับโค้ดทางอีเมล ปกติใน 1 นาที' : 'ใช้ได้ถึง <b>' + endText(p.ends, false) + '</b>'   /* ไอซ์ 14 พ.ย.: บนเว็บบอกแค่วัน ไม่บอกเวลา */) + '</div>' +
+          '<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>' + (isChat(p) ? 'โอนแล้วรับโค้ดทางอีเมล ปกติใน 1 นาที' : 'ใช้ได้ถึง <b>' + endText(p.show || p.ends, false) + '</b>'   /* ไอซ์ 14 พ.ย.: บนเว็บบอกแค่วัน ไม่บอกเวลา */) + '</div>' +
         '</div>' +
         '<button type="button" class="ct-go" id="ctPromoKeep">เก็บโค้ดไว้ใช้</button>' +
         '<p class="ct-fine">เก็บแล้วลดให้อัตโนมัติตอนสั่งซื้อ ไม่ต้องพิมพ์โค้ดเอง</p>' +

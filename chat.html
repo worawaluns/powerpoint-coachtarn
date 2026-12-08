@@ -2916,7 +2916,7 @@ html.got-code .sticky-bar{visibility:visible;transform:translateX(-50%) translat
 <div id="ct-top"></div>
 <script src="js/topbar.js?v=20261117a"></script>
 <!-- โค้ดส่วนลด: เปลี่ยนราคาทุกจุดที่มี data-p1 เฉพาะเครื่องที่กดลิงก์ /dd/ มา -->
-<script src="js/promo.js?v=20261115a"></script>
+<script src="js/promo.js?v=20261208a"></script>
 
 <!-- ตัดออกจากหน้าแชท: แถบประกาศที่ซ่อนอยู่ -->
 <!-- ③ HERO -->
@@ -3928,7 +3928,7 @@ function closeDrawer() {
   function urgency() {
     var p = window.CT_PROMO;
     if (!p || !p.ends) return null;
-    var end = Date.parse(p.ends), left = end - Date.now();
+    var end = Date.parse(p.show || p.ends), left = end - Date.now();
     if (!end || left <= 0) return null;
     var e = new Date(end);
     var days = Math.round((midnight(e) - midnight(new Date())) / 86400000);   /* นับวันปฏิทิน ไม่ใช่ชั่วโมงหาร 24 */
