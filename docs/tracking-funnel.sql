@@ -59,3 +59,31 @@ select
   round(100.0 * count(buy.visitor_id) / nullif(count(*), 0), 1)        as "โอนจริง (%)"
 from v left join buy on buy.visitor_id = v.visitor_id
 group by 1 order by 1;
+
+-- ④ เทียบก่อน/หลังสลับแท็บ (เลขบัญชีขึ้นก่อน QR) — รันหลังเก็บข้อมูล 3-5 วัน
+--    จุดตัด: 9 ธ.ค. 2569 21:14 น. เวลาไทย คือเวลาที่เวอร์ชันเลขบัญชีขึ้นแท็บแรกบนเว็บจริง
+--    หมายเหตุ: ช่วง "ก่อนเปลี่ยน" มีข้อมูลแค่ประมาณ 12 นาที (tracking เพิ่งเริ่มเก็บ 21:01 วันเดียวกัน)
+--    ตัวเลขฝั่งก่อนเปลี่ยนจึงน้อยเกินสรุป ใช้ดูทิศทางเท่านั้น
+with cut as (select timestamptz '2026-12-09 21:14+07' as t),
+ev as (
+  select e.visitor_id,
+         case when e.created_at < cut.t then 'ก่อนเปลี่ยน (เจอ QR ก่อน)' else 'หลังเปลี่ยน (เจอเลขบัญชีก่อน)' end as ช่วง,
+         e.name
+  from public.events e cross join cut
+  where e.host like '%coachtarnslide.com'
+),
+buy as (
+  select o.visitor_id,
+         case when o.created_at < cut.t then 'ก่อนเปลี่ยน (เจอ QR ก่อน)' else 'หลังเปลี่ยน (เจอเลขบัญชีก่อน)' end as ช่วง
+  from public.orders o cross join cut
+  where o.status = 'verified' and o.visitor_id is not null
+)
+select
+  ev.ช่วง                                                                             as "ช่วง",
+  count(distinct case when name = 'pay_view'     then visitor_id end)                 as "เปิดหน้าโอน (คน)",
+  count(distinct case when name = 'pay_tab_qr'   then visitor_id end)                 as "กดไปแท็บ QR (คน)",
+  count(distinct case when name = 'pay_tab_acct' then visitor_id end)                 as "กดไปแท็บเลขบัญชี (คน)",
+  (select count(distinct b.visitor_id) from buy b where b.ช่วง = ev.ช่วง)              as "โอนสำเร็จ (คน)",
+  round(100.0 * (select count(distinct b.visitor_id) from buy b where b.ช่วง = ev.ช่วง)
+        / nullif(count(distinct case when name = 'pay_view' then visitor_id end), 0), 1) as "เปิดหน้าโอนแล้วโอนจริง (%)"
+from ev group by ev.ช่วง order by 1;
