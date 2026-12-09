@@ -1470,8 +1470,8 @@ function ctQrFail(){
 
 function payTab(w){
   var on = w === 'qr';
-  // นับเฉพาะตอนย้ายจาก QR ไปเลขบัญชีจริงๆ กดซ้ำแท็บเดิมไม่นับ
-  if (!on && !document.getElementById('tabAcc').classList.contains('on') && window.ctTrack) ctTrack('pay_tab_acct');
+  // เลขบัญชีเป็นค่าเริ่ม นับเฉพาะตอนกดไปดู QR จริงๆ กดซ้ำแท็บเดิมไม่นับ
+  if (on && !document.getElementById('tabQr').classList.contains('on') && window.ctTrack) ctTrack('pay_tab_qr');
   document.getElementById('tabQr').classList.toggle('on', on);
   document.getElementById('tabAcc').classList.toggle('on', !on);
   document.getElementById('payQr').hidden = !on;
@@ -1818,18 +1818,18 @@ document.addEventListener('DOMContentLoaded', window.ctRenderPrice);
       </div>
     </div>
 
-    <!-- ② จ่ายเงิน: สแกน QR เป็นค่าเริ่ม เลขบัญชีเป็นทางเลือก -->
+    <!-- ② จ่ายเงิน: เลขบัญชีเป็นค่าเริ่ม (ลูกค้าอายุมากคุ้นกับคัดลอกเลขมากกว่า) QR เป็นทางเลือก -->
     <div class="card plain bnk bank-card" id="bankCard">
       <div class="paytab">
-        <button type="button" class="paytab-b on" id="tabQr" onclick="payTab('qr')">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 14h2M14 19h3M19 18v3"/></svg>
-          สแกน QR</button>
-        <button type="button" class="paytab-b" id="tabAcc" onclick="payTab('acc')">
+        <button type="button" class="paytab-b on" id="tabAcc" onclick="payTab('acc')">
           <svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 10v9M15 10v9"/><path d="M3 20h18"/></svg>
           เลขบัญชี</button>
+        <button type="button" class="paytab-b" id="tabQr" onclick="payTab('qr')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 14h2M14 19h3M19 18v3"/></svg>
+          สแกน QR</button>
       </div>
 
-      <div id="payQr">
+      <div id="payQr" hidden>
         <div class="qr-wrap">
           <div class="qr-badge"><img src="img/kbank-logo.webp" alt=""><span>พร้อมเพย์ · ธนาคารกสิกรไทย</span></div>
           <div class="qr-box"><canvas id="qrCanvas" width="504" height="504" aria-label="QR พร้อมเพย์สำหรับจ่ายเงิน"></canvas></div>
@@ -1843,7 +1843,7 @@ document.addEventListener('DOMContentLoaded', window.ctRenderPrice);
         </div>
       </div>
 
-      <div id="payAcc" hidden>
+      <div id="payAcc">
         <div class="bank-top"><img class="kbank" src="img/kbank-logo.webp" alt="KBANK" style="object-fit:contain;background:#fff"><span class="bank-bank">ธนาคารกสิกรไทย</span></div>
         <div class="bank-main">
           <div class="bank-name">บจก. ดับเบิ้ลคราฟ์</div>
