@@ -1470,6 +1470,8 @@ function ctQrFail(){
 
 function payTab(w){
   var on = w === 'qr';
+  // นับเฉพาะตอนย้ายจาก QR ไปเลขบัญชีจริงๆ กดซ้ำแท็บเดิมไม่นับ
+  if (!on && !document.getElementById('tabAcc').classList.contains('on') && window.ctTrack) ctTrack('pay_tab_acct');
   document.getElementById('tabQr').classList.toggle('on', on);
   document.getElementById('tabAcc').classList.toggle('on', !on);
   document.getElementById('payQr').hidden = !on;
@@ -1559,6 +1561,8 @@ document.addEventListener('DOMContentLoaded', window.ctRenderPrice);
   <!-- แถบบนแบบล็อก: โลโก้อย่างเดียว ไม่มีลิงก์ออกจากหน้าสั่งซื้อ (งาน 046) -->
   <div id="ct-top" data-on="order"></div>
   <script src="js/topbar.js?v=20261117a"></script>
+  <script src="js/track.js?v=20261209a"></script>
+  <script>if (window.ctTrack) ctTrack('pay_view');</script>
   <div class="progress-bar" id="progressBar"></div>
 
   
@@ -2249,6 +2253,7 @@ async function handleSubmit() {
         email,
         slip_url  : slipPath,
         status    : 'pending',
+        visitor_id: window.ctVid ? ctVid() : null,
         ref_source: new URLSearchParams(location.search).get('ref') ?? sessionStorage.getItem('ct_ref') ?? 'direct',
         use_case  : selectedUseCase,
         use_case_note: (document.getElementById('useCaseNote').value || '').trim() || null,
