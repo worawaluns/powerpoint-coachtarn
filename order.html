@@ -1346,16 +1346,20 @@ dialog.help-modal::backdrop{background:rgba(0,0,0,0.5);backdrop-filter:blur(4px)
   transition:background .18s,color .18s,border-color .18s}
 .paytab-b svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .paytab-b.on{background:#111;border-color:#111;color:#fff}
-.qr-wrap{padding:16px 20px 18px;text-align:center}
-.qr-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;margin-bottom:12px;
-  border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--text-mid);font-weight:600}
-.qr-badge img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff}
-.qr-box{display:inline-block;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.qr-wrap{padding:14px 20px 18px;text-align:center}
+/* การ์ด Thai QR Payment ให้หน้าตาเหมือนที่ลูกค้าเห็นในแอปธนาคาร — ไอซ์ 9 ธ.ค. */
+.tqr{width:100%;max-width:280px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.tqr-h{background:#0F3E68;padding:9px 0;display:flex;justify-content:center}
+.tqr-h img{height:26px;width:auto;display:block}
+.tqr-b{padding:12px 14px 14px}
+.tqr-pp{height:22px;width:auto;display:block;margin:0 auto 10px}
 /* กันการ์ดกระโดดตอน QR ยังวาดไม่เสร็จ */
-.qr-box canvas{display:block;width:252px;height:252px;background:#fff}
-.qr-name{margin-top:13px;font-size:15px;font-weight:600;color:var(--text-mid)}
-.qr-amt{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
-.qr-amt-n{font-size:12.5px;color:var(--text-sub);margin-top:2px}
+.tqr-box canvas{display:block;width:176px;height:176px;margin:0 auto;background:#fff}
+.tqr-co{margin-top:11px;font-size:16px;font-weight:800;letter-spacing:-.2px;color:var(--text)}
+.tqr-ac{margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--text-mid)}
+.tqr-bank{height:18px;width:18px;flex:none;object-fit:contain;border-radius:4px}
+.qr-amt{margin-top:11px;font-size:14px;color:var(--text-mid)}
+.qr-amt b{font-weight:800;color:var(--text)}
 .qr-save{margin-top:14px;width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid var(--line);border-radius:var(--r-sm);background:var(--field);
   font:inherit;font-size:15px;font-weight:700;color:var(--text);cursor:pointer;
@@ -1469,9 +1473,10 @@ function ctQrFail(){
 }
 
 function payTab(w){
-  var on = w === 'qr';
-  // เลขบัญชีเป็นค่าเริ่ม นับเฉพาะตอนกดไปดู QR จริงๆ กดซ้ำแท็บเดิมไม่นับ
-  if (on && !document.getElementById('tabQr').classList.contains('on') && window.ctTrack) ctTrack('pay_tab_qr');
+  var on  = w === 'qr';
+  var was = document.getElementById('tabQr').classList.contains('on');
+  // นับการสลับแท็บทั้งสองทาง กดซ้ำแท็บเดิมไม่นับ (เลขบัญชีเป็นแท็บที่เปิดมาเจอ)
+  if (on !== was && window.ctTrack) ctTrack(on ? 'pay_tab_qr' : 'pay_tab_acct');
   document.getElementById('tabQr').classList.toggle('on', on);
   document.getElementById('tabAcc').classList.toggle('on', !on);
   document.getElementById('payQr').hidden = !on;
@@ -1831,11 +1836,16 @@ document.addEventListener('DOMContentLoaded', window.ctRenderPrice);
 
       <div id="payQr" hidden>
         <div class="qr-wrap">
-          <div class="qr-badge"><img src="img/kbank-logo.webp" alt=""><span>พร้อมเพย์ · ธนาคารกสิกรไทย</span></div>
-          <div class="qr-box"><canvas id="qrCanvas" width="504" height="504" aria-label="QR พร้อมเพย์สำหรับจ่ายเงิน"></canvas></div>
-          <div class="qr-name">บจก. ดับเบิ้ลคราฟ์</div>
-          <div class="qr-amt"><span id="qrAmt">499</span> บาท</div>
-          <div class="qr-amt-n">ใส่ยอดมาให้แล้ว ไม่ต้องพิมพ์เอง</div>
+          <div class="tqr">
+            <div class="tqr-h"><img src="img/thaiqr-logo.png" alt="Thai QR Payment"></div>
+            <div class="tqr-b">
+              <img class="tqr-pp" src="img/promptpay-logo.png" alt="พร้อมเพย์">
+              <div class="tqr-box"><canvas id="qrCanvas" width="504" height="504" aria-label="QR พร้อมเพย์สำหรับจ่ายเงิน"></canvas></div>
+              <div class="tqr-co">DOUBLE CRAFT CO LTD</div>
+              <div class="tqr-ac"><img class="tqr-bank" src="img/kbank-logo.webp" alt="ธนาคารกสิกรไทย">บัญชี: บจก. ดับเบิ้ลคราฟ์</div>
+            </div>
+          </div>
+          <div class="qr-amt">ยอด <b><span id="qrAmt">499</span> บาท</b> อยู่ใน QR แล้ว</div>
           <button type="button" class="qr-save" id="qrSave" onclick="saveQr()">
             <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 19h16"/></svg>
             บันทึกรูป QR</button>
