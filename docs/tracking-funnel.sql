@@ -17,7 +17,7 @@ select
   count(distinct case when name = 'site_view'    then visitor_id end) as "เข้าเว็บ",
   count(distinct case when name = 'checkout'     then visitor_id end) as "กดสั่งซื้อ",
   count(distinct case when name = 'pay_view'     then visitor_id end) as "เปิดหน้าโอน",
-  count(distinct case when name = 'pay_tab_acct' then visitor_id end) as "กดดูเลขบัญชี",
+  count(distinct case when name = 'pay_tab_qr'   then visitor_id end) as "กดไปดู QR",
   (select count(*) from buy)                                          as "โอนจริง"
 from ev;
 
@@ -34,15 +34,15 @@ select
   count(distinct case when name = 'site_view'    then visitor_id end) as "เข้าเว็บ",
   count(distinct case when name = 'checkout'     then visitor_id end) as "กดสั่งซื้อ",
   count(distinct case when name = 'pay_view'     then visitor_id end) as "เปิดหน้าโอน",
-  count(distinct case when name = 'pay_tab_acct' then visitor_id end) as "กดดูเลขบัญชี",
+  count(distinct case when name = 'pay_tab_qr'   then visitor_id end) as "กดไปดู QR",
   (select count(*) from buy)                                          as "โอนจริง"
 from ev;
 
--- ③ คนที่เปิดหน้าโอน แยกเป็นสองกลุ่ม: อยู่กับ QR เฉยๆ กับ กดไปดูเลขบัญชี
---    แต่ละกลุ่มสุดท้ายโอนจริงกี่คน
+-- ③ คนที่เปิดหน้าโอน แยกเป็นสองกลุ่ม: อยู่กับเลขบัญชีเฉยๆ กับ กดไปดู QR
+--    แต่ละกลุ่มสุดท้ายโอนจริงกี่คน  (หน้าโอนตั้งเลขบัญชีเป็นแท็บแรก QR เป็นแท็บสอง)
 with v as (
   select visitor_id,
-         bool_or(name = 'pay_tab_acct') as went_acct
+         bool_or(name = 'pay_tab_qr') as went_qr
   from public.events
   where host like '%coachtarnslide.com' and created_at >= now() - interval '7 days'
   group by visitor_id
@@ -53,7 +53,7 @@ buy as (
   where status = 'verified' and visitor_id is not null and created_at >= now() - interval '7 days'
 )
 select
-  case when v.went_acct then 'กดไปแท็บเลขบัญชี' else 'อยู่กับ QR' end as "กลุ่ม",
+  case when v.went_qr then 'กดไปดู QR' else 'อยู่กับเลขบัญชี' end      as "กลุ่ม",
   count(*)                                                            as "เปิดหน้าโอน (คน)",
   count(buy.visitor_id)                                               as "โอนจริง (คน)",
   round(100.0 * count(buy.visitor_id) / nullif(count(*), 0), 1)        as "โอนจริง (%)"
