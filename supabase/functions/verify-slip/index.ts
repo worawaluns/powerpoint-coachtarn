@@ -50,6 +50,8 @@ const PACK_PRICE: Record<number, string> = { 1: '499', 5: '1990', 10: '3490', 20
 const PRICE          = '499'
 const ACCOUNT_NUMBER = '2293980961'
 const ACCOUNT_TYPE   = '01004'  // KBANK
+// รหัสร้านใน QR พร้อมเพย์ของเรา (K SHOP) — ใช้ยืนยันสลิปที่จ่ายด้วยการสแกน QR
+const MERCHANT_ID    = 'KB000002324881'
 // KBANK ส่งชื่อมาพร้อม ์ ตัวอื่นบางที่ส่งไม่มี — รับทั้ง 2 รูปแบบ (Slip2Go match แบบ OR)
 const ACCOUNT_NAMES_TH = ['บจก. ดับเบิ้ลคราฟ', 'บจก. ดับเบิ้ลคราฟ์']
 // ธนาคารอื่น (SCB, BBL, BAY ฯลฯ) แสดงชื่อบัญชีปลายทางเป็นภาษาอังกฤษในสลิป
@@ -577,7 +579,17 @@ serve(async (req) => {
     let amountOk = false
     let bankId = '', receiverAccount = '', accountDigits = ''
 
-    if (s2gCode === '200200') {
+    // ── 5b. จ่ายผ่าน QR ร้าน (Thai QR Payment / K SHOP) ──────────────────────
+    // สลิปที่จ่ายด้วยการสแกน QR บนหน้าโอนไม่มีเลขบัญชีปลายทาง ธนาคารส่งมาเป็น
+    // รหัสร้านใน ref1 แทน (receiver.account.bank.account = null) → Slip2Go เทียบ
+    // accountNumber ไม่ได้ ตอบ 200401 ทุกใบ ทั้งที่เงินเข้าบัญชีร้านจริง
+    // รหัสร้านนี้อยู่ใน QR ของเราเท่านั้น ถ้ายอดตรงด้วย ถือว่าสลิปถูกต้อง
+    const isShopQr = s2gCode === '200401'
+      && (slip?.data?.ref1 ?? '') === MERCHANT_ID
+      && Number(actualAmount) === Number(price)
+    if (isShopQr) console.log('[verify-slip] จ่ายผ่าน QR ร้าน ref1:', slip?.data?.ref1)
+
+    if (s2gCode === '200200' || isShopQr) {
       amountOk        = Number(actualAmount) === Number(price)
       bankId          = slip?.data?.receiver?.bank?.id ?? slip?.data?.bank?.id ?? ''
       receiverAccount = slip?.data?.receiver?.account?.bank?.account ?? ''
@@ -700,6 +712,7 @@ serve(async (req) => {
     // ── 9. Update order → verified ───────────────────────────────────────────
     await supabase.from('orders').update({
       status         : 'verified',
+      reject_reason  : null,          // ออเดอร์ที่เคย reject แล้วตรวจผ่านรอบใหม่ ต้องล้างเหตุผลเก่าทิ้ง ไม่งั้นรายงานยังนับว่าโอนผิด
       trans_ref      : transRef ?? null,
       expected_amount: Number(price),
       slip2go_code   : s2gCode,
