@@ -2917,7 +2917,7 @@ html.got-code .sticky-bar{visibility:visible;transform:translateX(-50%) translat
 <script src="js/topbar.js?v=20261117a"></script>
 <script src="js/track.js?v=20261209a"></script>
 <!-- โค้ดส่วนลด: เปลี่ยนราคาทุกจุดที่มี data-p1 เฉพาะเครื่องที่กดลิงก์ /dd/ มา -->
-<script src="js/promo.js?v=20261208a"></script>
+<script src="js/promo.js?v=20261217a"></script>
 
 <!-- ตัดออกจากหน้าแชท: แถบประกาศที่ซ่อนอยู่ -->
 <!-- ③ HERO -->
@@ -3859,7 +3859,7 @@ function closeDrawer() {
   }
   var LIST = 999, SELL = 499;
   /* ราคาจริงมาจาก promo.js ที่ตรวจโค้ดกับตาราง promo_codes (โหลดแบบ async) */
-  function price() { return (window.CT_PROMO && window.CT_PROMO.price) || 449; }
+  function price() { return (window.CT_PROMO && window.CT_PROMO.price) || SELL; }
   var SELL_OFF = Math.round((1 - SELL / LIST) * 100);
   function off(p) { return Math.round((1 - p / LIST) * 100); }
   function fill(price, off) {
@@ -4033,8 +4033,13 @@ function closeDrawer() {
     document.body.style.overflow = 'hidden';
   }
   var RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* คีย์เดียวกับที่ promo.js ใช้ ป๊อปอัพจึงเด้งครั้งเดียวต่อโค้ดต่อเครื่อง
+     ของเดิมจำไว้ใน sessionStorage อย่างเดียว เปิดแท็บใหม่จากโฆษณาเลยเด้งซ้ำ (QA 17 ธ.ค.) */
+  function seenKey() { return window.CT_PROMO && window.CT_PROMO.code ? 'ct_promo_seen_' + window.CT_PROMO.code : null; }
+
   function take(animate) {
     try { sessionStorage.setItem('mock_got', '1'); } catch (e) {}
+    try { var k = seenKey(); if (k) localStorage.setItem(k, '1'); } catch (e) {}
     var ovl = document.getElementById('ovl'), root = document.documentElement,
         btn = document.querySelector('.btn-sticky'), note = document.getElementById('stickyNote');
     document.body.style.overflow = '';
@@ -4061,6 +4066,7 @@ function closeDrawer() {
   document.getElementById('cx').onclick = function () { take(true); };
   var seen = false;
   try { seen = sessionStorage.getItem('mock_got') === '1'; } catch (e) {}
+  try { var sk = seenKey(); if (sk && localStorage.getItem(sk)) seen = true; } catch (e) {}
   if (seen || location.search.indexOf('state=got') > -1) take(false);
   /* ม็อกอัพเท่านั้น: ?y=1200 ไว้ถ่ายรูปหน้าจอตอนเลื่อนลงมา */
   /* ม็อกอัพเท่านั้น: ?shot=1 บังคับให้ทุกอย่างโผล่ ใช้ตอนถ่ายรูปด้วย headless chrome */
