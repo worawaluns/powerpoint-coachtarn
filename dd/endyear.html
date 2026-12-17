@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>กำลังเปิดหน้าโปร</title>
+<!-- ลิงก์โฆษณาโปรส่งท้ายปี 249฿ (23 ธ.ค. 2569 ถึง 4 ม.ค. 2570) พาเข้าหน้าสั้น /chat
+     promo.js เป็นคนตรวจกับตาราง promo_codes ว่าอยู่ในช่วงวันไหม
+     ก่อน 23 ธ.ค. หรือหลังหมดเขต คนที่กดเข้ามาเห็นราคาปกติ ไม่มีป๊อปอัพคูปอง
+     ref ที่ไม่ใช่ chat ทำให้หน้าสั้นตัดคำว่า "แชท" ออกทุกจุด -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  q.set('code', 'ENDYEAR-ANXE65');
+  if (!q.get('ref')) q.set('ref', 'fbads-endyear');
+  location.replace('/chat?' + q.toString());
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/chat?code=ENDYEAR-ANXE65&ref=fbads-endyear"></noscript>
+</head>
+<body></body>
+</html>
