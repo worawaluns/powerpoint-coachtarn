@@ -70,7 +70,9 @@
   // fromLink = เข้ามาด้วยลิงก์ที่มีโค้ด (ใช้ตัดสินว่าจะเด้งป๊อปอัพไหม)
   function ready(fromLink) {
     var p = window.CT_PROMO;
-    if (!p) return;
+    // หน้าที่กั้นตัวเลขราคาไว้รอผลตรวจโค้ด (หน้าสั่งซื้อ) โค้ดใช้ไม่ได้ก็ต้องปลดให้เห็นราคาปกติ
+    // ถ้าโค้ดใช้ได้ ให้ ctRenderPrice เป็นคนปลดหลังทาราคาโปรเสร็จ จะได้ไม่เห็นราคาเต็มแวบหนึ่ง
+    if (!p) { document.documentElement.classList.remove('ct-pwait'); return; }
     if (window.ctRenderPrice) window.ctRenderPrice();      // หน้าสั่งซื้อคิดราคาเอง
     onDom(function () { paint(p, fromLink); });
   }
