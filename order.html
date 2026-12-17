@@ -1368,9 +1368,23 @@ dialog.help-modal::backdrop{background:rgba(0,0,0,0.5);backdrop-filter:blur(4px)
 .qr-save:active{transform:scale(.98)}
 .qr-save.done{background:var(--green-soft);border-color:#BBE6CC;color:#14683B}
 .qr-how{margin:10px 2px 0;font-size:12.5px;color:var(--text-sub);line-height:1.65}
+/* มาด้วยลิงก์ที่มีโค้ดส่วนลด: กั้นตัวเลขราคาไว้จนกว่าผลตรวจโค้ดจะมา (QA 17 ธ.ค.)
+   ไม่งั้นลูกค้าเห็นราคาเต็มแวบหนึ่งแล้วเลขกระโดดเป็นราคาโปร ใช้ visibility ไม่ใช่ display
+   เพื่อให้ที่ว่างเท่าเดิม หน้าไม่ขยับตอนเลขมาถึง */
+.ct-pwait #sumAmt,.ct-pwait #totalPrice,.ct-pwait #bankAmt,.ct-pwait #qrAmt,.ct-pwait #vatNote{visibility:hidden}
 </style>
 <!-- โค้ดส่วนลด: อ่านโค้ดที่เครื่องจำไว้ ก่อน pixel จะยิงราคา -->
-<script src="js/promo.js?v=20261208a"></script>
+<script>
+/* กั้นตัวเลขราคาเฉพาะคนที่มาด้วยลิงก์ที่มีโค้ด และเครื่องยังไม่เคยจำโค้ดนั้นไว้
+   promo.js ปลดให้เองทันทีที่รู้ผล (ทั้งโค้ดใช้ได้และใช้ไม่ได้) ตัวจับเวลาเป็นตัวกันค้างเฉยๆ */
+(function () {
+  if (!new URLSearchParams(location.search).get('code')) return;
+  var r = document.documentElement;
+  r.classList.add('ct-pwait');
+  setTimeout(function () { r.classList.remove('ct-pwait'); }, 4000);
+})();
+</script>
+<script src="js/promo.js?v=20261217a"></script>
 <script src="js/qrcode-gen.js?v=1"></script>
 <!-- Meta Pixel -->
 <script>
@@ -1512,6 +1526,7 @@ window.ctRenderPrice = function renderPrice(){
   set('bankAmt', baht(PRICE) + ' บาท');
   if (window.ctQr) ctQr(PRICE);        /* QR ต้องเปลี่ยนตามยอดจริงทุกครั้ง */
   set('vatNote', 'รวม VAT 7% แล้ว (฿' + (PRICE * 7 / 107).toFixed(2) + ')');
+  if (p) document.documentElement.classList.remove('ct-pwait');   // ราคาโปรขึ้นครบทุกช่องแล้ว เปิดให้เห็นได้
   if (PACK !== 1) {
     set('itemPrice', baht(FULL) + '฿');
     set('itemDesc', '6,500+ สไลด์ · แพ็กทีม ' + PACK + ' สิทธิ์ · ได้ Redeem Code ' + PACK + ' ชุด');
