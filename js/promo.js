@@ -35,8 +35,11 @@
   var code = (q.get('code') || '').trim().toUpperCase();
   var ref  = q.get('ref') || (window.CT_PROMO && window.CT_PROMO.ref) || null;
 
-  if (code && (!window.CT_PROMO || window.CT_PROMO.code !== code)) lookup(code);
-  else ready(!!code);     // กดลิงก์โปรซ้ำก็ต้องได้ป๊อปอัพอีก เว้นคนที่เคยกดปิดไปแล้ว
+  // มีโค้ดใน URL ให้เช็กกับฐานข้อมูลทุกครั้ง แม้เครื่องจะจำโค้ดเดียวกันไว้แล้ว
+  // เผื่อราคาโปรถูกแก้กลางทาง (249 เป็น 219 เมื่อ 22 ธ.ค.) เครื่องที่จำราคาเก่าไว้
+  // จะได้ไม่โชว์ราคาเก่าจนลูกค้าโอนผิดยอด แล้วโดน verify-slip ตีกลับ wrong_amount
+  if (code) lookup(code);
+  else ready(false);      // กดลิงก์โปรซ้ำก็ต้องได้ป๊อปอัพอีก เว้นคนที่เคยกดปิดไปแล้ว
 
   function lookup(c) {
     // กดลิงก์โปรมา: ใช้ไม่ได้ก็เงียบ หน้าแรกปกติ ไม่บอกว่ามีโปร
