@@ -288,9 +288,20 @@ body{
    โชว์เฉพาะคนที่มาด้วยลิงก์โปรรอบนี้ ลิงก์คูปองแชทธรรมดาไม่เห็น
    เอามาแค่ช่วงพาดหัว ไม่เอาทั้งรูป เพราะกินที่บนจอมือถือ
    ไฟล์: img/final-call.png (ยังไม่มี = ช่องนี้ซ่อนตัวเอง ไม่มีรูปแตก) */
-.fcall{display:none;margin:0 0 6px;text-align:center}
+.fcall{display:none;position:relative;isolation:isolate;margin:0 0 6px;text-align:center}
 html.fcall-on .fcall{display:block}
-.fcall img{display:block;width:min(235px,66%);height:auto;margin:0 auto}
+.fcall img{display:block;position:relative;z-index:1;width:min(235px,66%);height:auto;margin:0 auto}
+/* พื้นหลังแสงส้มหลังคำ ให้คำเด่นขึ้น (ไอซ์ 22 ธ.ค.) เฉพาะจอมือถือ
+   เต็มความกว้างจอ (-24px เท่ากับ padding ของ hero-inner) แล้วไล่จางลงล่าง
+   ให้กลืนกับพื้นขาวของเว็บ ไอซ์: "อยากให้ด้านล่างมัน fade จางๆแบบเนียนๆ" */
+@media(max-width:767px){
+  .fcall::before{
+    content:'';position:absolute;z-index:0;inset:-26px -24px -26px;
+    background:url(img/fcall-bg.jpg) center 28%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 46%,rgba(0,0,0,.4) 76%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 46%,rgba(0,0,0,.4) 76%,transparent 100%);
+  }
+}
 @media(min-width:768px){
   .fcall{text-align:left}
   .fcall img{width:300px;margin:0}
