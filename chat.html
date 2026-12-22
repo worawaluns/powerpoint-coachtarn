@@ -288,12 +288,12 @@ body{
    โชว์เฉพาะคนที่มาด้วยลิงก์โปรรอบนี้ ลิงก์คูปองแชทธรรมดาไม่เห็น
    เอามาแค่ช่วงพาดหัว ไม่เอาทั้งรูป เพราะกินที่บนจอมือถือ
    ไฟล์: img/final-call.png (ยังไม่มี = ช่องนี้ซ่อนตัวเอง ไม่มีรูปแตก) */
-.fcall{display:none;margin:0 0 10px;text-align:center}
+.fcall{display:none;margin:0 0 6px;text-align:center}
 html.fcall-on .fcall{display:block}
-.fcall img{display:block;width:min(290px,80%);height:auto;margin:0 auto}
+.fcall img{display:block;width:min(235px,66%);height:auto;margin:0 auto}
 @media(min-width:768px){
   .fcall{text-align:left}
-  .fcall img{width:360px;margin:0}
+  .fcall img{width:300px;margin:0}
 }
 .hero-h1{
   font-size:36px;font-weight:900;line-height:1.15;
@@ -2770,7 +2770,14 @@ window.CT_FROM_CHAT = (function () {
 .sticky-bar .sticky-urgency{font-size:12.5px;padding-bottom:4px}
 
 /* ก้อนบนสุดเหลือ 3 แถว: ป้ายแชทมาอยู่แถวเดียวกับราคา บรรทัดรับประกันไปอยู่บนแถบล่างจอ */
-.page .hero-h1{line-height:1.08;margin-bottom:12px}
+/* ไอซ์ 22 ธ.ค.: "section แรกย่อลงหน่อย มันยืดเยอะเกินไป" — บีบระยะห่างทุกแถว
+   ไม่ลดขนาดตัวหนังสือกับปุ่ม จะได้ยังอ่านง่ายและกดง่ายเท่าเดิม */
+.page .hero{padding-top:12px}
+.page .hero-h1{line-height:1.08;margin-bottom:8px}
+.page .hero-price--chat{margin-bottom:10px!important}
+.page .hero-btn-row{margin-bottom:8px!important}
+.page .hero-stats{margin-bottom:8px}
+.page .hero-visual{margin-top:12px}
 .page .hero-price--chat{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;margin:0 0 14px}
 .page .hero-price--chat .hero-flash{margin:0;padding:3px 10px 3px 3px;gap:6px;flex:0 0 auto}
 .page .hero-price--chat .hf-badge{width:22px;height:22px;padding:4px!important}
