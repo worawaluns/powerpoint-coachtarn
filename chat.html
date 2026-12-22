@@ -305,6 +305,15 @@ html.fcall-on .fcall{display:block}
 @media(min-width:768px){
   .fcall{text-align:left}
   .fcall img{width:300px;margin:0}
+  /* จอคอมใช้รูปเดียวกัน แต่เป็นแสงวงรีหลังคำ ไม่ลากเป็นแถบเต็มจอ
+     ฮีโร่ฝั่งนี้เป็นสองคอลัมน์ ถ้าลากเต็มจะทับรูปโค้ชตาล จางรอบด้านด้วย mask วงรี */
+  html.fcall-on .fcall{display:inline-block}   /* กล่องหดเท่ารูป แสงจะได้ไม่ลามไปทับการ์ดสไลด์ */
+  .fcall::before{
+    content:'';position:absolute;z-index:0;inset:-34px -56px -30px -46px;opacity:.9;
+    background:url(img/fcall-bg.jpg) center 32%/cover no-repeat;
+    -webkit-mask-image:radial-gradient(70% 62% at 50% 48%,#000 18%,rgba(0,0,0,.4) 58%,transparent 100%);
+    mask-image:radial-gradient(70% 62% at 50% 48%,#000 18%,rgba(0,0,0,.4) 58%,transparent 100%);
+  }
 }
 .hero-h1{
   font-size:36px;font-weight:900;line-height:1.15;
