@@ -76,8 +76,12 @@
     // หน้าที่กั้นตัวเลขราคาไว้รอผลตรวจโค้ด (หน้าสั่งซื้อ) โค้ดใช้ไม่ได้ก็ต้องปลดให้เห็นราคาปกติ
     // ถ้าโค้ดใช้ได้ ให้ ctRenderPrice เป็นคนปลดหลังทาราคาโปรเสร็จ จะได้ไม่เห็นราคาเต็มแวบหนึ่ง
     if (!p) { document.documentElement.classList.remove('ct-pwait'); return; }
+    window.CT_PROMO_FRESH = true;                          // ราคานี้มาจากฐานข้อมูลแล้ว ไม่ใช่ของที่เครื่องจำไว้
     if (window.ctRenderPrice) window.ctRenderPrice();      // หน้าสั่งซื้อคิดราคาเอง
     onDom(function () { paint(p, fromLink); });
+    /* หน้าที่ทาเลขไปแล้วด้วยราคาที่เครื่องจำไว้ ต้องทาใหม่เมื่อราคาจริงมาถึง
+       (QA 22 ธ.ค.: เครื่องที่เคยรับคูปองตอน 249 ปุ่มแถบล่างค้าง "สั่งซื้อ 249฿") */
+    try { window.dispatchEvent(new CustomEvent('ct-promo')); } catch (e) {}
   }
 
   function onDom(fn) {
