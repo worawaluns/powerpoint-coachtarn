@@ -2658,7 +2658,7 @@ h1,h2,h3,.faq-lead,.section-sub,.pick-lead,.hero-sub,.flow-detail-desc,.fin-sub,
 </style>
 <!-- Meta Pixel -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];var ins=function(){s.parentNode.insertBefore(t,s)};/* เลื่อนโหลด fbevents.js (เกือบ 1 MB) ไปหลังหน้าโหลดเสร็จ จะได้ไม่แย่งเน็ตกับรูปในจอแรก เหตุการณ์ที่ยิงก่อนหน้านั้นถูกเก็บไว้ในคิวของ fbq แล้วส่งครบตอนสคริปต์มาถึง (ไอซ์ 22 ธ.ค.: อยากให้เว็บโหลดไว) */if(document.readyState==='complete')setTimeout(ins,600);else addEventListener('load',function(){setTimeout(ins,600)});}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1266196328254901');
 fbq('track','PageView');
 </script>
@@ -2995,7 +2995,7 @@ html.got-code .sticky-bar{visibility:visible;transform:translateX(-50%) translat
       <a href="order.html" class="btn-hero-fill">สั่งซื้อเลย</a>
     </div>
     <div class="trust-line">
-      <span class="hero-by"><img src="img/coach-tarn.png" alt="โค้ชตาล" loading="lazy">ออกแบบโดยโค้ชตาล</span>
+      <span class="hero-by"><img src="img/coach-tarn.webp" alt="โค้ชตาล" loading="lazy">ออกแบบโดยโค้ชตาล</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       โอนแล้วรับโค้ดทางอีเมล ใช้โหลดไฟล์ได้ทันที
     </div>
@@ -3021,22 +3021,22 @@ html.got-code .sticky-bar{visibility:visible;transform:translateX(-50%) translat
   <!-- Coach Tarn + floating cards -->
   <div class="hero-visual">
     <div class="float-card fc1 g1">
-      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Product Life Cycle.jpg" alt="Product Life Cycle" loading="lazy"></div>
+      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Product Life Cycle.webp" alt="Product Life Cycle" loading="lazy"></div>
       <div class="fc-label">Product Life Cycle</div>
     </div>
     <div class="float-card fc2 g2">
-      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Timeline Infographics.jpg" alt="Timeline Infographics" loading="lazy"></div>
+      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Timeline Infographics.webp" alt="Timeline Infographics" loading="lazy"></div>
       <div class="fc-label">Timeline Infographics</div>
     </div>
     <div class="float-card fc3 g3">
-      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Process Infographics.jpg" alt="Process Infographics" loading="lazy"></div>
+      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Process Infographics.webp" alt="Process Infographics" loading="lazy"></div>
       <div class="fc-label">Process Infographics</div>
     </div>
     <div class="float-card fc4 g4">
-      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Objective Slides.jpg" alt="Objective Slides" loading="lazy"></div>
+      <div class="fc-thumb"><img src="img/sample-slide/first-section-show/Objective Slides.webp" alt="Objective Slides" loading="lazy"></div>
       <div class="fc-label">Objective Slides</div>
     </div>
-    <img src="img/coach-tarn.png" alt="Coach Tarn" class="coach-img">
+    <img src="img/coach-tarn.webp" alt="Coach Tarn" class="coach-img">
   </div>
 </section>
 
@@ -3149,10 +3149,24 @@ html.member .sticky-bar{display:none!important}
   const TYPES = ['กราฟ','ตัวเลข KPI','ตาราง','ไทม์ไลน์ / ขั้นตอน','อินโฟกราฟิก','เปรียบเทียบ','สารบัญ','ตารางราคา','ทีม / องค์กร','แผนที่'];
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let D = [], S = {}, P = {type: {}, job: {}}, mode = 'job', sel = '', shown = 4, all = [], NEW = new Set();
-  Promise.all([fetch('library/data.json').then(r => r.json()), fetch('library/slides.json').then(r => r.json()), fetch('library/pick.json').then(r => r.json()).catch(() => P)]).then(([d, s, p]) => {
-    D = d.sort((a, b) => b.no - a.no); S = s; P = p; NEW = window.ctNew ? window.ctNew(D) : NEW;
-    render();
-  }).catch(() => {});
+  /* ข้อมูลคลัง (data.json + slides.json รวมเกือบ 600 KB) อยู่ใต้จอแรก
+     ดึงเมื่อเลื่อนมาใกล้ หรืออย่างช้าหลังหน้าโหลดเสร็จ จะได้ไม่ถ่วงจอแรก (ไอซ์ 22 ธ.ค.) */
+  var libOn = false;
+  function loadLib() {
+    if (libOn) return; libOn = true;
+    Promise.all([fetch('library/data.json').then(r => r.json()), fetch('library/slides.json').then(r => r.json()), fetch('library/pick.json').then(r => r.json()).catch(() => P)]).then(([d, s, p]) => {
+      D = d.sort((a, b) => b.no - a.no); S = s; P = p; NEW = window.ctNew ? window.ctNew(D) : NEW;
+      render();
+    }).catch(() => {});
+  }
+  var libSec = document.getElementById('library');
+  if (libSec && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); loadLib(); } },
+                                      { rootMargin: '300px 0px' });
+    io.observe(libSec);
+  }
+  if (document.readyState === 'complete') setTimeout(loadLib, 400);
+  else addEventListener('load', function () { setTimeout(loadLib, 400); });
   document.querySelectorAll('.pick-seg button').forEach(b => b.onclick = () => {
     mode = b.dataset.m; sel = ''; shown = 6;   // render() falls back to the first chip
     document.querySelectorAll('.pick-seg button').forEach(x => x.classList.toggle('on', x === b)); render();
