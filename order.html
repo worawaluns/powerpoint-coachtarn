@@ -1526,7 +1526,9 @@ window.ctRenderPrice = function renderPrice(){
   set('bankAmt', baht(PRICE) + ' บาท');
   if (window.ctQr) ctQr(PRICE);        /* QR ต้องเปลี่ยนตามยอดจริงทุกครั้ง */
   set('vatNote', 'รวม VAT 7% แล้ว (฿' + (PRICE * 7 / 107).toFixed(2) + ')');
-  if (p) document.documentElement.classList.remove('ct-pwait');   // ราคาโปรขึ้นครบทุกช่องแล้ว เปิดให้เห็นได้
+  // เปิดตัวเลขเมื่อราคาที่ทาเป็นของจริงจากฐานข้อมูลแล้วเท่านั้น ถ้าเป็นราคาที่เครื่องจำไว้
+  // ต้องกั้นต่อจนผลตรวจมาถึง ไม่งั้นเครื่องที่จำราคาเก่าจะเห็นเลขเก่าแวบหนึ่ง (QA 22 ธ.ค.)
+  if (p && window.CT_PROMO_FRESH) document.documentElement.classList.remove('ct-pwait');
   if (PACK !== 1) {
     set('itemPrice', baht(FULL) + '฿');
     set('itemDesc', '6,500+ สไลด์ · แพ็กทีม ' + PACK + ' สิทธิ์ · ได้ Redeem Code ' + PACK + ' ชุด');
