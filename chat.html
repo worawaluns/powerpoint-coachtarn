@@ -284,6 +284,17 @@ body{
   .hf-badge{font-size:12.5px;padding:6px 14px}
   .hf-txt{font-size:14px}
 }
+/* พาดหัวโปรส่งท้ายปี เป็นรูป PNG ที่ไอซ์ตัดมาเอง (ไอซ์ 22 ธ.ค.)
+   โชว์เฉพาะคนที่มาด้วยลิงก์โปรรอบนี้ ลิงก์คูปองแชทธรรมดาไม่เห็น
+   เอามาแค่ช่วงพาดหัว ไม่เอาทั้งรูป เพราะกินที่บนจอมือถือ
+   ไฟล์: img/final-call.png (ยังไม่มี = ช่องนี้ซ่อนตัวเอง ไม่มีรูปแตก) */
+.fcall{display:none;margin:0 0 10px;text-align:center}
+html.fcall-on .fcall{display:block}
+.fcall img{display:block;width:min(290px,80%);height:auto;margin:0 auto}
+@media(min-width:768px){
+  .fcall{text-align:left}
+  .fcall img{width:360px;margin:0}
+}
 .hero-h1{
   font-size:36px;font-weight:900;line-height:1.15;
   color:var(--text);margin-bottom:14px;letter-spacing:-1px;
@@ -2933,6 +2944,10 @@ html.got-code .sticky-bar{visibility:visible;transform:translateX(-50%) translat
 
   <div class="hero-inner">
     
+    <div class="fcall">
+      <img src="img/final-call.png" alt="FINAL CALL ซื้อ 1 แถม 1" width="655" height="351"
+           onerror="this.closest('.fcall').style.display='none'">
+    </div>
     <h1 class="hero-h1">
       สไลด์ PowerPoint<br>
       <span class="line2"><span class="kw">โหลดไม่จำกัด</span></span>
@@ -3900,8 +3915,15 @@ function closeDrawer() {
     }, 0);
   }
 
+  /* พาดหัว FINAL CALL 1 ฟรี 1 ขึ้นเฉพาะโปรส่งท้ายปี โปรรอบหน้าเปลี่ยนคำนำหน้าโค้ดตรงนี้
+     ลิงก์คูปองแชทที่เปิดค้างไว้ตลอดห้ามขึ้น เพราะไม่ใช่โปรวันสุดท้าย */
+  function fcall() {
+    var c = (window.CT_PROMO && window.CT_PROMO.code) || '';
+    if (c.indexOf('ENDYEAR') === 0) document.documentElement.classList.add('fcall-on');
+  }
+
   whenPromo(function (ok) {
-    if (ok) { ticket(); openSheet(); tick(); return; }
+    if (ok) { fcall(); ticket(); openSheet(); tick(); return; }
     document.documentElement.classList.add('got-code');
     document.body.style.overflow = '';
     taken = true;
