@@ -296,7 +296,7 @@ html.fcall-on .fcall{display:block}
    ให้กลืนกับพื้นขาวของเว็บ ไอซ์: "อยากให้ด้านล่างมัน fade จางๆแบบเนียนๆ" */
 @media(max-width:1023px){
   .fcall::before{
-    content:'';position:absolute;z-index:0;inset:-26px -24px -26px;
+    content:'';position:absolute;z-index:0;top:-26px;bottom:-26px;left:50%;width:100vw;transform:translateX(-50%);
     background:url(img/fcall-bg.jpg) center 28%/cover no-repeat;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 46%,rgba(0,0,0,.4) 76%,transparent 100%);
     mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 46%,rgba(0,0,0,.4) 76%,transparent 100%);
@@ -4129,6 +4129,10 @@ function closeDrawer() {
     setTimeout(function () { ovl.classList.add('hide'); paint(); }, 350);   /* สลับเลขตอนตัวอักษรจางสุด */
     setTimeout(function () { root.classList.add('got-code'); btn.classList.add('cta-pop'); }, 420);
   }
+  /* ราคาจริงจากฐานข้อมูลมาถึงทีหลัง ถ้าเครื่องจำราคาเก่าไว้ ต้องทาเลขใหม่ทับทุกจุด
+     รวมปุ่มแถบล่าง ไม่งั้นลูกค้ากลุ่มนี้เห็นราคาเก่าค้าง (QA 22 ธ.ค.) */
+  addEventListener('ct-promo', function () { if (taken) paint(); });
+
   document.getElementById('cget').onclick = function () { take(true); };
   document.getElementById('cx').onclick = function () { take(true); };
   var seen = false;
