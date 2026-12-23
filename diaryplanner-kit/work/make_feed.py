@@ -8,16 +8,22 @@ month, day = sys.argv[1], int(sys.argv[2])
 site = sys.argv[sys.argv.index('--site') + 1] if '--site' in sys.argv else '/home/user/diary-planner'
 mm = {'2026-12': 'dec', '2027-01': 'jan'}[month]
 here = os.path.dirname(os.path.abspath(__file__))
-entry = None
+src = re.search(r'VIDEOS = (\{.*?\}) if JAN else (\{.*?\}) if MONTH', open(f'{here}/build_liked.py').read())
+vids = json.loads(src.group(2)) if month == '2026-12' else json.loads(src.group(1))
+cands = []
 for f in sorted(glob.glob(f'{here}/{mm}/extras-pending-{mm}-*.json')):
     d = json.load(open(f)); v = d.get(str(day))
-    if v: entry = v[0] if isinstance(v, list) else v; break
-if not entry: sys.exit(f'no post for {month} day {day}')
+    if v: cands.append(v[0] if isinstance(v, list) else v)
+if not cands: sys.exit(f'no post for {month} day {day}')
+# same rule as build_liked.order_day: the primary post "<d>" is the one that owns the day's media
+# (a clip if VIDEOS has the day, otherwise a non-clip post with dayNN-K images), then earliest time
+is_clip = lambda x: 'วิดีโอ' in x.get('format', '')
+cands.sort(key=lambda x: x.get('time', ''))
+free = [x for x in cands if not x.get('slot')] or cands
+entry = next((x for x in free if is_clip(x) == (str(day) in vids)), free[0])
 date = f'{month}-{day:02d}'; t = entry.get('time', '20:00')
 out_dir = f'{site}/public/plan/feed/{date}'; os.makedirs(out_dir, exist_ok=True)
 base = f'https://diaryplanners.com/plan/feed/{date}'
-src = re.search(r'VIDEOS = (\{.*?\}) if JAN else (\{.*?\}) if MONTH', open(f'{here}/build_liked.py').read())
-vids = json.loads(src.group(2)) if month == '2026-12' else json.loads(src.group(1))
 media = []
 if str(day) in vids:
     v = os.path.normpath(f'{site}/public/plan/{month}/' + vids[str(day)])
