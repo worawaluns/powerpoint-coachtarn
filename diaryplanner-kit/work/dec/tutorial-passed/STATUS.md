@@ -10,8 +10,52 @@
 
 คลิปที่ผ่านจะขึ้นในโฟลเดอร์นี้ทีละไฟล์ (ชื่อ เลขคลิป-ชื่อสั้น.md) ร่างอยู่ใน tutorial-drafts ผลตรวจอยู่ใน tutorial-reviews
 
-## ผ่านแล้ว
-(ยังไม่มี)
+## ผ่านแล้ว (36 คลิป อัปเดต 26 ธ.ค.)
+| คลิป | ไฟล์ | คะแนน | ผ่านรอบที่ |
+|---|---|---|---|
+| 09 | 09-saving-goals.md | 4.7 | 1 |
+| 10 | 10-vision-board.md | 4.5 | 1 |
+| 11 | 11-bucket-list.md | 4.7 | 1 |
+| 12 | 12-year-calendar.md | 4.7 | 1 |
+| 13 | 13-year-in-pixels.md | 4.5 | 1 |
+| 14 | 14-year-in-review.md | 4.8 | 1 |
+| 15 | 15-quarter-goals.md | 4.7 | 1 |
+| 17 | 17-month-page.md | 4.7 | 1 |
+| 18 | 18-one-task-pages.md | 4.6 | 1 |
+| 21 | 21-trackers.md | 4.5 | 1 |
+| 22 | 22-finance-budget.md | 4.6 | 1 |
+| 23 | 23-finance-expenses.md | 4.5 | 1 |
+| 24 | 24-finance-month-end.md | 4.6 | 1 |
+| 25 | 25-subscriptions-bills.md | 4.6 | 2 |
+| 27 | 27-review-wheel.md | 4.8 | 1 |
+| 28 | 28-review-worries.md | 4.7 | 1 |
+| 29 | 29-month-notes.md | 4.7 | 1 |
+| 30 | 30-week-overview.md | 4.7 | 1 |
+| 32 | 32-week-body.md | 4.6 | 2 |
+| 33 | 33-week-score.md | 4.6 | 1 |
+| 34 | 34-day-plan-boxes.md | 4.7 | 1 |
+| 35 | 35-busy-day-top3.md | 4.6 | 1 |
+| 40 | 40-me-page.md | 4.7 | 1 |
+| 41 | 41-mini-journal.md | 4.7 | 3 |
+| 42 | 42-note-paper-types.md | 4.7 | 1 |
+| 43 | 43-note-paper-cornell.md | 4.8 | 1 |
+| 45 | 45-projects.md | 4.6 | 1 |
+| 47 | 47-around-me-map.md | 4.5 | 1 |
+| 48 | 48-around-me-closer.md | 4.6 | 2 |
+| 49 | 49-around-me-postcards.md | 4.5 | 1 |
+| 50 | 50-around-me-best-of-month.md | 4.6 | 2 |
+| 51 | 51-book-shelf.md | 4.6 | 3 |
+| 52 | 52-movie-reviews.md | 4.6 | 1 |
+| 54 | 54-travel-overview.md | 4.6 | 3 |
+| 55-56 | 55-56-travel-days-budget.md | 4.8 | 3 |
+| 57 | 57-little-museum.md | 4.7 | 3 |
 
 ## ติด
 (ยังไม่มี)
+
+## ยังทำอยู่
+36, 37 และกลุ่มต้องอัดเพิ่ม 31, 44, 61-67 (สาย 5) · 53, 04, 08 (สาย 2) · 19, 20 (สาย 3)
+
+## หมายเหตุจากผู้ตรวจ
+- ไฟล์ตัวอย่างฝนมีปีชนกัน: เริ่มงาน มิ.ย. 2562 และครบ 7 ปี "ปีนี้" ตรงกับ 2569 แต่เล่มเป็นปี 2027 บทในสาย 1 จึงเขียนวันที่ของฝนแบบไม่ใส่ปี ไฟล์ตัวอย่างยังไม่ได้แก้
+- ป้ายในเล่ม "Packing list ของที่ต้องเตรียม" มีคำว่า ต้อง บทคลิป 54 จึงพูดแค่ Packing list
