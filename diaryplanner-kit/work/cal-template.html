@@ -1239,12 +1239,12 @@ function panePost(d,wide){
  }
  if(m.script.length){h+=`<section class="sec"><div class="sec-h"><h3>${ic("mic")}บทพูดในคลิป</h3><button class="btn ghost sm" type="button" id="cp-script">${ic("copy","s")}ก๊อปบท</button></div><ol class="script">${m.script.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></section>`}
  {const yymm=DATA_MONTH.slice(2,4)+DATA_MONTH.slice(5,7),code=ch=>"post-"+yymm+"-"+keyPad(d)+"-"+ch,url=ch=>"https://diaryplanners.com/?ref="+code(ch),CHN={fb:"Facebook",ig:"Instagram"};
-  const got=["fb","ig"].filter(ch=>LINKS[linkKey(d,ch)]).length,xp=!!sfx(d);
+  const got=["fb","ig"].filter(ch=>LINKS[linkKey(d,ch)]).length;
   h+=`<details class="seo-more refl"><summary>ลิงก์โพสต์และลิงก์ร้าน${got?` <span class="lgot">วางแล้ว ${got}/2</span>`:""}</summary><div class="refb">
   <div class="rsub">1. ลิงก์ร้าน ใส่ในแคปชันหรือคอมเมนต์แรก ออเดอร์จากลิงก์นี้จะนับให้โพสต์นี้</div>
   ${["fb","ig"].map(ch=>`<div class="refr"><span class="rch">${CHN[ch]}</span><code>${code(ch)}</code><button type="button" class="btn ghost sm" data-cp="${url(ch)}">${ic("copy","s")}ก๊อป</button></div>`).join("")}
   <div class="rsub">2. ลิงก์โพสต์จริง วางหลังโพสต์แล้ว เพื่อดึงยอดแชร์และคนเห็น</div>
-  ${SITE&&xp?["fb","ig"].map(ch=>{const L=LINKS[linkKey(d,ch)];return `<div class="refr"><span class="rch">${CHN[ch]}</span><code>${L?esc(L.url):"ยังไม่มีลิงก์"}</code>${L?`<a class="btn ghost sm" href="${esc(safeUrl(L.url))}" target="_blank" rel="noopener noreferrer">${ic("link","s")}เปิด</a>`:"<span></span>"}</div>`}).join("")+`<p class="note" style="margin:0">โพสต์ที่สองของวัน ดูลิงก์ได้อย่างเดียว</p>`:SITE?["fb","ig"].map(ch=>{const L=LINKS[linkKey(d,ch)];return `<div class="refr lnk-r"><span class="rch">${CHN[ch]}</span><input type="url" inputmode="url" class="lin" id="lin-${ch}" placeholder="วางลิงก์โพสต์ ${CHN[ch]}" value="${L?esc(L.url):""}"><button type="button" class="btn sm" data-lsave="${ch}" data-d="${d}">บันทึก</button></div>`}).join(""):`<p class="note" style="margin:0">ช่องนี้ใช้ได้บนเว็บ diaryplanners.com/plan</p>`}
+  ${SITE?["fb","ig"].map(ch=>{const L=LINKS[linkKey(d,ch)];return `<div class="refr lnk-r"><span class="rch">${CHN[ch]}</span><input type="url" inputmode="url" class="lin" id="lin-${ch}" placeholder="วางลิงก์โพสต์ ${CHN[ch]}" value="${L?esc(L.url):""}"><button type="button" class="btn sm" data-lsave="${ch}" data-d="${d}">บันทึก</button></div>`}).join(""):`<p class="note" style="margin:0">ช่องนี้ใช้ได้บนเว็บ diaryplanners.com/plan</p>`}
   </div></details>`;}
  return h;
 }
